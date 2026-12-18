@@ -15,8 +15,6 @@
     var phone = document.getElementById('f-phone');
     var days = document.getElementById('f-days');
     var place = document.getElementById('f-place');
-    var food = document.getElementById('f-food');
-    var email = document.getElementById('f-email');
     var injuryNote = document.getElementById('f-injury-note');
 
     var state = { goal: '', injuries: '' };
@@ -79,7 +77,6 @@
             if (state.injuries === 'Yes') { injuryNote.hidden = false; }
         }
         if (p.get('note')) { injuryNote.value = p.get('note'); }
-        if (p.get('food')) { food.value = p.get('food'); }
     })();
 
     function digits(v) { return (v || '').replace(/[^0-9]/g, ''); }
@@ -123,7 +120,6 @@
         } else if (state.injuries === 'No') {
             lines.push('إصابات أو وجع: لا');
         }
-        if (food.value.trim()) { lines.push('أكل مش باكله: ' + food.value.trim()); }
         return lines.join('\n');
     }
 
@@ -144,7 +140,7 @@
         }
     }
 
-    [height, weight, days, place, name, phone, food, email, injuryNote].forEach(function (el) {
+    [height, weight, days, place, name, phone, injuryNote].forEach(function (el) {
         el.addEventListener('input', refresh);
         el.addEventListener('change', refresh);
     });
@@ -190,8 +186,8 @@
             place: place.value,
             injury: state.injuries,
             injuryNote: injuryNote.value.trim(),
-            food: food.value.trim(),
-            email: email.value.trim(),
+            food: '',
+            email: '',
             ref: id
         };
     }

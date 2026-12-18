@@ -94,7 +94,6 @@
         p.set('place', place.value);
         p.set('injuries', state.injuries);
         if (injuryNote.value.trim()) { p.set('note', injuryNote.value.trim()); }
-        if (food.value.trim()) { p.set('food', food.value.trim()); }
         return p.toString();
     }
 
