@@ -1,6 +1,5 @@
-@font-face { font-family: Aime; src: url('Aime-Light.ttf'); font-weight: 300; font-display: swap; }
-@font-face { font-family: Melange; src: url('MelangeGrotesk-350.ttf'); font-weight: 350; font-display: swap; }
-@font-face { font-family: Melange; src: url('MelangeGrotesk-600.otf'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('InstrumentSerif-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: Inter; src: url('Inter-var.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
 
 :root {
     --bg: #0b0e13;
@@ -21,14 +20,14 @@ html { -webkit-text-size-adjust: 100%; }
 body {
     background: var(--bg);
     color: var(--ink);
-    font-family: Melange, -apple-system, "Helvetica Neue", sans-serif;
+    font-family: Inter, -apple-system, "Helvetica Neue", sans-serif;
     font-size: 14px;
     line-height: 1.75;
     -webkit-font-smoothing: antialiased;
 }
 
 .ar {
-    font-family: "SF Arabic", "Geeza Pro", "Noto Sans Arabic", Melange, sans-serif;
+    font-family: "SF Arabic", "Geeza Pro", "Noto Sans Arabic", Inter, sans-serif;
     line-height: 1.95;
     color: var(--ink-3);
     text-align: left;
@@ -62,7 +61,7 @@ a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(1
 }
 
 h1 {
-    font-family: Aime, Georgia, serif;
+    font-family: 'Instrument Serif', Georgia, serif;
     font-weight: 300;
     font-size: 52px;
     line-height: 0.98;
@@ -124,14 +123,14 @@ h1 {
 .proof-item { flex: 1; }
 
 .proof-n {
-    font-family: Aime, Georgia, serif;
+    font-family: 'Instrument Serif', Georgia, serif;
     font-weight: 300;
     font-size: 34px;
     line-height: 1;
     letter-spacing: -0.02em;
 }
 
-.proof-n small { font-family: Melange, sans-serif; font-size: 12px; color: var(--ink-3); margin-inline-start: 4px; }
+.proof-n small { font-family: Inter, sans-serif; font-size: 12px; color: var(--ink-3); margin-inline-start: 4px; }
 
 .proof-l {
     margin-top: 9px;
@@ -150,7 +149,7 @@ h1 {
 .section { margin-top: 84px; }
 
 h2 {
-    font-family: Aime, Georgia, serif;
+    font-family: 'Instrument Serif', Georgia, serif;
     font-weight: 300;
     font-size: 32px;
     line-height: 1.1;
@@ -198,7 +197,7 @@ h2 {
 .card-tag { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); margin-bottom: 12px; }
 .card-tag.ar { letter-spacing: 0; text-transform: none; font-size: 11px; margin: 4px 0 14px; }
 
-.card-title { font-family: Aime, Georgia, serif; font-weight: 300; font-size: 22px; letter-spacing: -0.02em; }
+.card-title { font-family: 'Instrument Serif', Georgia, serif; font-weight: 300; font-size: 22px; letter-spacing: -0.02em; }
 .card-title.ar { font-family: inherit; font-size: 14px; color: var(--ink-3); margin-top: 6px; letter-spacing: 0; }
 
 .card-body { margin-top: 14px; font-size: 13.5px; line-height: 1.8; color: var(--ink-2); }
@@ -313,14 +312,14 @@ h2 {
 .coach { margin-top: 64px; border-top: 1px solid var(--hairline); padding-top: 8px; }
 .coach-item { padding: 20px 0; border-bottom: 1px solid var(--hairline-soft); }
 .coach-item:last-child { border-bottom: 0; }
-.coach-name { font-family: Aime, Georgia, serif; font-weight: 300; font-size: 21px; letter-spacing: -0.02em; line-height: 1.25; }
+.coach-name { font-family: 'Instrument Serif', Georgia, serif; font-weight: 300; font-size: 21px; letter-spacing: -0.02em; line-height: 1.25; }
 .coach-name.ar { font-family: inherit; font-size: 13px; color: var(--ink-3); margin-top: 4px; letter-spacing: 0; line-height: 1.9; }
 .coach-detail { margin-top: 10px; font-size: 13.5px; line-height: 1.8; color: var(--ink-2); }
 .coach-detail.ar { margin-top: 4px; }
 
 /* ---- Arabic type ---- */
-.ar { font-family: "Noto Sans Arabic", "SF Arabic", "Geeza Pro", Melange, sans-serif; }
-.h2-ar, .role, .coach-name.ar { font-family: "Noto Kufi Arabic", "Noto Sans Arabic", "SF Arabic", "Geeza Pro", Melange, sans-serif; }
+.ar { font-family: "Noto Sans Arabic", "SF Arabic", "Geeza Pro", Inter, sans-serif; }
+.h2-ar, .role, .coach-name.ar { font-family: "Noto Kufi Arabic", "Noto Sans Arabic", "SF Arabic", "Geeza Pro", Inter, sans-serif; }
 
 /* ---- Client app preview ---- */
 .phone {
