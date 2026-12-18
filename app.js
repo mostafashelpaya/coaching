@@ -84,6 +84,20 @@
         return lines.join('\n');
     }
 
+    function carried() {
+        var p = new URLSearchParams();
+        if (name.value.trim()) { p.set('name', name.value.trim()); }
+        p.set('goal', state.goal);
+        p.set('height', height.value);
+        p.set('weight', weight.value);
+        p.set('days', days.value);
+        p.set('place', place.value);
+        p.set('injuries', state.injuries);
+        if (injuryNote.value.trim()) { p.set('note', injuryNote.value.trim()); }
+        if (food.value.trim()) { p.set('food', food.value.trim()); }
+        return p.toString();
+    }
+
     function refresh() {
         var gaps = missing();
         note.classList.toggle('warn', gaps.length > 0 && answered() > 0);
@@ -91,14 +105,14 @@
             send.setAttribute('aria-disabled', 'true');
             send.style.opacity = '0.55';
             note.textContent = answered() === 0
-                ? 'Answer what you can. The button opens WhatsApp with your answers written.'
+                ? 'Answer what you can. The button continues to the registration page.'
                 : (gaps.length === 1 ? 'Still needed: ' + gaps[0] + '.' : 'Still needed: ' + gaps.join(', ') + '.');
         } else {
             send.removeAttribute('aria-disabled');
             send.style.opacity = '1';
-            note.textContent = 'Ready. This opens WhatsApp with your answers written.';
+            note.textContent = 'Ready. This continues to the registration page.';
         }
-        send.setAttribute('href', gaps.length ? '#' : BASE + encodeURIComponent(message()));
+        send.setAttribute('href', gaps.length ? '#' : 'register.html#' + carried());
     }
 
     [height, weight, days, place, name, food, injuryNote].forEach(function (el) {

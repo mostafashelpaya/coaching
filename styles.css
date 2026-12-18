@@ -378,3 +378,16 @@ h2 {
 .faq-a { padding: 0 6px 20px 0; }
 .faq-a p { font-size: 13.5px; line-height: 1.85; color: var(--ink-2); }
 .faq-a p.ar { margin-top: 6px; color: var(--ink-3); }
+
+/* ---- Registration page ---- */
+button.btn { width: 100%; font: inherit; cursor: pointer; }
+.label-opt { text-transform: none; letter-spacing: 0; color: var(--ink-4); font-size: 10px; }
+
+.done { margin-top: 26px; border: 1px solid rgba(18, 185, 129, 0.34); border-radius: 16px; padding: 22px 20px; background: rgba(18, 185, 129, 0.06); }
+.done-t { font-family: 'Instrument Serif', Georgia, serif; font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); }
+.done-ar { font-size: 13px; margin-top: 6px; color: var(--ink-3); }
+.done .body { margin-top: 14px; }
+.done .btn { margin-top: 18px; }
+
+.back { margin-top: 30px; font-size: 12px; color: var(--ink-4); }
+.back .ar { display: inline; font-size: 12px; margin-inline-start: 6px; }

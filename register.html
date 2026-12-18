@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register — Coach Mostafa Shelpaya</title>
+<meta name="description" content="Register as a new client: answer six questions and they come straight to Coach Mostafa.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230b0e13%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%2312b981%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="rail" aria-hidden="true"></div>
+
+<main class="wrap">
+
+  <section class="section" id="reg">
+    <p class="kicker">New client · Registration</p>
+    <h2>Register</h2>
+    <p class="h2-ar ar" dir="rtl" lang="ar">تسجيل عميل جديد</p>
+    <p class="body">Six questions and your number. They come straight to me, and then you can message me on WhatsApp. Nothing is sent to WhatsApp unless you press the button at the end.</p>
+    <p class="body ar" dir="rtl" lang="ar">ست أسئلة ورقمك. بيوصلوني على طول، وبعدها تقدر تكلمني على واتساب. مفيش حاجة بتتبعت على واتساب غير لما تدوس الزرار اللي في الآخر.</p>
+
+    <form class="form" id="reg-form" novalidate>
+      <div class="field">
+        <label class="label" for="f-name">Your name <span class="label-ar ar" dir="rtl" lang="ar">اسمك</span></label>
+        <input class="input" id="f-name" name="name" type="text" autocomplete="name" placeholder="Name">
+      </div>
+
+      <div class="field">
+        <label class="label" for="f-phone">Your WhatsApp number <span class="label-ar ar" dir="rtl" lang="ar">رقم واتساب</span></label>
+        <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+20 1X XXX XXXX">
+      </div>
+
+      <fieldset class="field">
+        <legend class="label">Your goal <span class="label-ar ar" dir="rtl" lang="ar">هدفك</span></legend>
+        <div class="pills" data-group="goal">
+          <button type="button" class="pill" data-value="Lose fat">Lose fat</button>
+          <button type="button" class="pill" data-value="Build muscle">Build muscle</button>
+          <button type="button" class="pill" data-value="Learn calisthenics">Learn calisthenics</button>
+          <button type="button" class="pill" data-value="Get stronger">Get stronger</button>
+        </div>
+      </fieldset>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="label" for="f-height">Height <span class="label-ar ar" dir="rtl" lang="ar">الطول</span></label>
+          <select class="input" id="f-height"><option value="">cm</option></select>
+        </div>
+        <div class="field">
+          <label class="label" for="f-weight">Weight <span class="label-ar ar" dir="rtl" lang="ar">الوزن</span></label>
+          <select class="input" id="f-weight"><option value="">kg</option></select>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="label" for="f-days">Training days <span class="label-ar ar" dir="rtl" lang="ar">أيام التمرين</span></label>
+          <select class="input" id="f-days">
+            <option value="">Pick</option>
+            <option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" for="f-place">Where you train <span class="label-ar ar" dir="rtl" lang="ar">بتمرن فين</span></label>
+          <select class="input" id="f-place">
+            <option value="">Pick</option>
+            <option>Gym</option><option>Home</option><option>Outdoors</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset class="field">
+        <legend class="label">Injuries or pain <span class="label-ar ar" dir="rtl" lang="ar">إصابات أو وجع</span></legend>
+        <div class="pills" data-group="injuries">
+          <button type="button" class="pill" data-value="No">No</button>
+          <button type="button" class="pill" data-value="Yes">Yes</button>
+        </div>
+        <input class="input input-sub" id="f-injury-note" type="text" placeholder="What and where, one line" hidden>
+      </fieldset>
+
+      <div class="field">
+        <label class="label" for="f-food">Food you will not eat <span class="label-ar ar" dir="rtl" lang="ar">أكل مش هتاكله</span></label>
+        <input class="input" id="f-food" type="text" placeholder="One line">
+      </div>
+
+      <div class="field">
+        <label class="label" for="f-email">Email <span class="label-opt">optional</span> <span class="label-ar ar" dir="rtl" lang="ar">إيميل (اختياري)</span></label>
+        <input class="input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+      </div>
+
+      <button type="submit" class="btn btn-solid btn-send" id="submit">
+        <span class="btn-en">Send my registration</span>
+        <span class="btn-ar ar" dir="rtl" lang="ar">ابعت التسجيل</span>
+      </button>
+      <p class="form-note" id="form-note" role="status"></p>
+      <p class="fallback">Nothing is booked or paid for here. <a href="https://docs.google.com/forms/d/e/1FAIpQLSeiAivcDJPOjs3KDxQJnkIZYE7KiKePnb7Qkok0TBIeS_KPNA/viewform" target="_blank" rel="noopener">Prefer the longer form?</a></p>
+      <p class="fallback ar" dir="rtl" lang="ar">مفيش حجز ولا دفع هنا. <a href="https://docs.google.com/forms/d/e/1FAIpQLSeiAivcDJPOjs3KDxQJnkIZYE7KiKePnb7Qkok0TBIeS_KPNA/viewform" target="_blank" rel="noopener">تفضل الاستبيان الأطول؟</a></p>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <p class="done-t">Got it. Your answers are with me.</p>
+      <p class="done-ar ar" dir="rtl" lang="ar">وصلتني إجاباتك.</p>
+      <p class="body">I reply on WhatsApp, usually the same day. If you want to add anything, message me now.</p>
+      <p class="body ar" dir="rtl" lang="ar">برد عليك على واتساب، غالبًا في نفس اليوم. لو عايز تضيف حاجة، كلمني دلوقتي.</p>
+      <a class="btn btn-solid" id="wa" href="https://wa.me/201004079223">
+        <span class="btn-en">Message me on WhatsApp</span>
+        <span class="btn-ar ar" dir="rtl" lang="ar">كلمني على واتساب</span>
+      </a>
+    </div>
+
+    <p class="back"><a href="index.html">Back to the page <span class="ar" dir="rtl" lang="ar">ارجع للصفحة</span></a></p>
+  </section>
+
+  <footer class="closing">
+    <p>Nothing is booked or paid for from this page.</p>
+    <p class="ar" dir="rtl" lang="ar">مفيش حجز ولا دفع من الصفحة دي.</p>
+  </footer>
+
+</main>
+
+<script src="register.js"></script>
+</body>
+</html>
