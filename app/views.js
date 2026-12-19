@@ -12,10 +12,27 @@
       (sub ? '<p class="app-sub">' + sub + '</p>' : '');
   }
 
-  function secHead(en, ar, act) {
-    return '<div class="sec-head"><div><div class="sec-h">' + esc(en) + '</div>' +
+  function secHead(en, ar, act, label) {
+    return '<div class="sec-head"><div>' +
+      (label ? '<span class="sec-label">' + esc(label) + '</span>' : '') +
+      '<span class="sec-h">' + esc(en) + '</span>' +
       '<span class="sec-h-ar ar" dir="rtl" lang="ar">' + esc(ar) + '</span></div>' +
       (act ? '<div class="sec-act">' + act + '</div>' : '') + '</div>';
+  }
+
+  var TABS = [
+    { key: 'today', en: 'Today', ar: 'النهاردة', path: '' },
+    { key: 'clients', en: 'Clients', ar: 'العملاء', path: 'clients' },
+    { key: 'money', en: 'Money', ar: 'الفلوس', path: 'money' }
+  ];
+
+  function renderTabs(active) {
+    var box = document.getElementById('tabs');
+    if (!box) return;
+    box.innerHTML = TABS.map(function (t) {
+      return '<button class="cw-tab" type="button" data-go="' + t.path + '"' +
+        (t.key === active ? ' aria-current="page"' : '') + '>' + esc(t.en) + '</button>';
+    }).join('');
   }
 
   function clientRow(c, right, detail) {
@@ -38,12 +55,12 @@
     var upcoming = clients.filter(function (c) { return clean(c.nextAt) !== ''; })
       .sort(function (a, b) { return String(a.nextAt).localeCompare(String(b.nextAt)); }).slice(0, 4);
 
-    var html = '<p class="app-eyebrow">Coach workspace</p>' + h1('Today', 'النهاردة',
-      'Who is due, who owes, and what is next. <span class="ar" dir="rtl" lang="ar" style="display:block;margin-top:4px">مين مستني، ومين عليه فلوس، وإيه اللي جاي.</span>');
+    renderTabs('today');
+    var html = '';
 
     html += '<div class="stats">' +
       W.statBox(String(clients.length), 'clients') +
-      W.statBox(String(due.length), 'due a check-in', due.length > 0) +
+      W.statBox(String(due.length), 'due', due.length > 0) +
       W.statBox(owed > 0 ? egp(owed) : '0', 'owed', owed > 0) +
     '</div>';
 
@@ -113,11 +130,10 @@
       return hay.indexOf(q) >= 0;
     }) : clients;
 
-    var html = '<button class="btn btn-sm" type="button" data-go="">Today</button>' +
-      h1('Clients', 'العملاء', clients.length + ' in your book. <span class="ar" dir="rtl" lang="ar" style="display:block;margin-top:4px">' + clients.length + ' عميل عندك.</span>') +
-      '<input class="search" id="q" type="search" placeholder="Search clients" value="' + esc(query || '') + '" autocomplete="off">' +
+    renderTabs('clients');
+    var html = '<input class="search" id="q" type="search" placeholder="Search clients · دوّر على عميل" value="' + esc(query || '') + '" autocomplete="off">' +
       '<div class="acts"><button class="btn btn-solid" type="button" data-go="new">New client <span class="ar" dir="rtl" lang="ar">عميل جديد</span></button></div>' +
-      '<section class="sec">' + secHead('The book', 'دفتر العملاء');
+      '<section class="sec">' + secHead('The book', 'دفتر العملاء', null, clients.length + ' clients');
 
     if (!shown.length) {
       html += '<p class="p">' + (q ? 'Nothing matches that search.' : 'No clients yet. Add the first one.') + '</p>';
@@ -161,8 +177,9 @@
     var paid = W.paidBy(id);
     var owed = W.owedBy(c);
 
-    var html = '<button class="btn btn-sm" type="button" data-go="clients">All clients</button>' +
-      '<h1 class="app-h1" style="margin-top:16px">' + esc(clean(c.name) || 'Client') + '</h1>' +
+    renderTabs('clients');
+    var html = '<button class="btn btn-sm" type="button" data-go="clients" style="margin-top:22px">All clients</button>' +
+      '<h1 class="app-h1" style="margin-top:18px">' + esc(clean(c.name) || 'Client') + '</h1>' +
       '<p class="app-h1-ar ar" dir="rtl" lang="ar">' + esc(clean(c.goal) || 'عميل') + '</p>';
 
     html += '<div class="acts">' +
@@ -263,10 +280,9 @@
     var owed = W.totalOwed();
     var paid = rows.reduce(function (s, r) { return s + r.paid; }, 0);
 
-    var html = '<button class="btn btn-sm" type="button" data-go="">Today</button>' +
-      h1('Money', 'الفلوس', 'What came in, what is owed, and what is late. <span class="ar" dir="rtl" lang="ar" style="display:block;margin-top:4px">اللي دخل، واللي لسه، والمتأخر.</span>') +
-      '<div class="stats">' + W.statBox(egp(paid), 'received') + W.statBox(egp(owed), 'owed', owed > 0) + W.statBox(String(rows.filter(function (r) { return r.owed > 0; }).length), 'late clients', owed > 0) + '</div>' +
-      '<section class="sec">' + secHead('By client', 'حسب العميل');
+    renderTabs('money');
+    var html = '<div class="stats">' + W.statBox(egp(paid), 'received') + W.statBox(egp(owed), 'owed', owed > 0) + W.statBox(String(rows.filter(function (r) { return r.owed > 0; }).length), 'late clients', owed > 0) + '</div>' +
+      '<section class="sec">' + secHead('By client', 'حسب العميل', null, 'Money');
     html += rows.map(function (r) {
       var right = r.owed > 0 ? '<span class="v-late">' + esc(egp(r.owed)) + '</span><small>late ' + r.late + 'd</small>' : '<span class="v-ok">clear</span>';
       return clientRow(r.c, right, 'Fee ' + esc(clean(r.c.fee) ? egp(r.c.fee) : '—') + (clean(r.c.due) ? ' · due ' + esc(fmt(r.c.due)) : '') + ' · paid ' + esc(egp(r.paid)));

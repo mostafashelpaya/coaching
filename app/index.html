@@ -13,16 +13,23 @@
 </head>
 <body>
 <div class="app-wrap">
-  <header class="app-top">
-    <a class="app-brand" href="#/">Coach workspace
-      <span class="app-brand-ar ar" dir="rtl" lang="ar">مساحة شغل الكوتش</span>
-    </a>
-    <button class="app-lock" id="lock" type="button" hidden>Lock</button>
+  <header class="cw-hero">
+    <h1 class="cw-title">Coach workspace</h1>
+    <p class="cw-sub">Your clients, your programs, your money</p>
+    <p class="cw-intro">Everything about the people you coach in one place: who is due, what they owe, what you did with them, and what comes next.</p>
+    <p class="cw-intro-ar ar" dir="rtl" lang="ar">كل حاجة عن اللي بتدربهم في مكان واحد: مين مستني، ومين عليه فلوس، وعملت إيه معاه، وإيه اللي جاي.</p>
+    <p class="cw-brand">Coach Mostafa Shelpaya</p>
   </header>
+
+  <nav class="cw-tabs" id="tabs" aria-label="Sections"></nav>
+
   <main id="app"><p class="quiet">Opening…</p></main>
+
   <footer class="foot">
+    <span class="cw-brand" style="margin:0 0 8px">Coach Mostafa Shelpaya</span>
     Your records are saved in your own Google account, in a sheet only you can open.
     <span class="ar" dir="rtl" lang="ar" style="display:block;margin-top:4px">سجلاتك محفوظة في حسابك على جوجل، في شيت إنت لوحدك اللي بتفتحه.</span>
+    <button class="app-lock" id="lock" type="button" hidden>Lock this device</button>
   </footer>
 </div>
 <script src="app.js"></script>
