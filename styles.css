@@ -96,6 +96,7 @@ h1 {
 .btn-ghost .btn-ar { color: var(--ink-3); }
 
 .hero-figure {
+    animation: heroIn 340ms cubic-bezier(.2, .7, .3, 1) both;
     margin: 24px 0 28px;
     width: 100%;
     overflow: hidden;
@@ -455,20 +456,24 @@ button.btn { width: 100%; font: inherit; cursor: pointer; }
     .wrap > #app { max-width: none; }
 
     .hero {
-        position: relative;
-        min-height: 1120px;
-        padding-right: 356px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 44px;
+        align-items: start;
+        padding-right: 0;
     }
-    .hero-head, .hero-body { min-width: 0; max-width: 470px; }
+    .hero-head { grid-column: 1; grid-row: 1; min-width: 0; max-width: 470px; }
+    .hero-body { grid-column: 1; grid-row: 2; min-width: 0; max-width: 470px; }
     .hero-figure {
-        position: absolute;
-        top: 0;
-        right: 0;
-        width: 300px;
-        max-width: 300px;
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        width: auto;
+        max-width: none;
+        height: clamp(360px, calc(100vh - 210px), 720px);
         margin: 0;
         border-radius: 18px;
     }
+    .hero-figure img { height: 100%; width: auto; max-width: none; }
 
     h1 { font-size: 66px; margin-top: 22px; }
     .role { margin-top: 12px; }
@@ -577,3 +582,21 @@ section[id], .closing { scroll-margin-top: 20px; }
 
 /* FAQ answer: height eases instead of snapping (JS adds the animation; without it the toggle still works) */
 .faq-a { overflow: hidden; }
+
+@keyframes heroIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-figure { animation: none; }
+}
+
+/* Phone: pull the hero together so the top of the photo shows on the first screen. */
+@media (max-width: 899px) {
+    .hero-head h1 { margin-top: 28px; }
+    .hero .role { margin-top: 12px; }
+    .hero .lede { margin-top: 28px; }
+    .hero .ctas { margin-top: 26px; }
+    .hero-figure { margin-top: 18px; }
+}
