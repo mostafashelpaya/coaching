@@ -5,7 +5,7 @@
     var KEYS = ['timestamp', 'name', 'phone', 'age', 'city', 'gender', 'goal', 'skill_target', 'timeline',
         'trains_at', 'equipment', 'days_per_week', 'training_days', 'session_length', 'time_of_day',
         'experience', 'pullups', 'pushups', 'dips', 'gym_numbers', 'skills', 'injuries', 'injury_detail',
-        'medical', 'sleep', 'wants_nutrition', 'notes'];
+        'medical', 'sleep', 'wants_nutrition', 'notes', 'package'];
 
     var LABELS = {
         name: 'Name', phone: 'WhatsApp', age: 'Age', city: 'City or area', gender: 'Gender',
@@ -14,7 +14,7 @@
         session_length: 'Session length', time_of_day: 'Time of day', experience: 'Experience',
         pullups: 'Max pull-ups', pushups: 'Max push-ups', dips: 'Max dips', gym_numbers: 'Gym numbers',
         skills: 'Skills you have', injuries: 'Injury or pain', injury_detail: 'Where and what',
-        medical: 'Medical', sleep: 'Sleep', wants_nutrition: 'Nutrition plan', notes: 'Notes'
+        medical: 'Medical', sleep: 'Sleep', wants_nutrition: 'Nutrition plan', notes: 'Notes', package: 'Package'
     };
 
     var form = document.getElementById('reg-form');

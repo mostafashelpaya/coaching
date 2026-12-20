@@ -7,7 +7,7 @@
     var KEYS = ['timestamp', 'name', 'phone', 'age', 'city', 'gender', 'goal', 'skill_target', 'timeline',
         'trains_at', 'equipment', 'days_per_week', 'training_days', 'session_length', 'time_of_day',
         'experience', 'pullups', 'pushups', 'dips', 'gym_numbers', 'skills', 'injuries', 'injury_detail',
-        'medical', 'sleep', 'wants_nutrition', 'notes'];
+        'medical', 'sleep', 'wants_nutrition', 'notes', 'package'];
 
     var REQUIRED = {
         name: 'your name', phone: 'your WhatsApp number', age: 'your age', goal: 'your goal',
@@ -175,6 +175,30 @@
     });
 
     form.addEventListener('submit', function (event) { event.preventDefault(); });
+
+    // Package carried from the offer cards
+    function selectPill(key, value) {
+        var pills = form.querySelector('.pills[data-key="' + key + '"]');
+        if (!pills) { return; }
+        var want = (value || '').toLowerCase();
+        Array.prototype.forEach.call(pills.querySelectorAll('.pill'), function (pill) {
+            if ((pill.getAttribute('data-value') || '').toLowerCase() === want) { pill.click(); }
+        });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-package]'), function (btn) {
+        btn.addEventListener('click', function () { selectPill('package', btn.getAttribute('data-package')); });
+    });
+    (function () {
+        var q = '';
+        try { q = new URLSearchParams(location.search).get('package') || ''; } catch (e) {}
+        if (!q) {
+            try {
+                var h = new URLSearchParams(location.hash.slice(1));
+                q = h.get('package') || '';
+            } catch (e) {}
+        }
+        if (q) { selectPill('package', q); }
+    })();
 
     conditional();
     refresh();
