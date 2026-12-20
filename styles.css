@@ -690,3 +690,288 @@ fieldset.field legend { padding: 0; margin-bottom: 10px; }
 @media (max-width: 520px) {
     .review-row { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* ==========================================================================
+   Design layer - colour, type and spacing only. No content, no structure.
+   Palette: deep ink ground, warm bone text, brand green as the accent,
+   a muted sand as the second tone for marks and badges.
+   ========================================================================== */
+:root {
+    --bg: #080b0f;
+    --bg-2: #0b1016;
+    --ink: #f5f3ef;
+    --ink-2: #c9ccc7;
+    --ink-3: #9aa29d;
+    --ink-4: #78807c;
+    --teal: #12b981;
+    --teal-lift: #1ad79a;
+    --teal-deep: #0d8f66;
+    --sand: #e7d3ae;
+    --hairline: rgba(245, 243, 239, 0.12);
+    --hairline-soft: rgba(245, 243, 239, 0.07);
+    --surface: rgba(255, 255, 255, 0.032);
+    --surface-2: rgba(255, 255, 255, 0.055);
+}
+
+body {
+    background:
+        radial-gradient(1100px 640px at 14% -10%, rgba(18, 185, 129, 0.11), transparent 62%),
+        radial-gradient(820px 500px at 96% 2%, rgba(231, 211, 174, 0.05), transparent 58%),
+        var(--bg);
+    background-attachment: fixed, fixed, scroll;
+    font-size: 15px;
+    line-height: 1.72;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    color: var(--ink);
+}
+
+::selection { background: rgba(18, 185, 129, 0.28); color: #fff; }
+
+a { text-decoration-color: rgba(18, 185, 129, 0.55); }
+a:hover { color: var(--teal-lift); }
+
+.rail { background: linear-gradient(180deg, transparent, var(--hairline) 12%, var(--hairline) 78%, transparent); left: 28px; }
+
+/* ---- type scale ---- */
+.kicker {
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    font-weight: 600;
+    color: var(--sand);
+}
+
+h1 {
+    font-size: 56px;
+    line-height: 0.98;
+    letter-spacing: -0.028em;
+    margin-top: 34px;
+    text-wrap: balance;
+}
+
+.role { margin-top: 16px; font-size: 14.5px; color: var(--ink-2); }
+
+.lede { margin-top: 34px; font-size: 15px; line-height: 1.78; color: var(--ink-2); max-width: 330px; }
+.lede.ar { margin-top: 10px; color: var(--ink-3); }
+
+h2 {
+    font-size: 34px;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin-top: 20px;
+    text-wrap: balance;
+}
+
+.h2-ar { margin-top: 9px; font-size: 16.5px; color: var(--ink-3); }
+
+.body { margin-top: 22px; font-size: 15px; line-height: 1.78; color: var(--ink-2); }
+.body.ar { margin-top: 9px; }
+
+.section { margin-top: 92px; }
+
+.note { color: var(--ink-3); }
+
+/* ---- buttons ---- */
+.btn {
+    padding: 15px 22px 14px;
+    border-radius: 12px;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.btn-en { font-size: 13.5px; letter-spacing: 0.005em; }
+.btn-ar { font-size: 12.5px; margin-top: 4px; }
+
+.btn-solid {
+    background: linear-gradient(180deg, var(--teal-lift), var(--teal-deep));
+    border-color: rgba(26, 215, 154, 0.55);
+    color: #04110c;
+    box-shadow: 0 12px 28px rgba(18, 185, 129, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.btn-solid .btn-en { color: #04110c; }
+.btn-solid .btn-ar { color: rgba(4, 17, 12, 0.72); }
+.btn-solid:hover { transform: translateY(-1px); box-shadow: 0 16px 34px rgba(18, 185, 129, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+
+.btn-ghost { border-color: var(--hairline); background: var(--surface); }
+.btn-ghost:hover { background: var(--surface-2); border-color: rgba(245, 243, 239, 0.22); }
+
+.ctas { gap: 12px; margin-top: 30px; }
+
+/* ---- hero figure ---- */
+.hero-figure {
+    border-radius: 20px;
+    border-color: var(--hairline-soft);
+    background: linear-gradient(180deg, #101720, #0a0f14);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+}
+
+/* ---- proof ---- */
+.proof { margin-top: 68px; padding-top: 24px; }
+.proof-n { font-size: 36px; font-variant-numeric: tabular-nums; }
+.proof-l { font-size: 10.5px; letter-spacing: 0.13em; color: var(--ink-4); }
+.proof-detail { color: var(--ink-2); }
+
+/* ---- steps ---- */
+.steps li { padding: 22px 0; }
+.step-n { color: var(--teal); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---- cards ---- */
+.cards { gap: 16px; margin-top: 32px; }
+
+.card {
+    border-radius: 20px;
+    border-color: var(--hairline-soft);
+    padding: 26px 22px 24px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+}
+
+.card-featured {
+    border-color: rgba(18, 185, 129, 0.42);
+    background: linear-gradient(180deg, rgba(18, 185, 129, 0.14), rgba(18, 185, 129, 0.03) 58%, rgba(255, 255, 255, 0.02));
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(26, 215, 154, 0.18);
+}
+
+.card-badge { display: flex; align-items: flex-start; }
+
+.card-tag { margin-bottom: 0; }
+
+.card-featured .card-badge {
+    display: inline-flex;
+    flex-direction: column;
+    align-self: flex-start;
+    padding: 6px 12px 7px;
+    border-radius: 999px;
+    background: rgba(231, 211, 174, 0.1);
+    border: 1px solid rgba(231, 211, 174, 0.3);
+    margin-bottom: 14px;
+}
+
+.card-featured .card-tag { color: var(--sand); font-size: 9.5px; letter-spacing: 0.18em; }
+.card-featured .card-tag.ar { margin: 2px 0 0; font-size: 10.5px; letter-spacing: 0; color: rgba(231, 211, 174, 0.78); }
+
+.card-title { font-size: 24px; letter-spacing: -0.018em; }
+.card-title.ar { font-size: 14px; margin-top: 5px; }
+
+.card-list { gap: 12px; margin-top: 18px; }
+.card-list li { color: var(--ink-2); }
+.card-list li::before { top: 9px; width: 4px; height: 4px; background: var(--teal); }
+
+.card .btn { border-radius: 11px; }
+
+/* ---- FAQ / terms ---- */
+.faq summary { padding: 19px 32px 19px 0; }
+.faq summary::after { color: var(--teal); }
+.faq details[open] summary { color: var(--ink); }
+
+/* ---- form ---- */
+.form { gap: 24px; margin-top: 32px; }
+
+.label { font-size: 11.5px; letter-spacing: 0.13em; color: #aeb8b3; }
+
+.input {
+    height: 50px;
+    border-radius: 12px;
+    border-color: rgba(245, 243, 239, 0.14);
+    background: rgba(255, 255, 255, 0.035);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.input:hover { border-color: rgba(245, 243, 239, 0.24); }
+.input:focus {
+    outline: none;
+    border-color: rgba(18, 185, 129, 0.75);
+    box-shadow: 0 0 0 3px rgba(18, 185, 129, 0.16);
+}
+
+.pill {
+    border-color: rgba(245, 243, 239, 0.15);
+    background: rgba(255, 255, 255, 0.02);
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.pill:hover { border-color: rgba(18, 185, 129, 0.5); color: var(--ink); }
+.pill[aria-pressed="true"] {
+    border-color: rgba(26, 215, 154, 0.6);
+    background: linear-gradient(180deg, var(--teal-lift), var(--teal));
+    color: #04110c;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(18, 185, 129, 0.22);
+}
+
+/* ---- contact / closing ---- */
+.contact-label { color: var(--ink-4); }
+.closing { color: var(--ink-4); }
+
+/* ---- app preview ---- */
+.phone { border-radius: 30px; border-color: var(--hairline); box-shadow: 0 32px 70px rgba(0, 0, 0, 0.5); }
+
+/* ---- done state ---- */
+.done { border-radius: 18px; border-color: rgba(18, 185, 129, 0.32); background: linear-gradient(180deg, rgba(18, 185, 129, 0.1), rgba(18, 185, 129, 0.03)); }
+
+@media (min-width: 760px) {
+    .wrap { max-width: 720px; }
+    h1 { font-size: 70px; }
+    h2 { font-size: 42px; }
+    .lede { max-width: 400px; }
+    .cards { gap: 16px; }
+    .card { padding: 24px 20px 22px; }
+    .card-badge { min-height: 74px; }
+    .card-title { font-size: 22px; }
+    .card-list li { font-size: 13px; }
+    .section { margin-top: 112px; }
+}
+
+/* ---- Package colours: one cool family, quiet to strong ---- */
+.card:nth-child(1), .pills[data-key="package"] .pill[data-value="Monthly"] {
+    --pkg: #7fab9f; --pkg-ink: #06120f; --pkg-glow: rgba(127, 171, 159, 0.20); --pkg-line: rgba(127, 171, 159, 0.45);
+}
+.card:nth-child(2), .pills[data-key="package"] .pill[data-value="Two months"] {
+    --pkg: #22a6a6; --pkg-ink: #04120f; --pkg-glow: rgba(34, 166, 166, 0.22); --pkg-line: rgba(34, 166, 166, 0.5);
+}
+.card:nth-child(3), .pills[data-key="package"] .pill[data-value="Three months"] {
+    --pkg: #12b981; --pkg-ink: #04110c; --pkg-glow: rgba(18, 185, 129, 0.24); --pkg-line: rgba(18, 185, 129, 0.55);
+}
+
+.card { position: relative; overflow: hidden; border-color: var(--pkg-line); }
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--pkg), rgba(255, 255, 255, 0.04));
+    opacity: 0.9;
+}
+.card-featured { border-color: rgba(18, 185, 129, 0.5); }
+
+.card .btn-solid {
+    background-color: var(--pkg);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(0, 0, 0, 0.07));
+    border-color: var(--pkg);
+    color: var(--pkg-ink);
+    box-shadow: 0 12px 28px var(--pkg-glow), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.card .btn-solid .btn-en { color: var(--pkg-ink); }
+.card .btn-solid .btn-ar { color: rgba(4, 17, 12, 0.82); }
+.card .btn-solid:hover { box-shadow: 0 16px 34px var(--pkg-glow), inset 0 1px 0 rgba(255, 255, 255, 0.24); }
+
+.card .card-title { color: var(--ink); }
+.card .card-list li::before { background: var(--pkg); }
+
+.pills[data-key="package"] .pill { position: relative; padding-left: 32px; border-color: rgba(245, 243, 239, 0.14); }
+.pills[data-key="package"] .pill::before {
+    content: "";
+    position: absolute;
+    left: 14px; top: 50%;
+    width: 8px; height: 8px;
+    margin-top: -4px;
+    border-radius: 50%;
+    background: var(--pkg);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.04);
+}
+.pills[data-key="package"] .pill:hover { border-color: var(--pkg-line); }
+.pills[data-key="package"] .pill[aria-pressed="true"] {
+    background-color: var(--pkg);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.06));
+    border-color: var(--pkg);
+    color: var(--pkg-ink);
+    font-weight: 600;
+    box-shadow: 0 10px 24px var(--pkg-glow);
+}
+.pills[data-key="package"] .pill[aria-pressed="true"]::before { background: rgba(4, 17, 12, 0.55); box-shadow: none; }
