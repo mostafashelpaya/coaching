@@ -278,14 +278,13 @@
           <button type="button" class="pill" data-value="No fixed date"><span class="pill-en">No fixed date</span></button>
         </div>
       </fieldset>
-      <p class="step-title"><span class="step-n">3</span> Where and how you train <span class="step-ar ar" dir="rtl" lang="ar">مكان التمرين وطريقته</span></p>
+      <p class="step-title"><span class="step-n">3</span> How you train <span class="step-ar ar" dir="rtl" lang="ar">طريقة التمرين</span></p>
       <fieldset class="field">
-        <legend class="label">Where you train <span class="label-ar ar" dir="rtl" lang="ar">مكان التمرين</span></legend>
+        <legend class="label">How do you train <span class="label-ar ar" dir="rtl" lang="ar">كيف تتمرن</span></legend>
         <div class="pills" data-key="trains_at" data-required="1">
-          <button type="button" class="pill" data-value="Gym"><span class="pill-en">Gym</span><span class="pill-ar ar" dir="rtl" lang="ar">جيم</span></button>
-          <button type="button" class="pill" data-value="Home"><span class="pill-en">Home</span><span class="pill-ar ar" dir="rtl" lang="ar">البيت</span></button>
-          <button type="button" class="pill" data-value="Outdoors or park"><span class="pill-en">Outdoors or park</span><span class="pill-ar ar" dir="rtl" lang="ar">خارج المنزل أو حديقة</span></button>
-          <button type="button" class="pill" data-value="A mix"><span class="pill-en">A mix</span><span class="pill-ar ar" dir="rtl" lang="ar">مزيج</span></button>
+          <button type="button" class="pill" data-value="Gym (weights)"><span class="pill-en">Gym (weights)</span><span class="pill-ar ar" dir="rtl" lang="ar">جيم (حديد)</span></button>
+          <button type="button" class="pill" data-value="Calisthenics"><span class="pill-en">Calisthenics</span><span class="pill-ar ar" dir="rtl" lang="ar">كالستينكس</span></button>
+          <button type="button" class="pill" data-value="Both"><span class="pill-en">Both</span><span class="pill-ar ar" dir="rtl" lang="ar">كلاهما</span></button>
         </div>
       </fieldset>
       <fieldset class="field">
@@ -352,7 +351,7 @@
           <button type="button" class="pill" data-value="2+ years"><span class="pill-en">2+ years</span><span class="pill-ar ar" dir="rtl" lang="ar">أكثر من سنتين</span></button>
         </div>
       </fieldset>
-      <fieldset class="field">
+      <fieldset class="field" data-branch="cal">
         <legend class="label">Max pull-ups <span class="label-ar ar" dir="rtl" lang="ar">أقصى عدد عقلة</span></legend>
         <div class="pills" data-key="pullups">
           <button type="button" class="pill" data-value="0"><span class="pill-en">0</span></button>
@@ -362,7 +361,7 @@
           <button type="button" class="pill" data-value="15+"><span class="pill-en">15+</span></button>
         </div>
       </fieldset>
-      <fieldset class="field">
+      <fieldset class="field" data-branch="cal">
         <legend class="label">Max push-ups <span class="label-ar ar" dir="rtl" lang="ar">أقصى عدد ضغط</span></legend>
         <div class="pills" data-key="pushups">
           <button type="button" class="pill" data-value="0-10"><span class="pill-en">0-10</span></button>
@@ -372,7 +371,7 @@
           <button type="button" class="pill" data-value="50+"><span class="pill-en">50+</span></button>
         </div>
       </fieldset>
-      <fieldset class="field">
+      <fieldset class="field" data-branch="cal">
         <legend class="label">Max dips <span class="label-ar ar" dir="rtl" lang="ar">أقصى عدد ديبس</span></legend>
         <div class="pills" data-key="dips">
           <button type="button" class="pill" data-value="0-10"><span class="pill-en">0-10</span></button>
@@ -382,11 +381,11 @@
           <button type="button" class="pill" data-value="50+"><span class="pill-en">50+</span></button>
         </div>
       </fieldset>
-      <div class="field">
+      <div class="field" data-branch="gym">
         <label class="label" for="f-gym_numbers">Gym numbers, optional <span class="label-ar ar" dir="rtl" lang="ar">أرقامك في الجيم (اختياري)</span></label>
         <input class="input" id="f-gym_numbers" data-key="gym_numbers" type="text" placeholder="Squat, bench, deadlift">
       </div>
-      <fieldset class="field">
+      <fieldset class="field" data-branch="cal">
         <legend class="label">Skills you have now <span class="label-ar ar" dir="rtl" lang="ar">المهارات الحالية</span></legend>
         <div class="pills multi" data-key="skills" data-multi="1">
           <button type="button" class="pill" data-value="Handstand"><span class="pill-en">Handstand</span><span class="pill-ar ar" dir="rtl" lang="ar">الوقوف على اليدين</span></button>

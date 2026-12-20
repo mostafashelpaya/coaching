@@ -56,6 +56,7 @@
                 state[key] = values.join(', ');
                 if (key === 'goal') { conditional(); }
                 if (key === 'injuries') { conditional(); }
+                if (key === 'trains_at') { conditional(); }
                 refresh();
             });
         });
@@ -69,7 +70,37 @@
         });
     });
 
+    function clearBranch(el) {
+        var group = el.querySelector('.pills[data-key]');
+        if (group) {
+            var key = group.getAttribute('data-key');
+            state[key] = '';
+            Array.prototype.forEach.call(group.querySelectorAll('.pill'), function (p) {
+                p.setAttribute('aria-pressed', 'false');
+                p.setAttribute('aria-checked', 'false');
+            });
+        }
+        var input = el.querySelector('input[data-key]');
+        if (input) {
+            input.value = '';
+            state[input.getAttribute('data-key')] = '';
+        }
+    }
+
+    function branch() {
+        var t = state.trains_at || '';
+        var showGym = t === 'Gym (weights)' || t === 'Both';
+        var showCal = t === 'Calisthenics' || t === 'Both';
+        Array.prototype.forEach.call(form.querySelectorAll('[data-branch]'), function (el) {
+            var want = el.getAttribute('data-branch') === 'gym' ? showGym : showCal;
+            if (el.hidden === !want) { return; }
+            el.hidden = !want;
+            if (!want) { clearBranch(el); }
+        });
+    }
+
     function conditional() {
+        branch();
         var skill = fieldOf('skill_target');
         if (skill) {
             var want = state.goal === 'Learn a skill';
