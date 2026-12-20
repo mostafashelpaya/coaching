@@ -54,8 +54,8 @@ a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(1
 }
 
 .kicker {
-    font-size: 10px;
-    letter-spacing: 0.3em;
+    font-size: 11.5px;
+    letter-spacing: 0.26em;
     text-transform: uppercase;
     color: var(--teal);
 }
@@ -86,7 +86,7 @@ h1 {
 }
 
 .btn-en { display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.01em; }
-.btn-ar { display: block; font-size: 12px; margin-top: 3px; }
+.btn-ar { display: block; font-size: 12.5px; margin-top: 3px; }
 
 .btn-solid { background: var(--teal); border-color: var(--teal); color: #0b0e13; }
 .btn-solid .btn-en { color: #0b0e13; }
@@ -134,7 +134,7 @@ h1 {
 
 .proof-l {
     margin-top: 9px;
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.5;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -157,7 +157,7 @@ h2 {
     margin-top: 24px;
 }
 
-.h2-ar { margin-top: 10px; font-size: 15px; }
+.h2-ar { margin-top: 10px; font-size: 16px; }
 
 .body { margin-top: 26px; font-size: 14px; line-height: 1.8; color: var(--ink-2); }
 .body.ar { margin-top: 8px; color: var(--ink-3); }
@@ -194,7 +194,7 @@ h2 {
     background: linear-gradient(180deg, rgba(18, 185, 129, 0.1), rgba(18, 185, 129, 0.03));
 }
 
-.card-tag { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); margin-bottom: 12px; }
+.card-tag { font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); margin-bottom: 12px; }
 .card-tag.ar { letter-spacing: 0; text-transform: none; font-size: 11px; margin: 4px 0 14px; }
 
 .card-title { font-family: 'Instrument Serif', Georgia, serif; font-weight: 300; font-size: 22px; letter-spacing: -0.02em; }
@@ -203,7 +203,7 @@ h2 {
 .card-body { margin-top: 14px; font-size: 13.5px; line-height: 1.8; color: var(--ink-2); }
 .card-body.ar { margin-top: 6px; color: var(--ink-3); }
 
-.note { margin-top: 20px; font-size: 12px; line-height: 1.7; color: var(--ink-4); }
+.note { margin-top: 20px; font-size: 12.5px; line-height: 1.7; color: var(--ink-4); }
 .note.ar { margin-top: 4px; }
 
 .form { margin-top: 30px; display: grid; gap: 22px; }
@@ -212,13 +212,13 @@ h2 {
 
 .label {
     display: block;
-    font-size: 11px;
-    letter-spacing: 0.12em;
+    font-size: 12px;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #9db0aa;
+    color: #b7c6c1;
 }
 
-.label-ar { display: block; letter-spacing: 0; text-transform: none; font-size: 12px; color: var(--ink-4); margin: 3px 0 0; }
+.label-ar { display: block; letter-spacing: 0; text-transform: none; font-size: 13px; color: var(--ink-3); margin: 4px 0 0; }
 
 .input {
     width: 100%;
@@ -256,10 +256,10 @@ h2 {
 
 .btn-send { margin-top: 6px; cursor: pointer; }
 
-.form-note { font-size: 12px; line-height: 1.6; color: var(--ink-4); min-height: 18px; }
+.form-note { font-size: 12.5px; line-height: 1.6; color: var(--ink-4); min-height: 18px; }
 .form-note.warn { color: #e0a98a; }
 
-.fallback { font-size: 12px; line-height: 1.7; color: var(--ink-4); }
+.fallback { font-size: 12.5px; line-height: 1.7; color: var(--ink-4); }
 .fallback.ar { margin-top: 2px; }
 
 .contact { margin-top: 26px; }
@@ -267,8 +267,8 @@ h2 {
 .contact-row { padding: 16px 0; border-top: 1px solid var(--hairline-soft); }
 .contact-row:first-child { border-top: 0; padding-top: 4px; }
 
-.contact-label { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-4); }
-.contact-label .ar { display: block; letter-spacing: 0; text-transform: none; font-size: 11px; margin: 3px 0 0; }
+.contact-label { font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-4); }
+.contact-label .ar { display: block; letter-spacing: 0; text-transform: none; font-size: 12px; margin: 4px 0 0; }
 
 .contact-row a { display: inline-block; margin-top: 6px; font-size: 14px; color: var(--ink); }
 
@@ -277,17 +277,27 @@ h2 {
 
 .float {
     position: fixed;
-    right: 18px;
-    bottom: 18px;
-    width: 56px;
-    height: 56px;
+    right: 24px;
+    bottom: 24px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
     background: var(--teal);
     color: #0b0e13;
-    display: grid;
+    display: none;
     place-items: center;
     box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
     z-index: 20;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.float svg { width: 22px; height: 22px; }
+
+.float.is-hidden { opacity: 0; pointer-events: none; transform: scale(0.85); }
+
+/* Only where the window leaves a gutter beside the text column. */
+@media (min-width: 1200px) {
+    .float { display: grid; }
 }
 
 @media (min-width: 760px) {
@@ -324,25 +334,25 @@ h2 {
 /* ---- Client app preview ---- */
 .phone {
     margin: 32px auto 0;
-    max-width: 292px;
+    max-width: 360px;
     border-radius: 28px;
     overflow: hidden;
-    border: 1px solid rgba(241, 244, 243, 0.13);
-    background: #f7f5f2;
+    border: 1px solid rgba(241, 244, 243, 0.16);
+    background: #0b0e13;
     box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
 }
 .phone img { display: block; width: 100%; height: auto; }
 
-.figcap { margin-top: 16px; font-size: 11px; line-height: 1.7; color: var(--ink-4); text-align: center; }
-.figcap.ar { margin-top: 3px; font-size: 11.5px; text-align: center; }
+.figcap { margin-top: 16px; font-size: 12px; line-height: 1.7; color: var(--ink-4); text-align: center; }
+.figcap.ar { margin-top: 3px; font-size: 12.5px; text-align: center; }
 
 /* ---- How a week looks ---- */
 .week { margin-top: 28px; }
 .week-row { padding: 20px 0; border-top: 1px solid var(--hairline-soft); }
 .week-row:first-child { border-top: 0; padding-top: 2px; }
 
-.week-t { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); }
-.week-t .ar { display: inline; letter-spacing: 0; text-transform: none; font-size: 12px; color: var(--ink-4); margin-inline-start: 8px; }
+.week-t { font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); }
+.week-t .ar { display: block; letter-spacing: 0; text-transform: none; font-size: 13px; color: var(--ink-3); margin: 4px 0 0; }
 
 .week-d { margin-top: 9px; font-size: 14px; line-height: 1.8; color: var(--ink-2); }
 .week-d.ar { margin-top: 5px; color: var(--ink-3); }
@@ -391,3 +401,168 @@ button.btn { width: 100%; font: inherit; cursor: pointer; }
 
 .back { margin-top: 30px; font-size: 12px; color: var(--ink-4); }
 .back .ar { display: inline; font-size: 12px; margin-inline-start: 6px; }
+
+/* ---- Jump menu at the top ---- */
+.jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding-bottom: 14px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--hairline-soft);
+}
+
+.jump a { display: block; padding: 3px 0; text-decoration: none; }
+
+.jump-en {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+}
+
+.jump-ar { display: block; font-size: 12px; margin-top: 2px; color: var(--ink-3); }
+
+.jump a:first-child .jump-en { color: var(--teal); }
+
+.jump a:hover .jump-en, .jump a:focus-visible .jump-en { color: var(--teal); }
+
+/* ---- Disabled button reads as disabled ---- */
+.btn[aria-disabled="true"],
+.btn[aria-disabled="true"]:hover,
+.btn[aria-disabled="true"]:focus {
+    background: rgba(241, 244, 243, 0.05);
+    border-color: rgba(241, 244, 243, 0.12);
+    color: var(--ink-4);
+    cursor: not-allowed;
+}
+
+.btn[aria-disabled="true"] .btn-en,
+.btn[aria-disabled="true"] .btn-ar { color: var(--ink-4); }
+
+/* ---- Client app preview ---- */
+.app-shot { margin-top: 0; }
+
+/* ---- Wider desktop layout ---- */
+@media (min-width: 900px) {
+    .wrap { max-width: 1000px; padding: 56px 36px 150px; }
+    .wrap > .section, .wrap > .audience, .wrap > .closing { max-width: 760px; }
+    .wrap > #app { max-width: none; }
+
+    .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 400px;
+        column-gap: 56px;
+        align-items: start;
+    }
+    .hero-copy { min-width: 0; }
+    .hero-figure { margin: 0; max-width: 400px; }
+
+    h1 { font-size: 66px; margin-top: 22px; }
+    .role { margin-top: 12px; }
+    .lede { margin-top: 20px; }
+    .lede, .lede.ar { max-width: 430px; }
+    .ctas { margin-top: 22px; }
+
+    .coach { max-width: 820px; }
+
+    #app { display: flex; gap: 56px; align-items: flex-start; }
+    .app-copy { flex: 1 1 auto; max-width: 560px; }
+    .app-shot { flex: 0 0 380px; }
+    .phone { margin-top: 0; }
+}
+
+/* On a phone the preview gets the full width of the column so the app's Arabic labels stay readable. */
+@media (max-width: 899px) {
+    .app-shot { margin-left: -34px; margin-right: -18px; }
+    .phone { max-width: none; }
+}
+
+/* ================= Motion ================= */
+/* Everything below is plain CSS transitions; nothing is required for the page to read. */
+
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+
+section[id], .closing { scroll-margin-top: 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+    html.anim .reveal { opacity: 1 !important; transform: none !important; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Scroll reveals: 16px rise, 260ms, never replays */
+    html.anim .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 200ms ease-out, transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1);
+        transition-delay: var(--d, 0ms);
+    }
+    html.anim .reveal.in { opacity: 1; transform: none; }
+
+    /* Stagger inside each group */
+    .coach-item:nth-child(2) { --d: 70ms; }
+    .coach-item:nth-child(3) { --d: 140ms; }
+    .steps li:nth-child(2) { --d: 60ms; }
+    .steps li:nth-child(3) { --d: 120ms; }
+    .steps li:nth-child(4) { --d: 180ms; }
+    .cards .card:nth-child(2) { --d: 80ms; }
+    .week-row:nth-child(2) { --d: 60ms; }
+    .week-row:nth-child(3) { --d: 120ms; }
+    .week-row:nth-child(4) { --d: 180ms; }
+    .faq details:nth-child(2) { --d: 50ms; }
+    .faq details:nth-child(3) { --d: 100ms; }
+    .faq details:nth-child(4) { --d: 150ms; }
+    .faq details:nth-child(5) { --d: 200ms; }
+    .contact-row:nth-child(2) { --d: 60ms; }
+    .contact-row:nth-child(3) { --d: 120ms; }
+
+    /* The app preview drifts a little */
+    .app-shot .phone { animation: phone-drift 8s ease-in-out infinite alternate; }
+
+    @keyframes phone-drift {
+        from { transform: translateY(0); }
+        to { transform: translateY(-6px); }
+    }
+}
+
+/* Hover and press */
+.btn {
+    transition: transform 160ms ease, box-shadow 200ms ease,
+                background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.btn-solid:hover { box-shadow: 0 10px 26px rgba(18, 185, 129, 0.22); }
+.btn-ghost:hover { border-color: rgba(241, 244, 243, 0.4); background: rgba(255, 255, 255, 0.03); }
+.btn:active { transform: translateY(1px); }
+.btn[aria-disabled="true"]:hover, .btn[aria-disabled="true"]:active { transform: none; box-shadow: none; }
+
+.card { transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease; }
+.card:hover { transform: translateY(-2px); border-color: rgba(241, 244, 243, 0.22); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.34); }
+.card-featured:hover { border-color: rgba(18, 185, 129, 0.6); }
+
+.pill { transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease; }
+.pill:hover { border-color: rgba(18, 185, 129, 0.55); }
+.pill:active { transform: scale(0.98); }
+
+.jump a, .contact-row a, .closing a { transition: color 150ms ease; }
+.jump a:hover .jump-en { color: var(--teal); }
+
+/* Form fields: calm focus */
+.label { transition: color 160ms ease; }
+.field:focus-within .label, .field:focus-within .label-ar { color: var(--ink); }
+.input { transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease; }
+.input:focus, .input:focus-visible {
+    outline: none;
+    border-color: rgba(18, 185, 129, 0.7);
+    box-shadow: 0 0 0 3px rgba(18, 185, 129, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* FAQ answer: height eases instead of snapping (JS adds the animation; without it the toggle still works) */
+.faq-a { overflow: hidden; }

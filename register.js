@@ -16,6 +16,7 @@
     var days = document.getElementById('f-days');
     var place = document.getElementById('f-place');
     var injuryNote = document.getElementById('f-injury-note');
+    var food = document.getElementById('f-food');
 
     var state = { goal: '', injuries: '' };
     var sent = false;
@@ -77,6 +78,7 @@
             if (state.injuries === 'Yes') { injuryNote.hidden = false; }
         }
         if (p.get('note')) { injuryNote.value = p.get('note'); }
+        if (p.get('food')) { food.value = p.get('food'); }
     })();
 
     function digits(v) { return (v || '').replace(/[^0-9]/g, ''); }
@@ -120,6 +122,7 @@
         } else if (state.injuries === 'No') {
             lines.push('إصابات أو وجع: لا');
         }
+        if (food.value.trim()) { lines.push('\u0623\u0643\u0644 \u0645\u0634 \u0628\u0627\u0643\u0644\u0647: ' + food.value.trim()); }
         return lines.join('\n');
     }
 
@@ -129,13 +132,11 @@
         note.classList.toggle('warn', gaps.length > 0 && answered() > 0);
         if (gaps.length) {
             submit.setAttribute('aria-disabled', 'true');
-            submit.style.opacity = '0.55';
             note.textContent = answered() === 0
-                ? 'Answer all of them, then send. It takes a minute.'
+                ? 'Everything here is needed except the food line.'
                 : (gaps.length === 1 ? 'Still needed: ' + gaps[0] + '.' : 'Still needed: ' + gaps.join(', ') + '.');
         } else {
             submit.removeAttribute('aria-disabled');
-            submit.style.opacity = '1';
             note.textContent = 'Ready. This sends your answers to Coach Mostafa.';
         }
     }
@@ -186,7 +187,7 @@
             place: place.value,
             injury: state.injuries,
             injuryNote: injuryNote.value.trim(),
-            food: '',
+            food: food.value.trim(),
             email: '',
             ref: id
         };
@@ -202,7 +203,6 @@
 
     function fail() {
         submit.removeAttribute('aria-disabled');
-        submit.style.opacity = '1';
         note.classList.add('warn');
         note.innerHTML = 'That did not go through. ';
         var a = document.createElement('a');
@@ -219,7 +219,6 @@
 
         var id = ref();
         submit.setAttribute('aria-disabled', 'true');
-        submit.style.opacity = '0.55';
         note.classList.remove('warn');
         note.textContent = 'Sending…';
 

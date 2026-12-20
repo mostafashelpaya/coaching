@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Register — Coach Mostafa Shelpaya</title>
-<meta name="description" content="Register as a new client: answer six questions and they come straight to Coach Mostafa.">
+<meta name="description" content="Register as a new client: answer a few questions and they come straight to Coach Mostafa.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230b0e13%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%2312b981%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
@@ -18,8 +18,8 @@
     <p class="kicker">New client · Registration</p>
     <h2>Register</h2>
     <p class="h2-ar ar" dir="rtl" lang="ar">تسجيل عميل جديد</p>
-    <p class="body">Six answers and your number. They come straight to me, and then you can message me on WhatsApp. Nothing is sent to WhatsApp unless you press the button at the end.</p>
-    <p class="body ar" dir="rtl" lang="ar">ست إجابات ورقمك. بيوصلوني على طول، وبعدها تقدر تكلمني على واتساب. مفيش حاجة بتتبعت على واتساب غير لما تدوس الزرار اللي في الآخر.</p>
+    <p class="body">Your answers and your number. They come straight to me, and then you can message me on WhatsApp. Nothing is sent to WhatsApp unless you press the button at the end.</p>
+    <p class="body ar" dir="rtl" lang="ar">إجاباتك ورقمك. بيوصلوني على طول، وبعدها تقدر تكلمني على واتساب. مفيش حاجة بتتبعت على واتساب غير لما تدوس الزرار اللي في الآخر.</p>
 
     <form class="form" id="reg-form" novalidate>
       <div class="field">
@@ -79,13 +79,16 @@
         <input class="input input-sub" id="f-injury-note" type="text" placeholder="What and where, one line" hidden>
       </fieldset>
 
+      <div class="field">
+        <label class="label" for="f-food">Food you will not eat <span class="label-ar ar" dir="rtl" lang="ar">أكل مش هتاكله</span></label>
+        <input class="input" id="f-food" type="text" placeholder="One line">
+      </div>
+
       <button type="submit" class="btn btn-solid btn-send" id="submit">
         <span class="btn-en">Send my registration</span>
         <span class="btn-ar ar" dir="rtl" lang="ar">ابعت التسجيل</span>
       </button>
       <p class="form-note" id="form-note" role="status"></p>
-      <p class="fallback">Nothing is booked or paid for here.</p>
-      <p class="fallback ar" dir="rtl" lang="ar">مفيش حجز ولا دفع هنا.</p>
     </form>
 
     <div class="done" id="done" hidden>
