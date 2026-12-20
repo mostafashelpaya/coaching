@@ -184,6 +184,8 @@ h2 {
 .cards { margin-top: 30px; display: grid; gap: 14px; }
 
 .card {
+    display: flex;
+    flex-direction: column;
     border: 1px solid var(--hairline-soft);
     border-radius: 18px;
     padding: 24px;
@@ -203,6 +205,14 @@ h2 {
 
 .card-body { margin-top: 14px; font-size: 13.5px; line-height: 1.8; color: var(--ink-2); }
 .card-body.ar { margin-top: 6px; color: var(--ink-3); }
+
+.card-list { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 11px; }
+.card-list li { position: relative; padding-left: 15px; font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
+.card-list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: rgba(18, 185, 129, 0.8); }
+.card-list li .ar { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.8; color: var(--ink-3); }
+.card-list { margin-bottom: 20px; }
+.card .btn { margin-top: auto; width: 100%; }
+.terms { margin-top: 18px; }
 
 .note { margin-top: 20px; font-size: 12.5px; line-height: 1.7; color: var(--ink-4); }
 .note.ar { margin-top: 4px; }
@@ -308,7 +318,9 @@ h2 {
     h2 { font-size: 38px; }
     .lede, .body, .audience, .step-en { font-size: 15px; }
     .proof-n { font-size: 40px; }
-    .cards { grid-template-columns: 1fr 1fr; }
+    .cards { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .card { padding: 20px 18px; }
+    .card-list li { font-size: 12.5px; }
     .card-body { font-size: 14px; }
 }
 
@@ -531,6 +543,7 @@ section[id], .closing { scroll-margin-top: 20px; }
     .steps li:nth-child(3) { --d: 120ms; }
     .steps li:nth-child(4) { --d: 180ms; }
     .cards .card:nth-child(2) { --d: 80ms; }
+    .cards .card:nth-child(3) { --d: 160ms; }
     .week-row:nth-child(2) { --d: 60ms; }
     .week-row:nth-child(3) { --d: 120ms; }
     .week-row:nth-child(4) { --d: 180ms; }
