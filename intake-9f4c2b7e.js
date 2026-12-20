@@ -8,6 +8,10 @@
  var listEl = document.getElementById('list');
  var rowsEl = document.getElementById('rows');
  var cards = rowsEl;
+ var qEl = document.getElementById('q');
+ var qClear = document.getElementById('q-clear');
+ var chipsEl = document.getElementById('chips');
+ var rangesEl = document.getElementById('ranges');
  var detailEl = document.getElementById('detail');
  var dName = document.getElementById('d-name');
  var dSub = document.getElementById('d-sub');
@@ -224,14 +228,41 @@
  return t;
  }
 
- function rowEl(r, idx) {
+ var CSTORE = 'mst_contacted';
+ var allRows = [];
+ var view = { q: '', type: 'all', range: 'all', uncontacted: false };
+
+ function rowId(r) {
+ var d = waDigits(r[F.phone]);
+ return (d || clean(r[F.name]).toLowerCase()) + '|' + clean(r[F.ts]);
+ }
+ function loadContacted() {
+ try { return JSON.parse(window.localStorage.getItem(CSTORE) || '{}') || {}; } catch (e) { return {}; }
+ }
+ function saveContacted(m) {
+ try { window.localStorage.setItem(CSTORE, JSON.stringify(m)); } catch (e) {}
+ }
+ function isContacted(r) {
+ var m = loadContacted();
+ return !!m[rowId(r)];
+ }
+ function setContacted(r, on) {
+ var m = loadContacted();
+ if (on) { m[rowId(r)] = 1; } else { delete m[rowId(r)]; }
+ saveContacted(m);
+ }
+
+ function rowEl(r) {
  var b = el('button', 'row');
  b.type = 'button';
+ if (isContacted(r)) { b.className = 'row done'; }
  var main = el('div', 'row-main');
  var nm = el('div', 'row-name', clean(r[F.name]) || 'No name given');
  nm.setAttribute('dir', 'auto');
  main.appendChild(nm);
- main.appendChild(el('div', 'row-when', fmtDate(r[F.ts]) || 'Time not recorded'));
+ var when = fmtDate(r[F.ts]) || 'Time not recorded';
+ if (isContacted(r)) { when += ' · contacted'; }
+ main.appendChild(el('div', 'row-when', when));
  b.appendChild(main);
  var t = trainingType(r);
  if (t) b.appendChild(el('span', 'row-tag', t));
@@ -239,22 +270,86 @@
  return b;
  }
 
- function render(d) {
- var items = rowsFrom(d);
+ function matches(r) {
+ if (view.type !== 'all') {
+ var t = trainingType(r);
+ if (view.type === 'Both') { if (t !== 'Gym + Calisthenics') return false; }
+ else if (t !== view.type) return false;
+ }
+ if (view.uncontacted && isContacted(r)) return false;
+ if (view.range !== 'all') {
+ var ts = new Date(clean(r[F.ts])).getTime();
+ if (!ts) return false;
+ var days = parseInt(view.range, 10);
+ if (Date.now() - ts > days * 86400000) return false;
+ }
+ if (view.q) {
+ var q = view.q.toLowerCase().replace(/\s+/g, '');
+ var name = clean(r[F.name]).toLowerCase().replace(/\s+/g, '');
+ var digits = waDigits(r[F.phone]);
+ var raw = clean(r[F.phone]).replace(/[^0-9]/g, '');
+ var qd = view.q.replace(/[^0-9]/g, '');
+ if (name.indexOf(q) === -1) {
+ if (!qd) return false;
+ if (digits.indexOf(qd) === -1 && raw.indexOf(qd) === -1) return false;
+ }
+ }
+ return true;
+ }
+
+ function paint() {
  rowsEl.textContent = '';
+ var shown = allRows.filter(matches);
+ var total = allRows.length;
+ var week = allRows.filter(function (r) {
+ var ts = new Date(clean(r[F.ts])).getTime();
+ return ts && (Date.now() - ts) <= 7 * 86400000;
+ }).length;
+
  count.textContent = '';
- if (!items.length) {
+ count.appendChild(document.createTextNode(total === 1 ? '1 client' : total + ' clients'));
+ if (week) {
+ count.appendChild(document.createTextNode(' · '));
+ var b = el('b', '', week + ' new this week');
+ count.appendChild(b);
+ }
+ if (total !== shown.length) {
+ count.appendChild(document.createTextNode(' · ' + shown.length + ' shown'));
+ }
+
  state.className = 'state';
+ state.textContent = '';
+ if (!total) {
  state.textContent = 'No registrations yet. When someone fills the registration page, they show up here.';
- var ar = el('div', 'ar', 'لسه مفيش تسجيلات. أول ما حد يملا صفحة التسجيل، هيظهر هنا.');
- ar.setAttribute('dir', 'rtl');
- ar.setAttribute('lang', 'ar');
- state.appendChild(ar);
+ var ar0 = el('div', 'ar', 'لسه مفيش تسجيلات. أول ما حد يملا صفحة التسجيل، هيظهر هنا.');
+ ar0.setAttribute('dir', 'rtl');
+ ar0.setAttribute('lang', 'ar');
+ state.appendChild(ar0);
  return;
  }
- state.textContent = '';
- count.appendChild(document.createTextNode(items.length === 1 ? '1 client' : items.length + ' clients'));
- items.forEach(function (r, i) { rowsEl.appendChild(rowEl(r, i)); });
+ if (!shown.length) {
+ state.textContent = view.q
+ ? 'No client matches that search.'
+ : 'No client matches these filters.';
+ var ar1 = el('div', 'ar', view.q ? 'مفيش عميل بالبحث ده.' : 'مفيش عميل بالفلاتر دي.');
+ ar1.setAttribute('dir', 'rtl');
+ ar1.setAttribute('lang', 'ar');
+ state.appendChild(ar1);
+ return;
+ }
+ shown.forEach(function (r) { rowsEl.appendChild(rowEl(r)); });
+ }
+
+ function render(d) {
+ allRows = rowsFrom(d);
+ paint();
+ }
+
+ function setChip(container, btn) {
+ if (!container) return;
+ var kids = container.querySelectorAll('.chip');
+ for (var i = 0; i < kids.length; i++) { kids[i].className = kids[i].className.replace(' on', ''); }
+ if (btn) { btn.className += ' on'; }
  }
 
  function section(title, arTitle, fields) {
@@ -313,6 +408,18 @@
  }
  dBody.appendChild(ph);
  }
+
+ var markBtn = el('button', 'mark', isContacted(r) ? 'Contacted — tap to undo' : 'Mark as contacted');
+ markBtn.type = 'button';
+ if (isContacted(r)) { markBtn.className = 'mark on'; }
+ markBtn.addEventListener('click', function () {
+ var on = !isContacted(r);
+ setContacted(r, on);
+ markBtn.textContent = on ? 'Contacted — tap to undo' : 'Mark as contacted';
+ markBtn.className = on ? 'mark on' : 'mark';
+ paint();
+ });
+ dBody.appendChild(markBtn);
 
  var basics = section('Basic details', 'البيانات الأساسية', [
  ['Age', 'العمر', r[F.age]],
@@ -375,6 +482,7 @@
  function closeDetail() {
  hide(detailEl);
  show(listEl);
+ paint();
  window.scrollTo(0, 0);
  }
 
@@ -465,6 +573,60 @@
  if (e.key === 'Enter') { document.getElementById('btn-open').click(); }
  });
 
+ function syncChips() {
+ if (chipsEl) {
+ var cs = chipsEl.querySelectorAll('.chip');
+ for (var i = 0; i < cs.length; i++) {
+ var b = cs[i];
+ var on = b.getAttribute('data-mark') ? view.uncontacted : (view.type === b.getAttribute('data-type'));
+ b.className = 'chip' + (b.getAttribute('data-mark') ? ' chip-mark' : '') + (on ? ' on' : '');
+ }
+ }
+ if (rangesEl) {
+ var rs = rangesEl.querySelectorAll('.chip');
+ for (var k = 0; k < rs.length; k++) {
+ var on2 = view.range === rs[k].getAttribute('data-range');
+ rs[k].className = 'chip' + (on2 ? ' on' : '');
+ }
+ }
+ }
+ if (qEl) {
+ qEl.addEventListener('input', function () {
+ view.q = qEl.value.trim();
+ if (qClear) { qClear.hidden = !view.q; }
+ paint();
+ });
+ }
+ if (qClear) {
+ qClear.addEventListener('click', function () {
+ qEl.value = '';
+ view.q = '';
+ qClear.hidden = true;
+ paint();
+ qEl.focus();
+ });
+ }
+ if (chipsEl) {
+ chipsEl.addEventListener('click', function (e) {
+ var b = e.target;
+ while (b && b !== chipsEl && !b.getAttribute('data-type') && !b.getAttribute('data-mark')) { b = b.parentNode; }
+ if (!b || b === chipsEl) return;
+ if (b.getAttribute('data-mark')) { view.uncontacted = !view.uncontacted; }
+ else { view.type = b.getAttribute('data-type'); }
+ syncChips();
+ paint();
+ });
+ }
+ if (rangesEl) {
+ rangesEl.addEventListener('click', function (e) {
+ var b = e.target;
+ while (b && b !== rangesEl && !b.getAttribute('data-range')) { b = b.parentNode; }
+ if (!b || b === rangesEl) return;
+ view.range = b.getAttribute('data-range');
+ syncChips();
+ paint();
+ });
+ }
  var backBtn = document.getElementById('btn-back');
  if (backBtn) { backBtn.addEventListener('click', closeDetail); }
  var lockBtn = document.getElementById('btn-lock');

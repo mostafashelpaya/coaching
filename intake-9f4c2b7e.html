@@ -69,7 +69,36 @@
     font-family: Inter, sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;
   }
 
-  .rows { margin-top: 18px; display: grid; gap: 10px; }
+
+  .tools { margin-top: 16px; }
+  .searchwrap { position: relative; }
+  .search {
+    width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--hairline);
+    background: rgba(11,14,19,0.6); color: var(--ink); font-family: Inter, sans-serif; font-size: 15px;
+  }
+  .search:focus { outline: none; border-color: rgba(18,185,129,0.6); }
+  .search::placeholder { color: var(--ink-4); }
+  .qclear {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    background: none; border: 0; color: var(--ink-3); font-family: Inter, sans-serif;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; padding: 8px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip {
+    border: 1px solid var(--hairline); background: none; border-radius: 999px;
+    padding: 7px 12px; color: var(--ink-3); font-family: Inter, sans-serif; font-size: 12px; cursor: pointer;
+  }
+  .chip.on { border-color: rgba(18,185,129,0.55); color: var(--teal); background: rgba(18,185,129,0.08); }
+  .chip-mark.on { border-color: rgba(241,244,243,0.35); color: var(--ink); background: rgba(241,244,243,0.06); }
+  .row.done { border-color: rgba(18,185,129,0.25); }
+  .row-flag { flex: 0 0 auto; font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); }
+  .mark {
+    display: inline-block; margin-top: 16px; border-radius: 999px; padding: 9px 16px;
+    font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer;
+    border: 1px solid rgba(18,185,129,0.5); background: rgba(18,185,129,0.1); color: var(--teal);
+  }
+  .mark.on { border-color: var(--hairline); background: none; color: var(--ink-3); }
+  .rows { margin-top: 14px; display: grid; gap: 10px; }
   .row {
     display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
     border: 1px solid var(--hairline-soft); border-radius: 14px; padding: 14px 16px;
@@ -145,6 +174,24 @@
   </section>
 
   <section id="list" hidden>
+    <div class="tools">
+      <div class="searchwrap">
+        <input id="q" class="search" type="search" placeholder="Search name or number" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button id="q-clear" class="qclear" type="button" hidden>Clear</button>
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip on" type="button" data-type="all">All</button>
+        <button class="chip" type="button" data-type="Gym">Gym</button>
+        <button class="chip" type="button" data-type="Calisthenics">Calisthenics</button>
+        <button class="chip" type="button" data-type="Both">Both</button>
+        <button class="chip chip-mark" type="button" data-mark="uncontacted">Not contacted</button>
+      </div>
+      <div class="chips" id="ranges">
+        <button class="chip on" type="button" data-range="all">All time</button>
+        <button class="chip" type="button" data-range="7">Last 7 days</button>
+        <button class="chip" type="button" data-range="30">Last 30 days</button>
+      </div>
+    </div>
     <p class="count" id="count"></p>
     <div class="rows" id="rows"></div>
     <div class="state" id="state">Loading…</div>
@@ -159,6 +206,6 @@
   </section>
 
 </main>
-<script src="intake-9f4c2b7e.js?v=4"></script>
+<script src="intake-9f4c2b7e.js?v=5"></script>
 </body>
 </html>
