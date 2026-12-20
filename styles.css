@@ -55,9 +55,10 @@ a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(1
 
 .kicker {
     font-size: 12px;
+    font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: #3ddba4;
+    color: #5ceeb8;
 }
 
 h1 {
@@ -108,6 +109,7 @@ h1 {
 .hero-figure img {
     display: block;
     width: 100%;
+    max-width: 315px;
     height: auto;
 }
 
@@ -473,7 +475,7 @@ button.btn { width: 100%; font: inherit; cursor: pointer; }
         margin: 0;
         border-radius: 18px;
     }
-    .hero-figure img { height: 100%; width: auto; max-width: none; }
+    .hero-figure img { height: 100%; width: auto; max-width: 315px; }
 
     h1 { font-size: 66px; margin-top: 22px; }
     .role { margin-top: 12px; }
@@ -598,7 +600,8 @@ section[id], .closing { scroll-margin-top: 20px; }
     .hero .role { margin-top: 12px; }
     .hero .lede { margin-top: 28px; }
     .hero .ctas { margin-top: 26px; }
-    .hero-figure { margin-top: 18px; }
+    .hero-figure { margin: 22px auto 0; width: fit-content; max-width: 100%; height: min(46vh, 430px); }
+    .hero-figure img { height: 100%; width: auto; max-width: 315px; }
 }
 
 /* ---- Intake: stepped sections and two-line pills ---- */
