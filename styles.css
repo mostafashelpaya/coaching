@@ -5,7 +5,7 @@
     --bg: #0b0e13;
     --ink: #f1f4f3;
     --ink-2: #ccd1cf;
-    --ink-3: #8a8a8a;
+    --ink-3: #9ba4a1;
     --ink-4: #7d8280;
     --teal: #12b981;
     --hairline: rgba(241, 244, 243, 0.14);
@@ -54,10 +54,10 @@ a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(1
 }
 
 .kicker {
-    font-size: 11.5px;
-    letter-spacing: 0.26em;
+    font-size: 12px;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--teal);
+    color: #3ddba4;
 }
 
 h1 {
@@ -96,12 +96,12 @@ h1 {
 .btn-ghost .btn-ar { color: var(--ink-3); }
 
 .hero-figure {
-    margin: 22px auto 26px;
+    margin: 24px 0 28px;
     width: 100%;
-    max-width: 320px;
     aspect-ratio: 4 / 5;
     overflow: hidden;
-    border-radius: 16px;
+    border: 1px solid var(--hairline-soft);
+    border-radius: 18px;
     background: #12161b;
 }
 
@@ -412,21 +412,27 @@ button.btn { width: 100%; font: inherit; cursor: pointer; }
     border-bottom: 1px solid var(--hairline-soft);
 }
 
-.jump a { display: block; padding: 3px 0; text-decoration: none; }
+.jump a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 9px;
+    padding: 5px 0;
+    text-decoration: none;
+    line-height: 1.5;
+}
 
 .jump-en {
-    display: block;
-    font-size: 11px;
+    font-size: 11.5px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink-2);
 }
 
-.jump-ar { display: block; font-size: 12px; margin-top: 2px; color: var(--ink-3); }
+.jump-ar { font-size: 11px; line-height: 1.5; color: var(--ink-3); opacity: 0.92; }
 
-.jump a:first-child .jump-en { color: var(--teal); }
+.jump a:first-child { color: var(--teal); }
 
-.jump a:hover .jump-en, .jump a:focus-visible .jump-en { color: var(--teal); }
+.jump a:hover, .jump a:focus-visible { color: var(--teal); }
 
 /* ---- Disabled button reads as disabled ---- */
 .btn[aria-disabled="true"],
@@ -451,16 +457,20 @@ button.btn { width: 100%; font: inherit; cursor: pointer; }
     .wrap > #app { max-width: none; }
 
     .hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 400px;
-        grid-template-areas: "head fig" "body fig";
-        column-gap: 56px;
-        align-items: start;
+        position: relative;
+        min-height: 520px;
+        padding-right: 456px;
     }
-    .hero-head { grid-area: head; }
-    .hero-body { grid-area: body; }
-    .hero-head, .hero-body { min-width: 0; }
-    .hero-figure { grid-area: fig; margin: 0; max-width: 400px; border-radius: 18px; }
+    .hero-head, .hero-body { min-width: 0; max-width: 470px; }
+    .hero-figure {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 400px;
+        max-width: 400px;
+        margin: 0;
+        border-radius: 18px;
+    }
 
     h1 { font-size: 66px; margin-top: 22px; }
     .role { margin-top: 12px; }
@@ -554,7 +564,7 @@ section[id], .closing { scroll-margin-top: 20px; }
 .pill:active { transform: scale(0.98); }
 
 .jump a, .contact-row a, .closing a { transition: color 150ms ease; }
-.jump a:hover .jump-en { color: var(--teal); }
+.jump a:hover { color: var(--teal); }
 
 /* Form fields: calm focus */
 .label { transition: color 160ms ease; }
