@@ -18,70 +18,22 @@
     <p class="kicker">New client · Registration</p>
     <h2>Register</h2>
     <p class="h2-ar ar" dir="rtl" lang="ar">تسجيل عميل جديد</p>
-    <p class="body">Your answers and your number. They come straight to me, and then you can message me on WhatsApp. Nothing is sent to WhatsApp unless you press the button at the end.</p>
-    <p class="body ar" dir="rtl" lang="ar">إجاباتك ورقمك. بيوصلوني على طول، وبعدها تقدر تكلمني على واتساب. مفيش حاجة بتتبعت على واتساب غير لما تدوس الزرار اللي في الآخر.</p>
+    <p class="body">This is what you answered. Check it, add your name and number, and send it. It comes straight to me, and then you can message me on WhatsApp.</p>
+    <p class="body ar" dir="rtl" lang="ar">دي إجاباتك. راجعها، واكتب اسمك ورقمك، وابعت. بتوصلني على طول، وبعدها تقدر تكلمني على واتساب.</p>
 
     <form class="form" id="reg-form" novalidate>
+      <p class="step-title"><span class="step-n">8</span> Check and send <span class="step-ar ar" dir="rtl" lang="ar">راجع وابعت</span></p>
+
+      <div class="review" id="review"></div>
+
       <div class="field">
         <label class="label" for="f-name">Your name <span class="label-ar ar" dir="rtl" lang="ar">اسمك</span></label>
-        <input class="input" id="f-name" name="name" type="text" autocomplete="name" placeholder="Name">
+        <input class="input" id="f-name" data-key="name" type="text" autocomplete="name" placeholder="Name">
       </div>
 
       <div class="field">
         <label class="label" for="f-phone">Your WhatsApp number <span class="label-ar ar" dir="rtl" lang="ar">رقم واتساب</span></label>
-        <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+20 1X XXX XXXX">
-      </div>
-
-      <fieldset class="field">
-        <legend class="label">Your goal <span class="label-ar ar" dir="rtl" lang="ar">هدفك</span></legend>
-        <div class="pills" data-group="goal">
-          <button type="button" class="pill" data-value="Lose fat">Lose fat</button>
-          <button type="button" class="pill" data-value="Build muscle">Build muscle</button>
-          <button type="button" class="pill" data-value="Learn calisthenics">Learn calisthenics</button>
-          <button type="button" class="pill" data-value="Get stronger">Get stronger</button>
-        </div>
-      </fieldset>
-
-      <div class="field-row">
-        <div class="field">
-          <label class="label" for="f-height">Height <span class="label-ar ar" dir="rtl" lang="ar">الطول</span></label>
-          <select class="input" id="f-height"><option value="">cm</option></select>
-        </div>
-        <div class="field">
-          <label class="label" for="f-weight">Weight <span class="label-ar ar" dir="rtl" lang="ar">الوزن</span></label>
-          <select class="input" id="f-weight"><option value="">kg</option></select>
-        </div>
-      </div>
-
-      <div class="field-row">
-        <div class="field">
-          <label class="label" for="f-days">Training days <span class="label-ar ar" dir="rtl" lang="ar">أيام التمرين</span></label>
-          <select class="input" id="f-days">
-            <option value="">Pick</option>
-            <option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
-          </select>
-        </div>
-        <div class="field">
-          <label class="label" for="f-place">Where you train <span class="label-ar ar" dir="rtl" lang="ar">بتمرن فين</span></label>
-          <select class="input" id="f-place">
-            <option value="">Pick</option>
-            <option>Gym</option><option>Home</option><option>Outdoors</option>
-          </select>
-        </div>
-      </div>
-
-      <fieldset class="field">
-        <legend class="label">Injuries or pain <span class="label-ar ar" dir="rtl" lang="ar">إصابات أو وجع</span></legend>
-        <div class="pills" data-group="injuries">
-          <button type="button" class="pill" data-value="No">No</button>
-          <button type="button" class="pill" data-value="Yes">Yes</button>
-        </div>
-        <input class="input input-sub" id="f-injury-note" type="text" placeholder="What and where, one line" hidden>
-      </fieldset>
-
-      <div class="field">
-        <label class="label" for="f-food">Food you will not eat <span class="label-ar ar" dir="rtl" lang="ar">أكل مش هتاكله</span></label>
-        <input class="input" id="f-food" type="text" placeholder="One line">
+        <input class="input" id="f-phone" data-key="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+20 1X XXX XXXX">
       </div>
 
       <button type="submit" class="btn btn-solid btn-send" id="submit">

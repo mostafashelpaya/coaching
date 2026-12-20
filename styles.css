@@ -600,3 +600,74 @@ section[id], .closing { scroll-margin-top: 20px; }
     .hero .ctas { margin-top: 26px; }
     .hero-figure { margin-top: 18px; }
 }
+
+/* ---- Intake: stepped sections and two-line pills ---- */
+.step-title {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 34px 0 4px;
+    padding-top: 18px;
+    border-top: 1px solid var(--hairline);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+}
+.form > .step-title:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.step-n {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: rgba(18, 185, 129, 0.14);
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 600;
+    flex: 0 0 auto;
+}
+.step-ar { font-size: 13px; font-weight: 400; color: var(--ink-3); }
+
+.pill { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; }
+.pill-en { font-size: 13px; line-height: 1.25; }
+.pill-ar { font-size: 12px; line-height: 1.35; color: var(--ink-3); }
+.pill[aria-pressed="true"] .pill-ar { color: rgba(12, 19, 21, 0.72); }
+.pills.multi .pill[aria-pressed="true"]::after {
+    content: "✓";
+    position: absolute;
+    top: -6px;
+    right: -4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: #0b0e13;
+    color: var(--teal);
+    font-size: 10px;
+    line-height: 16px;
+    text-align: center;
+}
+.pills.multi .pill { position: relative; }
+.pills { gap: 9px; }
+fieldset.field { border: 0; margin: 0; padding: 0; }
+fieldset.field legend { padding: 0; margin-bottom: 10px; }
+.field[hidden] { display: none; }
+
+/* ---- Register page: the answers carried over ---- */
+.review { display: grid; gap: 0; border-top: 1px solid var(--hairline); }
+.review-row {
+    display: grid;
+    grid-template-columns: 132px 1fr;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--hairline);
+    font-size: 13px;
+    line-height: 1.6;
+}
+.review-k { color: var(--ink-4); }
+.review-v { color: var(--ink); }
+.review-empty { font-size: 13px; line-height: 1.7; color: var(--ink-3); margin: 10px 0 0; }
+@media (max-width: 520px) {
+    .review-row { grid-template-columns: 1fr; gap: 2px; }
+}

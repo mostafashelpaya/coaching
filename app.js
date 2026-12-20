@@ -1,127 +1,151 @@
 (function () {
-    var BASE = 'https://wa.me/201004079223?text=';
-    var placeAr = { Gym: 'جيم', Home: 'البيت', Outdoors: 'برة' };
-
-    var height = document.getElementById('f-height');
-    var weight = document.getElementById('f-weight');
-    var name = document.getElementById('f-name');
-    var days = document.getElementById('f-days');
-    var place = document.getElementById('f-place');
-    var food = document.getElementById('f-food');
-    var injuryNote = document.getElementById('f-injury-note');
+    var form = document.getElementById('intake-form');
+    if (!form) { return; }
     var send = document.getElementById('send');
     var note = document.getElementById('form-note');
-    var state = { goal: '', injuries: '' };
 
-    for (var h = 140; h <= 210; h++) {
-        var o = document.createElement('option');
-        o.value = String(h);
-        o.textContent = h + ' cm';
-        height.appendChild(o);
-    }
-    for (var w = 40; w <= 160; w++) {
-        var o2 = document.createElement('option');
-        o2.value = String(w);
-        o2.textContent = w + ' kg';
-        weight.appendChild(o2);
+    var KEYS = ['timestamp', 'name', 'phone', 'age', 'city', 'gender', 'goal', 'skill_target', 'timeline',
+        'trains_at', 'equipment', 'days_per_week', 'training_days', 'session_length', 'time_of_day',
+        'experience', 'pullups', 'pushups', 'dips', 'gym_numbers', 'skills', 'injuries', 'injury_detail',
+        'medical', 'sleep', 'wants_nutrition', 'notes'];
+
+    var REQUIRED = {
+        name: 'your name', phone: 'your WhatsApp number', age: 'your age', goal: 'your goal',
+        trains_at: 'where you train', days_per_week: 'days a week', experience: 'your experience',
+        injuries: 'injuries'
+    };
+
+    var state = {};
+    KEYS.forEach(function (k) { state[k] = ''; });
+
+    function group(key) { return form.querySelector('.pills[data-key="' + key + '"]'); }
+    function fieldOf(key) {
+        var el = form.querySelector('[data-key="' + key + '"]');
+        return el ? el.closest('.field') : null;
     }
 
-    Array.prototype.forEach.call(document.querySelectorAll('.pills'), function (group) {
-        var key = group.getAttribute('data-group');
-        Array.prototype.forEach.call(group.querySelectorAll('.pill'), function (pill) {
+    function sync(key) {
+        var el = form.querySelector('input[data-key="' + key + '"]');
+        if (el) { state[key] = el.value.trim(); }
+    }
+
+    // Tap-only choice questions
+    Array.prototype.forEach.call(form.querySelectorAll('.pills[data-key]'), function (pills) {
+        var key = pills.getAttribute('data-key');
+        var multi = pills.getAttribute('data-multi') === '1';
+        Array.prototype.forEach.call(pills.querySelectorAll('.pill'), function (pill) {
             pill.setAttribute('aria-pressed', 'false');
+            pill.setAttribute('aria-checked', 'false');
             pill.addEventListener('click', function () {
-                Array.prototype.forEach.call(group.querySelectorAll('.pill'), function (other) {
-                    other.setAttribute('aria-pressed', 'false');
-                });
-                pill.setAttribute('aria-pressed', 'true');
-                state[key] = pill.getAttribute('data-value');
-                if (key === 'injuries') {
-                    injuryNote.hidden = state.injuries !== 'Yes';
-                    if (injuryNote.hidden) { injuryNote.value = ''; }
+                if (multi) {
+                    var on = pill.getAttribute('aria-pressed') === 'true';
+                    pill.setAttribute('aria-pressed', on ? 'false' : 'true');
+                    pill.setAttribute('aria-checked', on ? 'false' : 'true');
+                } else {
+                    Array.prototype.forEach.call(pills.querySelectorAll('.pill'), function (other) {
+                        other.setAttribute('aria-pressed', 'false');
+                        other.setAttribute('aria-checked', 'false');
+                    });
+                    pill.setAttribute('aria-pressed', 'true');
+                    pill.setAttribute('aria-checked', 'true');
                 }
+                var values = [];
+                Array.prototype.forEach.call(pills.querySelectorAll('.pill[aria-pressed="true"]'), function (on) {
+                    values.push(on.getAttribute('data-value'));
+                });
+                state[key] = values.join(', ');
+                if (key === 'goal') { conditional(); }
+                if (key === 'injuries') { conditional(); }
                 refresh();
             });
         });
     });
 
-    function missing() {
-        var gaps = [];
-        if (!state.goal) { gaps.push('your goal'); }
-        if (!height.value) { gaps.push('your height'); }
-        if (!weight.value) { gaps.push('your weight'); }
-        if (!days.value) { gaps.push('training days'); }
-        if (!place.value) { gaps.push('where you train'); }
-        if (!state.injuries) { gaps.push('injuries'); }
-        return gaps;
+    // Text and number answers
+    Array.prototype.forEach.call(form.querySelectorAll('input[data-key]'), function (el) {
+        var key = el.getAttribute('data-key');
+        ['input', 'change', 'blur'].forEach(function (evt) {
+            el.addEventListener(evt, function () { sync(key); refresh(); });
+        });
+    });
+
+    function conditional() {
+        var skill = fieldOf('skill_target');
+        if (skill) {
+            var want = state.goal === 'Learn a skill';
+            skill.hidden = !want;
+            if (!want) {
+                state.skill_target = '';
+                Array.prototype.forEach.call(skill.querySelectorAll('.pill'), function (p) {
+                    p.setAttribute('aria-pressed', 'false');
+                    p.setAttribute('aria-checked', 'false');
+                });
+            }
+        }
+        var injury = fieldOf('injury_detail');
+        if (injury) {
+            var hurt = state.injuries === 'Yes';
+            injury.hidden = !hurt;
+            var input = injury.querySelector('input');
+            if (!hurt) {
+                if (input) { input.value = ''; }
+                state.injury_detail = '';
+            }
+        }
+    }
+
+    function gaps() {
+        var out = [];
+        Object.keys(REQUIRED).forEach(function (k) {
+            var v = state[k] || '';
+            if (!v.trim()) { out.push(REQUIRED[k]); }
+        });
+        return out;
     }
 
     function answered() {
         var n = 0;
-        if (state.goal) { n++; }
-        if (height.value) { n++; }
-        if (weight.value) { n++; }
-        if (days.value) { n++; }
-        if (place.value) { n++; }
-        if (state.injuries) { n++; }
+        KEYS.forEach(function (k) { if ((state[k] || '').trim()) { n++; } });
         return n;
-    }
-
-    function message() {
-        var lines = ['السلام عليكم كوتش مصطفى، عايز أبدأ معاك.'];
-        if (name.value.trim()) { lines.push('الاسم: ' + name.value.trim()); }
-        lines.push('الهدف: ' + state.goal);
-        lines.push('الطول: ' + height.value + ' سم');
-        lines.push('الوزن: ' + weight.value + ' كجم');
-        lines.push('أيام التمرين في الأسبوع: ' + days.value);
-        lines.push('بتمرن في: ' + (placeAr[place.value] || place.value));
-        if (state.injuries === 'Yes') {
-            lines.push('إصابات أو وجع: أيوه' + (injuryNote.value.trim() ? ' - ' + injuryNote.value.trim() : ''));
-        } else {
-            lines.push('إصابات أو وجع: لا');
-        }
-        if (food.value.trim()) { lines.push('أكل مش باكله: ' + food.value.trim()); }
-        return lines.join('\n');
     }
 
     function carried() {
         var p = new URLSearchParams();
-        if (name.value.trim()) { p.set('name', name.value.trim()); }
-        p.set('goal', state.goal);
-        p.set('height', height.value);
-        p.set('weight', weight.value);
-        p.set('days', days.value);
-        p.set('place', place.value);
-        p.set('injuries', state.injuries);
-        if (injuryNote.value.trim()) { p.set('note', injuryNote.value.trim()); }
-        if (food.value.trim()) { p.set('food', food.value.trim()); }
+        KEYS.forEach(function (k) {
+            if (k === 'timestamp') { return; }
+            var v = (state[k] || '').trim();
+            if (v) { p.set(k, v); }
+        });
         return p.toString();
     }
 
     function refresh() {
-        var gaps = missing();
-        note.classList.toggle('warn', gaps.length > 0 && answered() > 0);
-        if (gaps.length) {
+        var g = gaps();
+        var any = answered();
+        note.classList.toggle('warn', g.length > 0 && any > 0);
+        if (g.length) {
             send.setAttribute('aria-disabled', 'true');
-            note.textContent = answered() === 0
-                ? 'Your name and the food line are optional. The rest are needed to continue.'
-                : (gaps.length === 1 ? 'Still needed: ' + gaps[0] + '.' : 'Still needed: ' + gaps.join(', ') + '.');
+            if (!any) {
+                note.textContent = 'The starred questions are needed. Everything else is optional.';
+            } else if (g.length === 1) {
+                note.textContent = 'Still needed: ' + g[0] + '.';
+            } else {
+                note.textContent = 'Still needed: ' + g.slice(0, -1).join(', ') + ' and ' + g[g.length - 1] + '.';
+            }
         } else {
             send.removeAttribute('aria-disabled');
             note.textContent = 'Ready. This continues to the registration page.';
         }
-        send.setAttribute('href', gaps.length ? '#' : 'register.html#' + carried());
+        send.setAttribute('href', g.length ? '#' : 'register.html#' + carried());
     }
-
-    [height, weight, days, place, name, food, injuryNote].forEach(function (el) {
-        el.addEventListener('input', refresh);
-        el.addEventListener('change', refresh);
-    });
 
     send.addEventListener('click', function (event) {
         if (send.getAttribute('aria-disabled') === 'true') { event.preventDefault(); }
     });
 
+    form.addEventListener('submit', function (event) { event.preventDefault(); });
+
+    conditional();
     refresh();
 })();
 
