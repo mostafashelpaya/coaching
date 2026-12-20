@@ -5,8 +5,15 @@
  var gate = document.getElementById('gate');
  var gateSetup = document.getElementById('gate-setup');
  var gateUnlock = document.getElementById('gate-unlock');
- var list = document.getElementById('list');
- var cards = document.getElementById('cards');
+ var listEl = document.getElementById('list');
+ var rowsEl = document.getElementById('rows');
+ var cards = rowsEl;
+ var detailEl = document.getElementById('detail');
+ var dName = document.getElementById('d-name');
+ var dSub = document.getElementById('d-sub');
+ var dBody = document.getElementById('d-body');
+ var list = listEl;
+ var cards = rowsEl;
  var state = document.getElementById('state');
  var count = document.getElementById('count');
  var msgSetup = document.getElementById('msg-setup');
@@ -108,6 +115,7 @@
 
  function openList(session) {
  hide(gate);
+ hide(detailEl);
  show(list);
  state.className = 'state';
  state.textContent = 'Loading…';
@@ -135,20 +143,11 @@
  });
  }
 
- function fact(label, value, wide) {
- if (!value) return null;
- var f = el('div', 'fact' + (wide ? ' fact-wide' : ''));
- f.appendChild(el('div', 'fact-k', label));
- f.appendChild(el('div', 'fact-v', value));
- return f;
- }
-
  function clean(v) {
  var s = (v === undefined || v === null) ? '' : String(v).trim();
  if (s === '' || s === '—') return '';
  return s;
  }
-
  function waDigits(phone) {
  var d = String(phone || '').replace(/[^0-9]/g, '');
  if (!d) return '';
@@ -157,109 +156,94 @@
  if (d.length < 8) return '';
  return d;
  }
-
- function card(r) {
- var name = clean(r[1]) || 'No name given';
- var phone = clean(r[2]);
- var age = clean(r[3]);
- var city = clean(r[4]);
- var gender = clean(r[5]);
- var goal = clean(r[6]);
- var skill = clean(r[7]);
- var timeline = clean(r[8]);
- var trainsAt = clean(r[9]);
- var equipment = clean(r[10]);
- var days = clean(r[11]);
- var trainingDays = clean(r[12]);
- var session = clean(r[13]);
- var timeOfDay = clean(r[14]);
- var experience = clean(r[15]);
- var pullups = clean(r[16]);
- var pushups = clean(r[17]);
- var dips = clean(r[18]);
- var gymNumbers = clean(r[19]);
- var skills = clean(r[20]);
- var inj = clean(r[21]);
- var injNote = clean(r[22]);
- var medical = clean(r[23]);
- var sleep = clean(r[24]);
- var nutrition = clean(r[25]);
- var notes = clean(r[26]);
-
- var c = el('div', 'card');
- var top = el('div', 'card-top');
- var nm = el('div', 'card-name', name);
- nm.setAttribute('dir', 'auto');
- top.appendChild(nm);
- var goalText = goal;
- if (skill) { goalText = goal ? (goal + ' · ' + skill) : skill; }
- if (goalText) top.appendChild(el('div', 'card-goal', goalText));
- else top.appendChild(el('div', 'card-goal none', 'Goal not set'));
- c.appendChild(top);
-
- var facts = el('div', 'facts');
- var reps = [];
- if (pullups) reps.push(pullups + ' pull-ups');
- if (pushups) reps.push(pushups + ' push-ups');
- if (dips) reps.push(dips + ' dips');
- var where = [];
- if (trainsAt) where.push(trainsAt);
- if (equipment) where.push(equipment);
- var when = [];
- if (days) when.push(days + ' days a week');
- if (trainingDays) when.push(trainingDays);
- if (session) when.push(session);
- if (timeOfDay) when.push(timeOfDay);
-
- var parts = [
-  fact('Age', age),
-  fact('City', city),
-  fact('Gender', gender),
-  fact('Trains at', where.join(' · ')),
-  fact('Days', when.join(' · ')),
-  fact('Experience', experience),
-  fact('Timeline', timeline),
-  fact('Max reps', reps.join(' · ')),
-  fact('Skills', skills),
-  fact('Gym numbers', gymNumbers),
-  fact('Sleep', sleep),
-  fact('Nutrition plan', nutrition),
-  fact('Medical', medical)
- ];
- parts.forEach(function (p) { if (p) facts.appendChild(p); });
- var injText = inj;
- if (injNote) injText = inj ? (inj + ' — ' + injNote) : injNote;
- var injF = fact('Injuries', injText, true);
- if (injF) facts.appendChild(injF);
- var notesF = fact('Notes', notes, true);
- if (notesF) facts.appendChild(notesF);
- if (facts.childNodes.length) c.appendChild(facts);
-
- var foot = el('div', 'card-foot');
- foot.appendChild(el('div', 'when', clean(r[0]) || 'Time not recorded'));
- var d = waDigits(phone);
- if (d) {
- var a = el('a', 'wa', 'WhatsApp');
- a.href = 'https://wa.me/' + d;
- a.target = '_blank';
- a.rel = 'noopener noreferrer';
- foot.appendChild(a);
- } else if (phone) {
- foot.appendChild(el('div', 'when', phone));
- }
- c.appendChild(foot);
- return c;
+ function fmtDate(v) {
+ var s = clean(v);
+ if (!s) return '';
+ var d = new Date(s);
+ if (isNaN(d.getTime())) return s;
+ var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ var hh = d.getHours(), mm = d.getMinutes();
+ var ap = hh >= 12 ? 'pm' : 'am';
+ var h12 = hh % 12; if (h12 === 0) { h12 = 12; }
+ return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear() + ' · ' + h12 + ':' + (mm < 10 ? '0' + mm : mm) + ap;
  }
 
- function render(rows) {
- cards.textContent = '';
- var items = (rows || []).filter(function (r) {
+ var F = {
+ ts: 0, name: 1, phone: 2, age: 3, city: 4, gender: 5, goal: 6, skill_target: 7, timeline: 8,
+ trains_at: 9, equipment: 10, days_per_week: 11, training_days: 12, session_length: 13,
+ time_of_day: 14, experience: 15, pullups: 16, pushups: 17, dips: 18, gym_numbers: 19,
+ skills: 20, injuries: 21, injury_detail: 22, medical: 23, sleep: 24, wants_nutrition: 25, notes: 26
+ };
+ var LBL = {
+ age: ['Age', 'العمر'],
+ city: ['City or area', 'المدينة أو المنطقة'],
+ gender: ['Gender', 'النوع'],
+ goal: ['Main goal', 'هدفك الأساسي'],
+ skill_target: ['Which skill', 'أي مهارة'],
+ timeline: ['Timeline', 'المدة المستهدفة'],
+ trains_at: ['How you train', 'بتمرن إزاي'],
+ equipment: ['Equipment', 'الأدوات المتوفرة'],
+ days_per_week: ['Days a week', 'أيام في الأسبوع'],
+ training_days: ['Which days', 'أي أيام'],
+ session_length: ['Session length', 'مدة التمرين'],
+ time_of_day: ['Time of day', 'وقت التمرين'],
+ experience: ['Experience', 'خبرتك في التمرين'],
+ pullups: ['Max pull-ups', 'أقصى عدد عقلة'],
+ pushups: ['Max push-ups', 'أقصى عدد ضغط'],
+ dips: ['Max dips', 'أقصى عدد ديبس'],
+ gym_numbers: ['Gym numbers', 'أرقامك في الجيم'],
+ skills: ['Skills now', 'المهارات الحالية'],
+ injuries: ['Injury or pain', 'إصابة أو ألم حاليًا'],
+ injury_detail: ['Where and what', 'المكان ونوع الإصابة'],
+ medical: ['Medical', 'حالة صحية أو دواء'],
+ sleep: ['Sleep', 'ساعات النوم'],
+ wants_nutrition: ['Nutrition plan', 'خطة تغذية'],
+ notes: ['Anything else', 'أي شيء آخر']
+ };
+
+ function rowsFrom(d) {
+ var items = (d || []).filter(function (r) {
  if (!r) return false;
  if (clean(r[1]).toLowerCase() === 'name' || clean(r[0]).toLowerCase() === 'timestamp') return false;
  return !!(clean(r[1]) || clean(r[2]));
  });
- if (!items.length) {
+ items.sort(function (a, b) {
+ var ta = new Date(clean(a[0])).getTime() || 0;
+ var tb = new Date(clean(b[0])).getTime() || 0;
+ return tb - ta;
+ });
+ return items;
+ }
+
+ function trainingType(r) {
+ var t = clean(r[F.trains_at]);
+ if (!t) return '';
+ if (/^gym/i.test(t)) return 'Gym';
+ if (/^calis/i.test(t)) return 'Calisthenics';
+ if (/^both/i.test(t)) return 'Gym + Calisthenics';
+ return t;
+ }
+
+ function rowEl(r, idx) {
+ var b = el('button', 'row');
+ b.type = 'button';
+ var main = el('div', 'row-main');
+ var nm = el('div', 'row-name', clean(r[F.name]) || 'No name given');
+ nm.setAttribute('dir', 'auto');
+ main.appendChild(nm);
+ main.appendChild(el('div', 'row-when', fmtDate(r[F.ts]) || 'Time not recorded'));
+ b.appendChild(main);
+ var t = trainingType(r);
+ if (t) b.appendChild(el('span', 'row-tag', t));
+ b.addEventListener('click', function () { openDetail(r); });
+ return b;
+ }
+
+ function render(d) {
+ var items = rowsFrom(d);
+ rowsEl.textContent = '';
  count.textContent = '';
+ if (!items.length) {
  state.className = 'state';
  state.textContent = 'No registrations yet. When someone fills the registration page, they show up here.';
  var ar = el('div', 'ar', 'لسه مفيش تسجيلات. أول ما حد يملا صفحة التسجيل، هيظهر هنا.');
@@ -269,11 +253,129 @@
  return;
  }
  state.textContent = '';
- count.textContent = '';
- count.appendChild(document.createTextNode('Showing '));
- count.appendChild(el('b', '', String(items.length)));
- count.appendChild(document.createTextNode(items.length === 1 ? ' registration' : ' registrations'));
- items.forEach(function (r) { cards.appendChild(card(r)); });
+ count.appendChild(document.createTextNode(items.length === 1 ? '1 client' : items.length + ' clients'));
+ items.forEach(function (r, i) { rowsEl.appendChild(rowEl(r, i)); });
+ }
+
+ function section(title, arTitle, fields) {
+ var present = fields.filter(function (f) { return clean(f[2]); });
+ if (!present.length) return null;
+ var box = el('section', 'sect');
+ box.appendChild(el('h3', 'sect-t', title));
+ box.appendChild(el('p', 'sect-ar ar', arTitle));
+ present.forEach(function (f) {
+ var line = el('div', 'line');
+ var k = el('div', 'line-k');
+ k.appendChild(document.createTextNode(f[0] + ' '));
+ var ka = el('span', 'ar', f[1]);
+ ka.setAttribute('dir', 'rtl');
+ ka.setAttribute('lang', 'ar');
+ k.appendChild(ka);
+ line.appendChild(k);
+ line.appendChild(el('div', 'line-v', clean(f[2])));
+ box.appendChild(line);
+ });
+ return box;
+ }
+
+ function openDetail(r) {
+ var name = clean(r[F.name]) || 'No name given';
+ dName.textContent = name;
+ dName.setAttribute('dir', 'auto');
+ dSub.textContent = fmtDate(r[F.ts]) || '';
+ dSub.setAttribute('dir', 'auto');
+ dBody.textContent = '';
+
+ var digits = waDigits(r[F.phone]);
+ var phoneRaw = clean(r[F.phone]);
+ if (phoneRaw) {
+ var ph = el('div', 'phone-box');
+ ph.appendChild(el('div', 'line-k', 'WhatsApp'));
+ var val = el('div', 'phone-v', phoneRaw);
+ val.setAttribute('dir', 'ltr');
+ ph.appendChild(val);
+ var copyBtn = el('button', 'copy', 'Copy number');
+ copyBtn.type = 'button';
+ copyBtn.addEventListener('click', function () {
+ var txt = phoneRaw;
+ function ok() { copyBtn.textContent = 'Copied'; setTimeout(function () { copyBtn.textContent = 'Copy number'; }, 1600); }
+ if (navigator.clipboard && navigator.clipboard.writeText) {
+ navigator.clipboard.writeText(txt).then(ok, function () { legacyCopy(txt, ok); });
+ } else { legacyCopy(txt, ok); }
+ });
+ ph.appendChild(copyBtn);
+ if (digits) {
+ var wa = el('a', 'wa', 'Open WhatsApp');
+ wa.href = 'https://wa.me/' + digits;
+ wa.target = '_blank';
+ wa.rel = 'noopener noreferrer';
+ ph.appendChild(wa);
+ }
+ dBody.appendChild(ph);
+ }
+
+ var basics = section('Basic details', 'البيانات الأساسية', [
+ ['Age', 'العمر', r[F.age]],
+ ['City or area', 'المدينة أو المنطقة', r[F.city]],
+ ['Gender', 'النوع', r[F.gender]]
+ ]);
+ var goal = section('Goal', 'الهدف', [
+ ['Main goal', 'هدفك الأساسي', r[F.goal]],
+ ['Which skill', 'أي مهارة', r[F.skill_target]],
+ ['Timeline', 'المدة المستهدفة', r[F.timeline]]
+ ]);
+ var training = section('Training', 'التمرين', [
+ ['How you train', 'بتمرن إزاي', r[F.trains_at]],
+ ['Equipment', 'الأدوات المتوفرة', r[F.equipment]],
+ ['Days a week', 'أيام في الأسبوع', r[F.days_per_week]],
+ ['Which days', 'أي أيام', r[F.training_days]],
+ ['Session length', 'مدة التمرين', r[F.session_length]],
+ ['Time of day', 'وقت التمرين', r[F.time_of_day]],
+ ['Experience', 'خبرتك في التمرين', r[F.experience]],
+ ['Max pull-ups', 'أقصى عدد عقلة', r[F.pullups]],
+ ['Max push-ups', 'أقصى عدد ضغط', r[F.pushups]],
+ ['Max dips', 'أقصى عدد ديبس', r[F.dips]],
+ ['Gym numbers', 'أرقامك في الجيم', r[F.gym_numbers]],
+ ['Skills now', 'المهارات الحالية', r[F.skills]]
+ ]);
+ var health = section('Health', 'الصحة', [
+ ['Injury or pain', 'إصابة أو ألم حاليًا', r[F.injuries]],
+ ['Where and what', 'المكان ونوع الإصابة', r[F.injury_detail]],
+ ['Medical', 'حالة صحية أو دواء', r[F.medical]],
+ ['Sleep', 'ساعات النوم', r[F.sleep]]
+ ]);
+ var nutrition = section('Nutrition', 'التغذية', [
+ ['Nutrition plan', 'خطة تغذية', r[F.wants_nutrition]]
+ ]);
+ var notes = section('Anything else', 'أي شيء آخر', [
+ ['Notes', 'أي شيء آخر', r[F.notes]]
+ ]);
+ [basics, goal, training, health, nutrition, notes].forEach(function (s) { if (s) dBody.appendChild(s); });
+
+ hide(listEl);
+ show(detailEl);
+ window.scrollTo(0, 0);
+ }
+
+ function legacyCopy(txt, ok) {
+ try {
+ var ta = document.createElement('textarea');
+ ta.value = txt;
+ ta.setAttribute('readonly', '');
+ ta.style.position = 'fixed';
+ ta.style.opacity = '0';
+ document.body.appendChild(ta);
+ ta.select();
+ document.execCommand('copy');
+ document.body.removeChild(ta);
+ ok();
+ } catch (e) {}
+ }
+
+ function closeDetail() {
+ hide(detailEl);
+ show(listEl);
+ window.scrollTo(0, 0);
  }
 
  function start() {
@@ -363,6 +465,10 @@
  if (e.key === 'Enter') { document.getElementById('btn-open').click(); }
  });
 
+ var backBtn = document.getElementById('btn-back');
+ if (backBtn) { backBtn.addEventListener('click', closeDetail); }
+ var lockBtn = document.getElementById('btn-lock');
+ if (lockBtn) { lockBtn.addEventListener('click', function () { setSession(''); hide(list); hide(detailEl); show(gate); hide(gateSetup); show(gateUnlock); document.getElementById('pass').value = ''; }); }
  var gateTry = document.getElementById('btn-try');
  if (gateTry) {
  gateTry.addEventListener('click', function () { hide(gateTry); start(); });

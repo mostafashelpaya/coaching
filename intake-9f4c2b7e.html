@@ -68,6 +68,44 @@
     background: none; border: 0; padding: 8px; color: var(--ink-4);
     font-family: Inter, sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;
   }
+
+  .rows { margin-top: 18px; display: grid; gap: 10px; }
+  .row {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+    border: 1px solid var(--hairline-soft); border-radius: 14px; padding: 14px 16px;
+    background: rgba(241,244,243,0.025); color: var(--ink); cursor: pointer;
+    font-family: Inter, sans-serif;
+  }
+  .row:active { background: rgba(241,244,243,0.06); }
+  .row-main { min-width: 0; flex: 1 1 auto; }
+  .row-name { font-family: 'Instrument Serif', Georgia, serif; font-size: 20px; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
+  .row-when { margin-top: 3px; font-size: 11.5px; color: var(--ink-4); letter-spacing: 0.02em; }
+  .row-tag {
+    flex: 0 0 auto; font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--teal); border: 1px solid rgba(18,185,129,0.35); border-radius: 999px;
+    padding: 4px 9px; white-space: nowrap;
+  }
+  .back {
+    margin-top: 4px; background: none; border: 0; padding: 6px 0; cursor: pointer;
+    color: var(--ink-3); font-family: Inter, sans-serif; font-size: 12px; letter-spacing: 0.06em;
+  }
+  .back:active { color: var(--ink); }
+  #d-name { margin-top: 10px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.2; color: var(--ink); overflow-wrap: anywhere; }
+  .d-sub { margin-top: 6px; font-size: 12px; color: var(--ink-4); }
+  .phone-box { margin-top: 18px; border: 1px solid var(--hairline-soft); border-radius: 14px; padding: 14px 16px; background: rgba(241,244,243,0.025); }
+  .phone-v { margin-top: 4px; font-size: 16px; color: var(--ink); letter-spacing: 0.02em; }
+  .copy, .wa {
+    display: inline-block; margin-top: 12px; margin-right: 8px; border-radius: 999px;
+    padding: 8px 14px; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .copy { background: none; border: 1px solid var(--hairline); color: var(--ink-2); }
+  .wa { background: var(--teal); border: 0; color: #0b0e13; text-decoration: none; }
+  .sect { margin-top: 24px; border-top: 1px solid var(--hairline-soft); padding-top: 16px; }
+  .sect-t { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+  .sect-ar { margin-top: 3px; font-size: 12px; color: var(--ink-4); }
+  .line { margin-top: 12px; }
+  .line-k { font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-4); }
+  .line-v { margin-top: 2px; font-size: 14px; line-height: 1.6; color: var(--ink-2); overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -107,14 +145,20 @@
   </section>
 
   <section id="list" hidden>
-    <p class="body">Everyone who filled the registration page. Newest first. Press the green button to open WhatsApp.</p>
-    <p class="body ar" dir="rtl" lang="ar">كل اللي ملوا صفحة التسجيل. الأحدث الأول. دوس الزرار الأخضر يفتح واتساب.</p>
     <p class="count" id="count"></p>
-    <div class="cards" id="cards"></div>
+    <div class="rows" id="rows"></div>
     <div class="state" id="state">Loading…</div>
     <div class="lockbar"><button id="btn-lock" type="button">Lock this device</button></div>
   </section>
+
+  <section id="detail" hidden>
+    <button id="btn-back" type="button" class="back">← All clients <span class="ar" dir="rtl" lang="ar">كل العملاء</span></button>
+    <h2 id="d-name"></h2>
+    <p class="d-sub" id="d-sub"></p>
+    <div id="d-body"></div>
+  </section>
+
 </main>
-<script src="intake-9f4c2b7e.js?v=3"></script>
+<script src="intake-9f4c2b7e.js?v=4"></script>
 </body>
 </html>
