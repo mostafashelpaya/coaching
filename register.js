@@ -146,7 +146,18 @@
         note.textContent = 'Sending…';
 
         var body = JSON.stringify(payload());
-        var ok = false;
+        var settled = false;
+
+        function good() {
+            if (settled) { return; }
+            settled = true;
+            succeed();
+        }
+        function bad() {
+            if (settled) { return; }
+            settled = true;
+            fail();
+        }
 
         try {
             fetch(EP, {
@@ -154,20 +165,23 @@
                 mode: 'no-cors',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: body
-            }).then(function () { ok = true; }).catch(function () { ok = false; });
+            }).then(good).catch(function () { bad(); });
         } catch (e) {
             try {
                 var xhr = new XMLHttpRequest();
                 xhr.open('POST', EP, true);
                 xhr.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
-                xhr.onload = function () { ok = true; };
+                xhr.onload = good;
+                xhr.onerror = bad;
                 xhr.send(body);
-            } catch (e2) {}
+            } catch (e2) {
+                bad();
+            }
         }
 
         setTimeout(function () {
-            if (ok) { succeed(); } else { fail(); }
-        }, 1600);
+            if (!settled) { bad(); }
+        }, 20000);
     });
 
     render();
