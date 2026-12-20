@@ -54,6 +54,7 @@
     font-family: Inter, sans-serif; font-size: 15px; line-height: 1.4;
   }
   .gate input:focus { outline: none; border-color: rgba(18,185,129,0.6); }
+  .gate button.try { background: transparent; color: var(--ink-2); border: 1px solid var(--hairline); }
   .gate button {
     margin-top: 16px; width: 100%; padding: 13px 16px; border-radius: 12px; border: 0;
     background: var(--teal); color: #0b0e13; font-family: Inter, sans-serif; font-size: 13px; font-weight: 600;
@@ -102,6 +103,7 @@
     </div>
 
     <p class="msg" id="msg-gate"></p>
+    <button id="btn-try" type="button" class="try" hidden>Try again <span class="ar" dir="rtl" lang="ar">حاول تاني</span></button>
   </section>
 
   <section id="list" hidden>
@@ -113,6 +115,6 @@
     <div class="lockbar"><button id="btn-lock" type="button">Lock this device</button></div>
   </section>
 </main>
-<script src="intake-9f4c2b7e.js?v=2"></script>
+<script src="intake-9f4c2b7e.js?v=3"></script>
 </body>
 </html>

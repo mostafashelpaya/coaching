@@ -31,26 +31,60 @@
  }
 
  var cbN = 0;
- function call(params) {
+ function parseBody(t) {
+ var s = String(t || '').trim();
+ if (!s) return null;
+ var i = s.indexOf('(');
+ var j = s.lastIndexOf(')');
+ if (i > -1 && j > i) s = s.slice(i + 1, j);
+ try { return JSON.parse(s); } catch (e) { return null; }
+ }
+
+ function viaFetch(params) {
+ var q = [];
+ for (var k in params) { if (params.hasOwnProperty(k)) q.push(k + '=' + encodeURIComponent(params[k])); }
+ var url = EP + '?' + q.join('&') + '&callback=cb&_=' + Date.now();
+ return new Promise(function (resolve, reject) {
+ if (!window.fetch) { reject(new Error('nofetch')); return; }
+ var ctl = window.AbortController ? new AbortController() : null;
+ var timer = setTimeout(function () { if (ctl) ctl.abort(); reject(new Error('timeout')); }, 30000);
+ fetch(url, { cache: 'no-store', mode: 'cors', signal: ctl ? ctl.signal : undefined })
+ .then(function (r) { return r.text(); })
+ .then(function (t) {
+ clearTimeout(timer);
+ var obj = parseBody(t);
+ if (obj) { resolve(obj); } else { reject(new Error('badbody')); }
+ })
+ .catch(function (e) { clearTimeout(timer); reject(e); });
+ });
+ }
+
+ function viaJsonp(params) {
  return new Promise(function (resolve, reject) {
  var name = '__regs_cb_' + (++cbN) + '_' + Math.floor(Math.random() * 1e6);
  var s = document.createElement('script');
  var done = false;
+ var timer = null;
  function finish(obj) {
  if (done) return;
  done = true;
+ if (timer) clearTimeout(timer);
  try { delete window[name]; } catch (e) { window[name] = undefined; }
  if (s.parentNode) s.parentNode.removeChild(s);
- if (obj) resolve(obj); else reject(new Error('no answer'));
+ if (obj) resolve(obj); else reject(new Error('noanswer'));
  }
  window[name] = finish;
  var q = [];
  for (var k in params) { if (params.hasOwnProperty(k)) q.push(k + '=' + encodeURIComponent(params[k])); }
  s.src = EP + '?' + q.join('&') + '&callback=' + name + '&_=' + Date.now();
  s.onerror = function () { finish(null); };
- setTimeout(function () { finish(null); }, 20000);
+ timer = setTimeout(function () { finish(null); }, 30000);
  document.body.appendChild(s);
  });
+ }
+
+ function call(params) {
+ return viaFetch(params).catch(function () { return viaJsonp(params); });
  }
 
  function hex(buf) {
@@ -263,7 +297,7 @@
  }).catch(function () {
  hide(gateSetup);
  hide(gateUnlock);
- gateMsg(msgGate, 'Could not reach the registrations page. Reload to try again.');
+ gateMsg(msgGate, 'Could not reach the registrations page. Check the connection, then tap Try again.'); if (gateTry) show(gateTry);
  });
  }
 
@@ -328,6 +362,11 @@
  document.getElementById('pass').addEventListener('keydown', function (e) {
  if (e.key === 'Enter') { document.getElementById('btn-open').click(); }
  });
+
+ var gateTry = document.getElementById('btn-try');
+ if (gateTry) {
+ gateTry.addEventListener('click', function () { hide(gateTry); start(); });
+ }
  document.getElementById('pass2').addEventListener('keydown', function (e) {
  if (e.key === 'Enter') { document.getElementById('btn-set').click(); }
  });
