@@ -975,3 +975,62 @@ h2 {
     box-shadow: 0 10px 24px var(--pkg-glow);
 }
 .pills[data-key="package"] .pill[aria-pressed="true"]::before { background: rgba(4, 17, 12, 0.55); box-shadow: none; }
+
+/* ---- Prices on the offer cards (Dec 21) ---- */
+.price-switch {
+    display: inline-flex;
+    gap: 6px;
+    margin-top: 24px;
+    padding: 5px;
+    border: 1px solid var(--hairline-soft);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.022);
+}
+
+.ps {
+    appearance: none;
+    border: 0;
+    background: none;
+    color: var(--ink-3);
+    font-family: Inter, sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 7px;
+    white-space: nowrap;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.ps .ps-ar { font-size: 11.5px; font-weight: 400; color: inherit; opacity: 0.82; }
+.ps[aria-pressed="true"] { background: var(--teal); color: #06120f; }
+.ps[aria-pressed="true"] .ps-ar { color: rgba(6, 18, 15, 0.7); }
+.ps:hover { color: var(--ink); }
+.ps[aria-pressed="true"]:hover { color: #06120f; }
+
+.price-set { margin-top: 18px; }
+.price-set[hidden] { display: none; }
+.price-line { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.price-was-wrap { display: inline-flex; align-items: baseline; gap: 7px; }
+.price-was-label { font-family: Inter, sans-serif; font-size: 9.5px; font-style: normal; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-4); }
+.price-was { font-size: 14px; font-weight: 500; color: var(--ink-3); text-decoration: line-through; text-decoration-color: rgba(224, 138, 138, 0.85); text-decoration-thickness: 1.5px; white-space: nowrap; }
+.price-now {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    white-space: nowrap;
+}
+.price-cur { margin-left: 7px; font-family: Inter, sans-serif; font-size: 11px; letter-spacing: 0.16em; color: var(--ink-3); }
+.price-per { margin-top: 9px; font-size: 12.5px; font-weight: 600; color: var(--pkg, var(--teal)); }
+.price-ar { margin-top: 6px; font-size: 12px; color: var(--ink-3); text-align: right; }
+.price-set + .card-list { margin-top: 20px; }
+@media (max-width: 430px) {
+    .price-now { font-size: 32px; }
+    .ps { padding: 8px 12px; font-size: 12px; }
+    .ps .ps-ar { font-size: 11px; }
+}
