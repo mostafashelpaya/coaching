@@ -1015,8 +1015,8 @@ h2 {
 .price-set[hidden] { display: none; }
 .price-line { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .price-was-wrap { display: inline-flex; align-items: baseline; gap: 7px; }
-.price-was-label { font-family: Inter, sans-serif; font-size: 9.5px; font-style: normal; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-4); }
-.price-was { font-size: 14px; font-weight: 500; color: var(--ink-3); text-decoration: line-through; text-decoration-color: rgba(224, 138, 138, 0.85); text-decoration-thickness: 1.5px; white-space: nowrap; }
+.price-was-label { font-family: Inter, sans-serif; font-size: 10.5px; font-style: normal; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-4); }
+.price-was { font-size: 16px; font-weight: 500; color: var(--ink-2); text-decoration: line-through; text-decoration-color: rgba(228, 146, 146, 0.95); text-decoration-thickness: 1.5px; white-space: nowrap; }
 .price-now {
     font-family: 'Instrument Serif', Georgia, serif;
     font-size: 36px;
@@ -1027,10 +1027,30 @@ h2 {
 }
 .price-cur { margin-left: 7px; font-family: Inter, sans-serif; font-size: 11px; letter-spacing: 0.16em; color: var(--ink-3); }
 .price-per { margin-top: 9px; font-size: 12.5px; font-weight: 600; color: var(--pkg, var(--teal)); }
-.price-ar { margin-top: 6px; font-size: 12px; color: var(--ink-3); text-align: right; }
+.price-ar { margin-top: 8px; font-size: 14px; line-height: 1.7; color: var(--ink-2); text-align: right; }
 .price-set + .card-list { margin-top: 20px; }
 @media (max-width: 430px) {
     .price-now { font-size: 32px; }
     .ps { padding: 8px 12px; font-size: 12px; }
     .ps .ps-ar { font-size: 11px; }
+}
+
+/* ---- Use the laptop window (Dec 21). The 720px cap from the design layer and
+   the 760px cap on sections were leaving the page as a strip down the middle.
+   Text sections stay readable; the offer runs the full width of the page. ---- */
+@media (min-width: 900px) {
+    .wrap { max-width: 1080px; padding: 56px 36px 150px; }
+    .wrap > .section, .wrap > .audience, .wrap > .closing { max-width: 780px; }
+    .wrap > #offer { max-width: none; }
+    .wrap > #offer > .kicker,
+    .wrap > #offer > h2,
+    .wrap > #offer > .h2-ar { max-width: 780px; }
+}
+
+@media (min-width: 1280px) {
+    .wrap { max-width: 1200px; }
+}
+
+@media (min-width: 1440px) {
+    .wrap { max-width: 1320px; }
 }
