@@ -134,3 +134,83 @@
   .app-wrap { padding: 46px 26px 100px 26px; }
   .cw-title { font-size: 52px; }
 }
+
+/* ==========================================================================
+   Laptop layout (Dec 21). Below 900px nothing changes: one column, tabs
+   across the top, the 560px cap. From 900px the workspace uses the width a
+   laptop gives: brand on top, tabs become a left rail, content fills the
+   rest. From 1100px sections pair up two to a row.
+   ========================================================================== */
+.app-h1 { font-size: 38px; line-height: 1.06; letter-spacing: -0.025em; margin: 0; }
+.app-h1-ar { margin: 6px 0 0; font-size: 14px; color: var(--ink-3); text-align: left; }
+
+@media (min-width: 900px) {
+    .app-wrap {
+        max-width: 1180px;
+        padding: 46px 44px 100px;
+        display: grid;
+        grid-template-columns: 208px minmax(0, 1fr);
+        grid-template-areas:
+            "hero hero"
+            "nav  main"
+            "foot foot";
+        column-gap: 52px;
+        align-items: start;
+    }
+
+    .cw-hero { grid-area: hero; max-width: 780px; padding-bottom: 6px; }
+    .cw-title { font-size: 54px; }
+    .cw-intro { max-width: 640px; }
+    .cw-intro-ar { max-width: 640px; }
+
+    .cw-tabs {
+        grid-area: nav;
+        flex-direction: column;
+        gap: 0;
+        margin-top: 4px;
+        padding: 0 0 0 2px;
+        border-bottom: 0;
+        border-right: 1px solid var(--hairline-soft);
+        overflow: visible;
+        position: sticky;
+        top: 28px;
+    }
+    .cw-tab { padding: 12px 18px 12px 0; font-size: 13.5px; text-align: left; }
+    .cw-tab[aria-current="page"]::after {
+        left: auto; right: -1px; top: 0; bottom: 0; width: 1px; height: auto;
+    }
+
+    /* The site stylesheet also targets #app (its landing-page preview) from
+       900px up and turns it into a flex row. This page's #app is the content
+       column, so take it back here. */
+    .app-wrap #app { grid-area: main; min-width: 0; max-width: 800px; display: block; gap: 0; align-items: stretch; }
+    #app > .btn { display: inline-block; width: auto; }
+
+    .sec { margin-top: 32px; }
+    .sec-h { font-size: 26px; }
+    .app-h1 { font-size: 44px; }
+    .p { max-width: 68ch; }
+    .report { max-width: 760px; }
+    .gate { max-width: 520px; }
+
+    .foot { grid-area: foot; margin-top: 52px; padding-top: 18px; }
+}
+
+@media (min-width: 1100px) {
+    .app-wrap { column-gap: 64px; }
+    .app-wrap #app {
+        max-width: none;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0;
+        column-gap: 56px;
+        align-items: start;
+    }
+    #app > * { grid-column: 1 / -1; }
+    #app > .half { grid-column: auto; }
+    #app > .btn { justify-self: start; }
+}
+
+@media (min-width: 1280px) {
+    .app-wrap { max-width: 1240px; padding-left: 56px; padding-right: 56px; }
+}

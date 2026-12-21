@@ -70,7 +70,7 @@
       '<button class="btn" type="button" data-go="money">Money <span class="ar" dir="rtl" lang="ar">الفلوس</span></button>' +
     '</div>';
 
-    html += '<section class="sec">' + secHead('Due a check-in', 'مستنيين متابعة');
+    html += '<section class="sec half">' + secHead('Due a check-in', 'مستنيين متابعة');
     if (!due.length) {
       html += '<p class="p">Nobody is overdue. Everyone has a check-in in the last week.' +
         '<span class="ar" dir="rtl" lang="ar" style="display:block;margin-top:4px">مفيش حد متأخر. كل العملاء عندهم متابعة في آخر أسبوع.</span></p>';
@@ -86,7 +86,7 @@
 
     if (owed > 0) {
       var late = clients.filter(function (c) { return W.owedBy(c) > 0; });
-      html += '<section class="sec">' + secHead('Money owed', 'فلوس مستحقة', '<button class="btn btn-sm" type="button" data-go="money">Open</button>');
+      html += '<section class="sec half">' + secHead('Money owed', 'فلوس مستحقة', '<button class="btn btn-sm" type="button" data-go="money">Open</button>');
       html += late.map(function (c) {
         var d = W.daysSince(c.due);
         return clientRow(c, '<span class="v-late">' + esc(egp(W.owedBy(c))) + '</span>',
@@ -96,14 +96,14 @@
     }
 
     if (upcoming.length) {
-      html += '<section class="sec">' + secHead('Next sessions', 'الجلسات الجاية');
+      html += '<section class="sec half">' + secHead('Next sessions', 'الجلسات الجاية');
       html += upcoming.map(function (c) {
         return clientRow(c, '<small>' + esc(String(c.nextAt).slice(11, 16) || '') + '</small>', esc(fmt(String(c.nextAt).slice(0, 10))));
       }).join('');
       html += '</section>';
     }
 
-    html += '<section class="sec">' + secHead('Latest work', 'آخر الشغل');
+    html += '<section class="sec half">' + secHead('Latest work', 'آخر الشغل');
     if (!sessions.length) {
       html += '<p class="p">Nothing logged yet.<span class="ar" dir="rtl" lang="ar" style="display:block;margin-top:4px">لسه مفيش شغل متسجل.</span></p>';
     } else {
@@ -191,7 +191,7 @@
       '<button class="btn" type="button" data-form="edit">Edit <span class="ar" dir="rtl" lang="ar">تعديل</span></button>' +
     '</div>';
 
-    html += '<section class="sec">' + secHead('The intake', 'بيانات العميل') +
+    html += '<section class="sec half">' + secHead('The intake', 'بيانات العميل') +
       '<div class="panel">' + W.kv([
         ['Goal <span class="ar" dir="rtl" lang="ar">الهدف</span>', esc(clean(c.goal))],
         ['Phone <span class="ar" dir="rtl" lang="ar">الموبايل</span>', clean(c.phone) ? '<a href="tel:' + esc(c.phone) + '">' + esc(c.phone) + '</a>' : ''],
@@ -206,7 +206,7 @@
         ['Next session <span class="ar" dir="rtl" lang="ar">الجلسة الجاية</span>', clean(c.nextAt) ? esc(String(c.nextAt).replace('T', ' · ')) : '']
       ]) + (clean(c.notes) ? '<p class="p">' + esc(c.notes) + '</p>' : '') + '</div></section>';
 
-    html += '<section class="sec">' + secHead('Programs', 'البرامج', '<button class="btn btn-sm" type="button" data-form="program">Add</button>');
+    html += '<section class="sec half">' + secHead('Programs', 'البرامج', '<button class="btn btn-sm" type="button" data-form="program">Add</button>');
     if (!programs.length) {
       html += '<p class="p">No program link on his card yet. Paste the link you sent him and it stays here.' +
         '<span class="ar" dir="rtl" lang="ar" style="display:block;margin-top:4px">مفيش لينك برنامج على كارت العميل. حط اللينك اللي بعتّهوله وهيفضل هنا.</span></p>';
@@ -221,7 +221,7 @@
     }
     html += '</section>';
 
-    html += '<section class="sec">' + secHead('Weight', 'الوزن', '<button class="btn btn-sm" type="button" data-form="checkin">Add</button>');
+    html += '<section class="sec half">' + secHead('Weight', 'الوزن', '<button class="btn btn-sm" type="button" data-form="checkin">Add</button>');
     if (series.length >= 2) html += W.chart(series);
     else html += '<p class="p">Two check-ins with a weight and the line appears here.' +
       '<span class="ar" dir="rtl" lang="ar" style="display:block;margin-top:4px">متابعتين فيهم الوزن والخط هيظهر هنا.</span></p>';
@@ -238,7 +238,7 @@
     }
     html += '</section>';
 
-    html += '<section class="sec">' + secHead('Session log', 'سجل الشغل', '<button class="btn btn-sm" type="button" data-form="session">Add</button>');
+    html += '<section class="sec half">' + secHead('Session log', 'سجل الشغل', '<button class="btn btn-sm" type="button" data-form="session">Add</button>');
     if (!sessions.length) {
       html += '<p class="p">Nothing logged yet.<span class="ar" dir="rtl" lang="ar" style="display:block;margin-top:4px">لسه مفيش شغل متسجل.</span></p>';
     } else {

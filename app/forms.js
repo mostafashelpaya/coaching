@@ -10,7 +10,7 @@
     var el = document.createElement('div');
     el.className = 'overlay';
     el.style.cssText = 'position:fixed;inset:0;z-index:50;overflow:auto;background:#0b0e13;padding:20px 18px 60px;';
-    el.innerHTML = '<div style="max-width:560px;margin:0 auto">' + inner + '</div>';
+    el.innerHTML = '<div style="max-width:620px;margin:0 auto">' + inner + '</div>';
     document.body.appendChild(el);
     return el;
   }
