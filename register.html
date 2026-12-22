@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  var answers;
+  try { answers = new URLSearchParams(location.hash.slice(1)); }
+  catch (e) { location.replace('index.html' + location.search + '#intake'); return; }
+  var required = ['name', 'phone', 'age', 'goal', 'trains_at', 'days_per_week', 'experience', 'injuries'];
+  var ready = required.every(function (key) { return (answers.get(key) || '').trim(); });
+  if (!ready) location.replace('index.html' + location.search + '#intake');
+})();
+</script>
 <title>Register — Coach Mostafa Shelpaya</title>
 <meta name="description" content="Register as a new client: answer a few questions and they come straight to Coach Mostafa.">
 <meta name="robots" content="noindex">
