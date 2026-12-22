@@ -121,6 +121,7 @@
         sent = true;
         wa.setAttribute('href', WA + encodeURIComponent(waMessage()));
         form.hidden = true;
+        form.style.display = 'none';
         done.hidden = false;
         done.scrollIntoView({ block: 'center' });
     }
