@@ -373,11 +373,18 @@
   // The red state says only what the app actually knows: no finish report came
   // in for that day. The date sits next to it so it is never mistaken for today.
   function noReport(day, openedThatDay) {
+    var isToday = day === cairoParts(0).key;
+    var note = '';
+    if (openedThatDay) {
+      note = isToday
+        ? 'His page was opened today, nothing logged · صفحته اتفتحت النهاردة ومفيش حاجة متسجلة'
+        : 'His page was opened that day, nothing logged · صفحته اتفتحت ومفيش حاجة متسجلة';
+    }
     return {
       key: 'red',
       text: 'No session reported · ' + (fmt(day) || day),
       ar: 'مفيش سيشن متسجلة',
-      note: openedThatDay ? 'His page was opened that day, nothing logged · صفحته اتفتحت ومفيش حاجة متسجلة' : ''
+      note: note
     };
   }
 
