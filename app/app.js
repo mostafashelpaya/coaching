@@ -6,7 +6,7 @@
 
   var EP = 'https://script.google.com/macros/s/AKfycbwGrE68OCtVH4y_fxwP_O2dC_PhKBIeTlWA1W6WgLYWWPOBCb6aixoKlKwhWRHygHCi/exec';
   var SKEY = 'mst_coach_session';
-  var LISTS = ['clients', 'checkins', 'sessions', 'payments', 'programs'];
+  var LISTS = ['clients', 'checkins', 'sessions', 'payments', 'programs', 'runs'];
 
   var app = document.getElementById('app');
   var lockBtn = document.getElementById('lock');
@@ -311,6 +311,74 @@
     app.dataset.painted = '1';
   }
 
+  /* ---------- session reports from the client pages ---------- */
+
+  function cairoParts(offsetDays) {
+    var d = new Date(Date.now() + (offsetDays || 0) * 86400000);
+    var key = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+    var wd = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', weekday: 'short' }).format(d);
+    var hr = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', hour12: false }).format(d);
+    var map = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    return { key: key, dow: map[wd], hour: Number(hr) };
+  }
+
+  function keyDaysAgo(fromKey, toKey) {
+    var a = Date.parse(fromKey + 'T00:00:00Z'), b = Date.parse(toKey + 'T00:00:00Z');
+    if (!isFinite(a) || !isFinite(b)) return 999;
+    return Math.round((b - a) / 86400000);
+  }
+
+  function runsOf(id) {
+    return list('runs').filter(function (r) { return r && r.clientId === id && r.date; });
+  }
+
+  function trainDaysOf(c) {
+    var raw = String(c.trainDays || '').replace(/\s/g, '');
+    if (raw) {
+      var out = raw.split(',').map(Number).filter(function (n) { return n >= 0 && n <= 6; });
+      if (out.length) return out;
+    }
+    var n = Number(c.days || 0);
+    if (n >= 6) return [0, 1, 2, 3, 4, 6];
+    if (n === 5) return [1, 2, 3, 4, 5];
+    if (n === 4) return [1, 2, 4, 5];
+    if (n === 3) return [1, 3, 5];
+    if (n === 2) return [2, 5];
+    return [0, 1, 2, 3, 4, 5, 6];
+  }
+
+  // Blue: he reported today's session. Red: a training day went by with nothing
+  // from him, and his page has reported something in the last week, so the pipe
+  // works and the miss is his. Grey: no data, a rest day, or today is not over.
+  function runState(c) {
+    var runs = runsOf(c.id);
+    var done = {}, opened = {}, lastDone = '';
+    runs.forEach(function (r) {
+      if (r.kind === 'open') { opened[r.date] = 1; return; }
+      done[r.date] = 1;
+      if (String(r.date) > lastDone) lastDone = String(r.date);
+    });
+    var now = cairoParts(0);
+    var today = now.key;
+    var days = trainDaysOf(c);
+    var live = lastDone !== '' && keyDaysAgo(lastDone, today) <= 7;
+
+    if (done[today]) return { key: 'blue', text: 'Session done today', ar: 'عمل السيشن النهاردة' };
+    if (!lastDone && !opened[today]) return { key: 'grey', text: 'No reports yet', ar: 'مفيش تقارير لسه' };
+    if (!live) return { key: 'grey', text: 'No data · last report ' + (fmt(lastDone) || lastDone), ar: 'مفيش بيانات' };
+    if (days.indexOf(now.dow) >= 0) {
+      if (now.hour < 21) return { key: 'grey', text: 'Today not yet', ar: 'النهاردة لسه' };
+      return { key: 'red', text: opened[today] ? 'Opened today, no session' : 'No session today', ar: 'مفيش سيشن النهاردة' };
+    }
+    for (var back = 1; back <= 6; back++) {
+      var p = cairoParts(-back);
+      if (days.indexOf(p.dow) < 0) continue;
+      if (done[p.key]) return { key: 'blue', text: 'Last session ' + (fmt(p.key) || p.key), ar: 'آخر سيشن' };
+      return { key: 'red', text: 'Missed ' + (fmt(p.key) || p.key), ar: 'فات' };
+    }
+    return { key: 'grey', text: 'No schedule', ar: '' };
+  }
+
   window.__cw = {
     state: state, list: list, clientById: clientById, checkinsOf: checkinsOf, sessionsOf: sessionsOf,
     paymentsOf: paymentsOf, programsOf: programsOf, lastCheckin: lastCheckin, owedBy: owedBy,
@@ -319,6 +387,7 @@
     esc: esc, clean: clean, num: num, egp: egp, today: today, fmt: fmt, fmtAr: fmtAr,
     daysSince: daysSince, initials: initials, kv: kv, chart: chart, statBox: statBox,
     go: go, render: render, app: app, gate: gate, boot: boot, LISTS: LISTS, EP: EP,
+    runsOf: runsOf, runState: runState, cairoParts: cairoParts, trainDaysOf: trainDaysOf,
     VIEWS: VIEWS, route: route, newId: newId, setSession: setSession, getSession: getSession, hashPass: hashPass, get: get, post: post
   };
 })();

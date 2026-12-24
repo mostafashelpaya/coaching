@@ -36,10 +36,13 @@
   }
 
   function clientRow(c, right, detail) {
+    var rs = W.runState(c);
     return '<button class="row" type="button" data-go="c/' + esc(c.id) + '">' +
       '<span class="avatar">' + esc(initials(c.name)) + '</span>' +
-      '<span class="row-body"><span class="row-t">' + esc(clean(c.name) || 'No name') + '</span>' +
+      '<span class="row-body"><span class="row-t">' + esc(clean(c.name) || 'No name') +
+        '<span class="sdot ' + rs.key + '" aria-hidden="true"></span></span>' +
       (clean(c.goal) ? '<span class="row-t-ar">' + esc(c.goal) + '</span>' : '') +
+      (rs.text ? '<span class="row-s ' + rs.key + '">' + esc(rs.text) + '</span>' : '') +
       (detail ? '<span class="row-d">' + detail + '</span>' : '') + '</span>' +
       (right ? '<span class="row-v">' + right + '</span>' : '') +
     '</button>';

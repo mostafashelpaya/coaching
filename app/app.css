@@ -214,3 +214,13 @@
 @media (min-width: 1280px) {
     .app-wrap { max-width: 1240px; padding-left: 56px; padding-right: 56px; }
 }
+
+/* session state from the client pages: blue done, red missed, grey no data */
+.sdot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-left: 8px; vertical-align: 1px; background: var(--ink-4); box-shadow: 0 0 0 3px rgba(139,147,167,0.14); }
+.sdot.blue { background: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.20); }
+.sdot.red { background: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.20); }
+.sdot.grey { background: var(--ink-4); }
+.row-s { display: block; margin-top: 4px; font-size: 12px; line-height: 1.45; color: var(--ink-3); }
+.row-s.blue { color: #6aa6f8; }
+.row-s.red { color: #ef8a8a; }
+.row-s.grey { color: var(--ink-4); }
