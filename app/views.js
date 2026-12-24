@@ -37,7 +37,9 @@
 
   function clientRow(c, right, detail) {
     var rs = W.runState(c);
-    return '<button class="row" type="button" data-go="c/' + esc(c.id) + '">' +
+    var url = W.programUrlOf(c);
+    return '<div class="row-wrap">' +
+      '<button class="row" type="button" data-go="c/' + esc(c.id) + '">' +
       '<span class="avatar">' + esc(initials(c.name)) + '</span>' +
       '<span class="row-body"><span class="row-t">' + esc(clean(c.name) || 'No name') +
         '<span class="sdot ' + rs.key + '" aria-hidden="true"></span></span>' +
@@ -45,7 +47,9 @@
       (rs.text ? '<span class="row-s ' + rs.key + '">' + esc(rs.text) + '</span>' : '') +
       (detail ? '<span class="row-d">' + detail + '</span>' : '') + '</span>' +
       (right ? '<span class="row-v">' + right + '</span>' : '') +
-    '</button>';
+      '</button>' +
+      (url ? '<a class="row-prog" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="Open his program page">&#8599;</a>' : '') +
+    '</div>';
   }
 
   /* ---------- today ---------- */
@@ -64,7 +68,7 @@
     html += '<div class="stats">' +
       W.statBox(String(clients.length), 'clients') +
       W.statBox(String(due.length), 'due', due.length > 0) +
-      W.statBox(owed > 0 ? egp(owed) : '0', 'owed', owed > 0) +
+      W.statBox('Free', 'not charging yet') +
     '</div>';
 
     html += '<div class="acts">' +
@@ -188,7 +192,6 @@
     html += '<div class="acts">' +
       '<button class="btn btn-solid" type="button" data-form="checkin">Check-in <span class="ar" dir="rtl" lang="ar">متابعة</span></button>' +
       '<button class="btn" type="button" data-form="session">Session <span class="ar" dir="rtl" lang="ar">جلسة</span></button>' +
-      '<button class="btn" type="button" data-form="payment">Payment <span class="ar" dir="rtl" lang="ar">دفعة</span></button>' +
       '<button class="btn" type="button" data-form="program">Program link <span class="ar" dir="rtl" lang="ar">لينك برنامج</span></button>' +
       '<button class="btn" type="button" data-go="c/' + esc(id) + '/report">Report <span class="ar" dir="rtl" lang="ar">تقرير</span></button>' +
       '<button class="btn" type="button" data-form="edit">Edit <span class="ar" dir="rtl" lang="ar">تعديل</span></button>' +
@@ -254,12 +257,23 @@
     }
     html += '</section>';
 
-    html += '<section class="sec">' + secHead('Money', 'الفلوس', '<button class="btn btn-sm" type="button" data-form="payment">Add</button>');
-    html += '<div class="stats">' +
-      W.statBox(egp(paid), 'paid') +
-      W.statBox(egp(owed), 'owed now', owed > 0) +
-      W.statBox(clean(c.fee) ? egp(c.fee) : '—', 'monthly fee') +
-    '</div>';
+    var pageRuns = W.runsOf(id).filter(function (r) { return r.kind !== 'open' && r.date; })
+      .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); }).slice(0, 4);
+    if (pageRuns.length) {
+      html += '<section class="sec half">' + secHead('Sessions from his page', 'سيشنات من صفحته');
+      html += pageRuns.map(function (r) {
+        var bits = [];
+        if (r.week) bits.push('week ' + r.week + (r.day ? ' ' + r.day : ''));
+        if (clean(r.summary)) bits.push(r.summary);
+        return '<div class="row"><span class="row-body"><span class="row-t">' + esc(fmt(r.date)) + '</span>' +
+          '<span class="row-d">' + esc(bits.join(' · ')) + '</span></span></div>';
+      }).join('');
+      html += '</section>';
+    }
+
+    html += '<section class="sec">' + secHead('Money', 'الفلوس');
+    html += '<p class="p">Not charging yet. Nothing is owed on this client.</p>' +
+      '<p class="p ar" dir="rtl" lang="ar">لسه مش بتاخد فلوس. مفيش أي مبلغ مستحق على العميل ده.</p>';
     if (payments.length) {
       html += payments.map(function (p) {
         return '<div class="row"><span class="row-body"><span class="row-t">' + esc(egp(p.amount)) + '</span>' +
@@ -275,22 +289,15 @@
   /* ---------- money ---------- */
 
   VIEWS.money = function () {
-    var clients = W.list('clients');
-    var rows = clients.map(function (c) {
-      var d = W.daysSince(c.due);
-      return { c: c, owed: W.owedBy(c), late: d !== null ? d : null, paid: W.paidBy(c.id) };
-    }).sort(function (a, b) { return b.owed - a.owed; });
-    var owed = W.totalOwed();
-    var paid = rows.reduce(function (s, r) { return s + r.paid; }, 0);
-
     renderTabs('money');
-    var html = '<div class="stats">' + W.statBox(egp(paid), 'received') + W.statBox(egp(owed), 'owed', owed > 0) + W.statBox(String(rows.filter(function (r) { return r.owed > 0; }).length), 'late clients', owed > 0) + '</div>' +
-      '<section class="sec">' + secHead('By client', 'حسب العميل', null, 'Money');
-    html += rows.map(function (r) {
-      var right = r.owed > 0 ? '<span class="v-late">' + esc(egp(r.owed)) + '</span><small>late ' + r.late + 'd</small>' : '<span class="v-ok">clear</span>';
-      return clientRow(r.c, right, 'Fee ' + esc(clean(r.c.fee) ? egp(r.c.fee) : '—') + (clean(r.c.due) ? ' · due ' + esc(fmt(r.c.due)) : '') + ' · paid ' + esc(egp(r.paid)));
-    }).join('');
-    html += '</section>';
+    var clients = W.list('clients');
+    var html = '<section class="sec">' + secHead('Money', 'الفلوس') +
+      '<div class="panel">' +
+      '<p class="p">Not charging yet. You are working free until you have the client records and you have learned from them first, so nothing here is owed and nothing is paid.</p>' +
+      '<p class="p ar" dir="rtl" lang="ar">لسه مش بتاخد فلوس. إنت شغال فري لحد ما تجمع داتا العملاء وتتعلم منهم الأول، فمفيش حاجة مستحقة ومفيش حاجة مدفوعة.</p>' +
+      '</div>' +
+      '<p class="quiet">' + clients.length + ' clients · none charged</p>' +
+    '</section>';
     app.innerHTML = html;
   };
 

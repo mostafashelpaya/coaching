@@ -224,3 +224,9 @@
 .row-s.blue { color: #6aa6f8; }
 .row-s.red { color: #ef8a8a; }
 .row-s.grey { color: var(--ink-4); }
+
+/* a client row with the program page beside it */
+.row-wrap { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--hairline-soft); }
+.row-wrap .row { border-bottom: 0; flex: 1 1 auto; }
+.row-prog { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--hairline-soft); display: inline-flex; align-items: center; justify-content: center; color: var(--teal); text-decoration: none; font-size: 13px; line-height: 1; }
+.row-prog:hover { background: rgba(18,185,129,0.10); border-color: rgba(18,185,129,0.45); }

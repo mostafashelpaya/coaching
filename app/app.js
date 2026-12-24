@@ -347,6 +347,13 @@
     return [0, 1, 2, 3, 4, 5, 6];
   }
 
+  // One source for a client's program link: the programs list. The client record
+  // used to carry its own copy, which is how Mahmoud's card showed the old page.
+  function programUrlOf(c) {
+    var ps = list('programs').filter(function (p) { return p && p.clientId === c.id && clean(p.url); });
+    return ps.length ? String(ps[0].url) : '';
+  }
+
   // The day the colour is about: today once it is judged (a training day after
   // 21:00 Cairo), otherwise the most recent training day that has ended.
   function judgedDay(days, now) {
@@ -392,7 +399,7 @@
     esc: esc, clean: clean, num: num, egp: egp, today: today, fmt: fmt, fmtAr: fmtAr,
     daysSince: daysSince, initials: initials, kv: kv, chart: chart, statBox: statBox,
     go: go, render: render, app: app, gate: gate, boot: boot, LISTS: LISTS, EP: EP,
-    runsOf: runsOf, runState: runState, cairoParts: cairoParts, trainDaysOf: trainDaysOf,
+    runsOf: runsOf, runState: runState, programUrlOf: programUrlOf, cairoParts: cairoParts, trainDaysOf: trainDaysOf,
     VIEWS: VIEWS, route: route, newId: newId, setSession: setSession, getSession: getSession, hashPass: hashPass, get: get, post: post
   };
 })();
