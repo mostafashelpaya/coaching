@@ -224,6 +224,8 @@
 .row-s.blue { color: #6aa6f8; }
 .row-s.red { color: #ef8a8a; }
 .row-s.grey { color: var(--ink-4); }
+.row-s-ar { display: block; margin-top: 2px; font-size: 12px; line-height: 1.45; color: #ef8a8a; }
+.row-note { display: block; margin-top: 3px; font-size: 12px; line-height: 1.45; color: var(--ink-4); }
 
 /* a client row with the program page beside it */
 .row-wrap { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--hairline-soft); }

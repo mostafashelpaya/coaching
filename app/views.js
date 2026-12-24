@@ -45,6 +45,8 @@
         '<span class="sdot ' + rs.key + '" aria-hidden="true"></span></span>' +
       (clean(c.goal) ? '<span class="row-t-ar">' + esc(c.goal) + '</span>' : '') +
       (rs.text ? '<span class="row-s ' + rs.key + '">' + esc(rs.text) + '</span>' : '') +
+      (rs.key === 'red' && rs.ar ? '<span class="row-s-ar" dir="rtl" lang="ar">' + esc(rs.ar) + '</span>' : '') +
+      (rs.note ? '<span class="row-note">' + esc(rs.note) + '</span>' : '') +
       (detail ? '<span class="row-d">' + detail + '</span>' : '') + '</span>' +
       (right ? '<span class="row-v">' + right + '</span>' : '') +
       '</button>' +

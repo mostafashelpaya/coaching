@@ -365,9 +365,22 @@
     return '';
   }
 
-  // Blue: he reported that session. Red: the day went by with nothing from him
-  // and his page has reported something in the last week, so the pipe works and
-  // the miss is his. Grey: no data at all, or nothing due yet.
+  // Blue: he reported that session. Red: the day went by with nothing reported
+  // and his page has reported something in the last week, so the pipe works.
+  // Red only ever means "no report arrived" - it does not say a session did or
+  // did not happen. Opening his page is tracked separately and never colours it.
+  // Grey: no data at all, or nothing due yet.
+  // The red state says only what the app actually knows: no finish report came
+  // in for that day. The date sits next to it so it is never mistaken for today.
+  function noReport(day, openedThatDay) {
+    return {
+      key: 'red',
+      text: 'No session reported · ' + (fmt(day) || day),
+      ar: 'مفيش سيشن متسجلة',
+      note: openedThatDay ? 'His page was opened that day, nothing logged · صفحته اتفتحت ومفيش حاجة متسجلة' : ''
+    };
+  }
+
   function runState(c) {
     var runs = runsOf(c.id);
     var done = {}, opened = {}, lastDone = '';
@@ -387,8 +400,8 @@
     var day = judgedDay(days, now);
     if (!day) return { key: 'grey', text: 'No schedule', ar: '' };
     if (done[day]) return { key: 'blue', text: 'Session: done ' + (fmt(day) || day), ar: 'آخر سيشن' };
-    if (day === today) return { key: 'red', text: opened[today] ? 'Session: opened today, not finished' : 'Session: not done today', ar: 'مفيش سيشن النهاردة' };
-    return { key: 'red', text: 'Session: missed ' + (fmt(day) || day), ar: 'فات' };
+    if (day === today) return noReport(today, opened[today]);
+    return noReport(day, opened[day]);
   }
 
   window.__cw = {
