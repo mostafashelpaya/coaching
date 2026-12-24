@@ -81,7 +81,7 @@
       html += due.map(function (c) {
         var last = W.lastCheckin(c.id);
         var d = last ? W.daysSince(last.date) : null;
-        var detail = last ? ('Last check-in ' + esc(fmt(last.date)) + (d !== null ? ' · ' + d + ' days ago' : '')) : 'No check-in yet';
+        var detail = last ? ('Check-in: ' + esc(fmt(last.date)) + (d !== null ? ' · ' + d + ' days ago' : '')) : 'Check-in: none recorded yet';
         return clientRow(c, '<small>' + (d !== null ? d + 'd' : '—') + '</small>', detail);
       }).join('');
     }
@@ -143,7 +143,7 @@
     } else {
       html += shown.map(function (c) {
         var last = W.lastCheckin(c.id);
-        var detail = last ? ('Last check-in ' + esc(fmt(last.date)) + ' · ' + W.daysSince(last.date) + ' days ago') : 'No check-in yet';
+        var detail = last ? ('Check-in: ' + esc(fmt(last.date)) + ' · ' + W.daysSince(last.date) + ' days ago') : 'Check-in: none recorded yet';
         var right = W.owedBy(c) > 0 ? '<span class="v-late">' + esc(egp(W.owedBy(c))) + '</span>' : '';
         return clientRow(c, right, detail);
       }).join('');

@@ -374,14 +374,14 @@
     var days = trainDaysOf(c);
     var live = lastDone !== '' && keyDaysAgo(lastDone, today) <= 7;
 
-    if (done[today]) return { key: 'blue', text: 'Session done today', ar: 'عمل السيشن النهاردة' };
-    if (!lastDone && !opened[today]) return { key: 'grey', text: 'No reports yet', ar: 'مفيش تقارير لسه' };
-    if (!live) return { key: 'grey', text: 'No data · last report ' + (fmt(lastDone) || lastDone), ar: 'مفيش بيانات' };
+    if (done[today]) return { key: 'blue', text: 'Session: done today', ar: 'عمل السيشن النهاردة' };
+    if (!lastDone && !opened[today]) return { key: 'grey', text: 'Session: no reports yet', ar: 'مفيش تقارير لسه' };
+    if (!live) return { key: 'grey', text: 'Session: no data · last ' + (fmt(lastDone) || lastDone), ar: 'مفيش بيانات' };
     var day = judgedDay(days, now);
     if (!day) return { key: 'grey', text: 'No schedule', ar: '' };
-    if (done[day]) return { key: 'blue', text: 'Session done ' + (fmt(day) || day), ar: 'آخر سيشن' };
-    if (day === today) return { key: 'red', text: opened[today] ? 'Opened today, no session' : 'No session today', ar: 'مفيش سيشن النهاردة' };
-    return { key: 'red', text: 'Missed ' + (fmt(day) || day), ar: 'فات' };
+    if (done[day]) return { key: 'blue', text: 'Session: done ' + (fmt(day) || day), ar: 'آخر سيشن' };
+    if (day === today) return { key: 'red', text: opened[today] ? 'Session: opened today, not finished' : 'Session: not done today', ar: 'مفيش سيشن النهاردة' };
+    return { key: 'red', text: 'Session: missed ' + (fmt(day) || day), ar: 'فات' };
   }
 
   window.__cw = {
