@@ -347,9 +347,20 @@
     return [0, 1, 2, 3, 4, 5, 6];
   }
 
-  // Blue: he reported today's session. Red: a training day went by with nothing
-  // from him, and his page has reported something in the last week, so the pipe
-  // works and the miss is his. Grey: no data, a rest day, or today is not over.
+  // The day the colour is about: today once it is judged (a training day after
+  // 21:00 Cairo), otherwise the most recent training day that has ended.
+  function judgedDay(days, now) {
+    if (days.indexOf(now.dow) >= 0 && now.hour >= 21) return now.key;
+    for (var back = 1; back <= 7; back++) {
+      var p = cairoParts(-back);
+      if (days.indexOf(p.dow) >= 0) return p.key;
+    }
+    return '';
+  }
+
+  // Blue: he reported that session. Red: the day went by with nothing from him
+  // and his page has reported something in the last week, so the pipe works and
+  // the miss is his. Grey: no data at all, or nothing due yet.
   function runState(c) {
     var runs = runsOf(c.id);
     var done = {}, opened = {}, lastDone = '';
@@ -366,17 +377,11 @@
     if (done[today]) return { key: 'blue', text: 'Session done today', ar: 'عمل السيشن النهاردة' };
     if (!lastDone && !opened[today]) return { key: 'grey', text: 'No reports yet', ar: 'مفيش تقارير لسه' };
     if (!live) return { key: 'grey', text: 'No data · last report ' + (fmt(lastDone) || lastDone), ar: 'مفيش بيانات' };
-    if (days.indexOf(now.dow) >= 0) {
-      if (now.hour < 21) return { key: 'grey', text: 'Today not yet', ar: 'النهاردة لسه' };
-      return { key: 'red', text: opened[today] ? 'Opened today, no session' : 'No session today', ar: 'مفيش سيشن النهاردة' };
-    }
-    for (var back = 1; back <= 6; back++) {
-      var p = cairoParts(-back);
-      if (days.indexOf(p.dow) < 0) continue;
-      if (done[p.key]) return { key: 'blue', text: 'Last session ' + (fmt(p.key) || p.key), ar: 'آخر سيشن' };
-      return { key: 'red', text: 'Missed ' + (fmt(p.key) || p.key), ar: 'فات' };
-    }
-    return { key: 'grey', text: 'No schedule', ar: '' };
+    var day = judgedDay(days, now);
+    if (!day) return { key: 'grey', text: 'No schedule', ar: '' };
+    if (done[day]) return { key: 'blue', text: 'Session done ' + (fmt(day) || day), ar: 'آخر سيشن' };
+    if (day === today) return { key: 'red', text: opened[today] ? 'Opened today, no session' : 'No session today', ar: 'مفيش سيشن النهاردة' };
+    return { key: 'red', text: 'Missed ' + (fmt(day) || day), ar: 'فات' };
   }
 
   window.__cw = {
