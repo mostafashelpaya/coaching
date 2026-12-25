@@ -140,13 +140,77 @@
     text-decoration:none;border:1px solid rgba(226,192,138,.35);border-radius:999px;padding:7px 14px}
   .C-lic{margin:14px 0 0;font-size:9.5px;letter-spacing:.06em;color:#7d7264}
   .C-lic a{color:#8d8272;text-decoration:none;border-bottom:1px solid #3a332a}
+
+  /* ================= C1 — Warm, refined ================= */
+  .cardC1{background:#15120e;border:1px solid rgba(226,192,138,.16);border-radius:16px;
+    padding:24px 22px 20px;box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.03)}
+  .C1-top{display:flex;align-items:flex-start;gap:16px}
+  .C1-fig{flex:0 0 92px;border-radius:8px;overflow:hidden;border:1px solid rgba(226,192,138,.16);background:#000}
+  .C1-fig video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+  .C1-kicker{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#9d8663}
+  .C1-name{font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.2;margin:7px 0 0;color:#f5efe4}
+  .C1-ar{font-size:12.5px;color:#a89b88;margin:6px 0 0;line-height:1.5}
+  .C1-cue{font-size:12.5px;line-height:1.72;color:#bdb2a2;margin:18px 0 0}
+  .C1-cue .ar{display:block;margin-top:5px;font-size:12px;color:#9a8d7b;line-height:1.8}
+  .C1-meta{display:flex;align-items:center;margin:17px 0 0;padding:11px 0;
+    border-top:1px solid rgba(226,192,138,.12);border-bottom:1px solid rgba(226,192,138,.12)}
+  .C1-meta span{font-size:11.5px;color:#c3b5a0;padding:0 13px;border-left:1px solid rgba(226,192,138,.12)}
+  .C1-meta span:first-child{padding-left:0;border-left:0}
+  .C1-meta b{color:#f5efe4;font-weight:600}
+  .C1-timer{display:flex;align-items:center;gap:13px;width:100%;margin:17px 0 0;padding:14px 16px;
+    border:0;border-radius:12px;cursor:pointer;font:inherit;text-align:left;color:#fdf7ec;
+    background:linear-gradient(180deg,#7d6239,#69522f);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 20px rgba(0,0,0,.4)}
+  .C1-timer:active{transform:translateY(1px)}
+  .C1-timer .t-digits{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .C1-timer .C1-lbl{flex:1;min-width:0;font-size:11px;line-height:1.35;color:#e3d3b8}
+  .C1-timer .C1-lbl b{display:block;font-size:11.5px;color:#fdf7ec;letter-spacing:.01em}
+  .C1-timer .C1-go{width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.22);
+    display:grid;place-items:center;font-size:9px;color:#f0e2c8}
+  .C1-timer.on{background:linear-gradient(180deg,#2a2318,#221d15);box-shadow:inset 0 0 0 1px rgba(226,192,138,.35)}
+  .C1-timer.on .C1-lbl,.C1-timer.on .C1-lbl b{color:#c6b699}
+  .C1-timer.on .t-digits{color:#e9d9bc}
+  .C1-link{display:inline-block;margin-top:16px;font-size:12px;letter-spacing:.02em;color:#cbb08a;
+    text-decoration:none;border-bottom:1px solid rgba(226,192,138,.3);padding-bottom:2px}
+  .C1-lic{margin:15px 0 0;font-size:9px;letter-spacing:.09em;color:#6f6555}
+  .C1-lic a{color:#7d7260;text-decoration:none;border-bottom:1px solid #35302a}
+
+  /* ================= C2 — Warm, quiet ================= */
+  .cardC2{background:#100e0c;border:1px solid rgba(226,192,138,.12);border-radius:10px;padding:26px 24px 22px}
+  .C2-top{display:flex;align-items:flex-start;gap:17px}
+  .C2-fig{flex:0 0 88px;border-radius:4px;overflow:hidden;border:1px solid rgba(226,192,138,.13);background:#000}
+  .C2-fig video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+  .C2-kicker{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#8c7a5d}
+  .C2-name{font-size:19px;font-weight:500;letter-spacing:.002em;line-height:1.22;margin:9px 0 0;color:#f2ece1}
+  .C2-ar{font-size:12px;color:#9d9080;margin:7px 0 0;line-height:1.55}
+  .C2-cue{font-size:12px;line-height:1.75;color:#b0a595;margin:20px 0 0}
+  .C2-cue .ar{display:block;margin-top:6px;font-size:11.5px;color:#8e8272;line-height:1.85}
+  .C2-meta{margin:18px 0 0;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#9a8b74}
+  .C2-meta b{color:#e4d8c4;font-weight:600}
+  .C2-meta i{font-style:normal;color:#5d5548;padding:0 6px}
+  .C2-timer{position:relative;display:flex;align-items:center;gap:13px;width:100%;margin:18px 0 0;
+    padding:15px 16px 17px;border:1px solid rgba(226,192,138,.24);border-radius:10px;cursor:pointer;
+    font:inherit;text-align:left;background:#171310;color:#f0e4cf;overflow:hidden}
+  .C2-timer:active{background:#1c1814}
+  .C2-timer .t-digits{font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .C2-timer .C2-lbl{flex:1;min-width:0;font-size:10px;line-height:1.4;letter-spacing:.11em;
+    text-transform:uppercase;color:#9a8b74}
+  .C2-timer .C2-lbl b{display:block;font-size:11.5px;letter-spacing:.02em;text-transform:none;color:#e9dcc6}
+  .C2-timer .C2-go{font-size:11px;color:#c2a97f}
+  .C2-timer .C2-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(226,192,138,.12)}
+  .C2-timer .C2-bar i{display:block;height:100%;width:0;background:#c2a97f;transition:width .35s linear}
+  .C2-timer.on{border-color:rgba(226,192,138,.45)}
+  .C2-link{display:inline-block;margin-top:17px;font-size:11.5px;letter-spacing:.02em;color:#bda37c;
+    text-decoration:none;border-bottom:1px solid rgba(226,192,138,.25);padding-bottom:2px}
+  .C2-lic{margin:16px 0 0;font-size:9px;letter-spacing:.09em;color:#615a4d}
+  .C2-lic a{color:#6f6656;text-decoration:none;border-bottom:1px solid #302b25}
 </style>
 </head>
 <body>
 <div class="page">
   <div class="page-h">
-    <h1>One card, three directions</h1>
-    <p>Same data in all three. Tap the timer in each one.</p>
+    <h1>One card, five versions</h1>
+    <p>A, B and C were the first three. C1 and C2 are C refined. Tap any timer.</p>
     <span class="ar" dir="rtl">نفس البيانات في التلاتة. دوس على التايمر في كل واحد.</span>
   </div>
 
@@ -258,6 +322,63 @@
       </article>
     </section>
 
+
+    <!-- ============ C1 ============ -->
+    <section class="dir">
+      <div class="dir-h"><b>C1</b><span>Warm, refined</span><i>deeper bronze · cleaner type</i></div>
+      <article class="cardC1">
+        <div class="C1-top">
+          <div class="C1-fig">
+            <video src="https://mostafashelpaya.github.io/mahmoud-program/clip-chest-press-machine-45.mp4"
+                   poster="https://mostafashelpaya.github.io/mahmoud-program/clip-chest-press-machine-45.jpg"
+                   autoplay muted loop playsinline preload="metadata"></video>
+          </div>
+          <div style="flex:1;min-width:0;padding-top:2px">
+            <div class="C1-kicker">Move 01 · Push</div>
+            <h3 class="C1-name">Chest press machine</h3>
+            <p class="C1-ar" dir="rtl">جهاز دفع الصدر</p>
+          </div>
+        </div>
+        <p class="C1-cue">Back on the pad, grip level with mid-chest, press until the elbows are almost straight.<span class="ar" dir="rtl">ضهرك على المسند، امسك بمستوى وسط صدرك، ودفّع لحد ما الكوع يقرب يستقيم</span></p>
+        <div class="C1-meta"><span><b>3</b> sets</span><span><b>10</b> reps</span><span><b>40</b> kg</span></div>
+        <button class="C1-timer" type="button" data-timer="90" aria-label="Start a 1:30 rest">
+          <span class="t-digits">1:30</span>
+          <span class="C1-lbl"><b>Start rest</b>بين المجموعات · 90 ثانية</span>
+          <span class="C1-go" aria-hidden="true">▶</span>
+        </button>
+        <a class="C1-link" href="https://www.youtube.com/watch?v=sqNwDkUU_Ps" target="_blank" rel="noopener">Watch the move ↗</a>
+        <p class="C1-lic">Footage: Pexels · <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">licence</a></p>
+      </article>
+    </section>
+
+    <!-- ============ C2 ============ -->
+    <section class="dir">
+      <div class="dir-h"><b>C2</b><span>Warm, quiet</span><i>hairlines · no fills</i></div>
+      <article class="cardC2">
+        <div class="C2-top">
+          <div class="C2-fig">
+            <video src="https://mostafashelpaya.github.io/mahmoud-program/clip-chest-press-machine-45.mp4"
+                   poster="https://mostafashelpaya.github.io/mahmoud-program/clip-chest-press-machine-45.jpg"
+                   autoplay muted loop playsinline preload="metadata"></video>
+          </div>
+          <div style="flex:1;min-width:0;padding-top:3px">
+            <div class="C2-kicker">Move 01 · Push</div>
+            <h3 class="C2-name">Chest press machine</h3>
+            <p class="C2-ar" dir="rtl">جهاز دفع الصدر</p>
+          </div>
+        </div>
+        <p class="C2-cue">Back on the pad, grip level with mid-chest, press until the elbows are almost straight.<span class="ar" dir="rtl">ضهرك على المسند، امسك بمستوى وسط صدرك، ودفّع لحد ما الكوع يقرب يستقيم</span></p>
+        <p class="C2-meta"><b>3</b> sets <i>·</i> <b>10</b> reps <i>·</i> <b>40</b> kg <i>·</i> <b>90</b> s rest</p>
+        <button class="C2-timer" type="button" data-timer="90" aria-label="Start a 1:30 rest">
+          <span class="t-digits">1:30</span>
+          <span class="C2-lbl"><b>Start rest</b>بين المجموعات</span>
+          <span class="C2-go" aria-hidden="true">▶</span>
+          <span class="C2-bar"><i class="t-fill"></i></span>
+        </button>
+        <a class="C2-link" href="https://www.youtube.com/watch?v=sqNwDkUU_Ps" target="_blank" rel="noopener">Watch the move ↗</a>
+        <p class="C2-lic">Footage: Pexels · <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">licence</a></p>
+      </article>
+    </section>
   </div>
 </div>
 <script>
