@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Exercise card · three directions</title>
+<style>
+  :root{--bg:#06080b;--ink:#f1f4f3;--ink2:#c6ccc9;--ink3:#8b9391;--teal:#12b981;--gold:#e2c08a;
+        --card:#12171f;--line:#1e2530}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Arabic",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .page{max-width:1280px;margin:0 auto;padding:26px 18px 60px}
+  .page-h{text-align:center;margin:6px 0 24px}
+  .page-h h1{font-size:17px;font-weight:600;letter-spacing:.01em;margin:0}
+  .page-h p{margin:6px 0 0;font-size:12.5px;color:var(--ink3)}
+  .page-h .ar{display:block;margin-top:3px;font-size:12.5px;color:var(--ink3)}
+  .wrap{display:flex;gap:26px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+  .dir{width:390px;max-width:100%}
+  .dir-h{display:flex;align-items:baseline;gap:8px;margin:0 0 10px;padding:0 2px}
+  .dir-h b{font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:600}
+  .dir-h span{font-size:12.5px;color:var(--ink2);font-weight:600}
+  .dir-h i{font-style:normal;font-size:11.5px;color:var(--ink3);margin-left:auto;text-align:right}
+
+  /* ================= A — Editorial ================= */
+  .cardA{background:#0d1116;padding:26px 22px 22px;border-top:2px solid var(--gold)}
+  .A-top{display:flex;justify-content:space-between;align-items:baseline;
+    font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#7b837f}
+  .A-top b{color:var(--gold);font-weight:600;letter-spacing:.1em}
+  .A-name{font-family:Georgia,"Times New Roman",serif;font-size:31px;line-height:1.03;
+    font-weight:400;letter-spacing:-.01em;margin:14px 0 0;color:#f7f5f0}
+  .A-ar{font-size:15px;color:#9aa19c;margin:7px 0 0;line-height:1.6}
+  .A-fig{margin:18px 0 0;position:relative;background:#000;border:1px solid #2a2f33}
+  .A-fig video{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#000}
+  .A-fig figcaption{display:flex;justify-content:space-between;gap:10px;padding:6px 8px;
+    font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#6d7570;border-top:1px solid #2a2f33}
+  .A-fig figcaption a{color:#6d7570;text-decoration:none;border-bottom:1px solid #3a403c}
+  .A-cue{font-size:13px;line-height:1.62;color:#b9c0bb;margin:16px 0 0}
+  .A-cue .ar{display:block;margin-top:4px;font-size:12px;color:#868d88;line-height:1.75}
+  .A-sets{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid #23282c}
+  .A-sets li{display:flex;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px solid #1a1e22;font-size:13px}
+  .A-sets .A-t{color:#cfd4d0;font-variant-numeric:tabular-nums}
+  .A-sets i{flex:1;border-bottom:1px dotted #3a403c;transform:translateY(-3px)}
+  .A-sets .A-v{color:#8b9391;font-size:12.5px}
+  .A-sets .A-w{color:#f1f4f3;font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+  .A-rest{margin:16px 0 0}
+  .A-timer{display:flex;align-items:center;gap:11px;width:100%;background:none;border:0;
+    padding:9px 0;cursor:pointer;font:inherit;color:inherit;text-align:left}
+  .A-play{width:26px;height:26px;flex:0 0 26px;border:1px solid var(--gold);border-radius:50%;
+    display:grid;place-items:center;font-size:8.5px;color:var(--gold);transition:.2s}
+  .A-track{position:relative;flex:1;height:2px;background:#262b2f;overflow:hidden}
+  .A-track .t-fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--gold);transition:width .35s linear}
+  .A-digits{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--gold);
+    letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  .A-hint{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6d7570;margin-top:2px}
+  .A-timer.on .A-play{background:var(--gold);color:#0d1116}
+  .A-timer.on .A-digits{color:#f7f5f0}
+  .A-link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:12.5px;
+    color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(226,192,138,.4);padding-bottom:2px}
+
+  /* ================= B — Console ================= */
+  .cardB{background:#0f1419;border:1px solid #222c36;border-radius:5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,"Courier New",monospace;overflow:hidden}
+  .B-head{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;
+    padding:13px 14px;border-bottom:1px solid #222c36;background:#111820}
+  .B-no{font-size:10px;color:#12b981;letter-spacing:.1em;border:1px solid #1d3b32;
+    padding:4px 6px;border-radius:3px;background:#0d1a16}
+  .B-name{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;
+    font-size:14.5px;font-weight:600;letter-spacing:.01em;line-height:1.25;color:#eef2f0}
+  .B-ar{display:block;font-size:11.5px;font-weight:400;color:#7d8794;margin-top:3px}
+  .B-dot{width:7px;height:7px;border-radius:50%;background:#12b981;box-shadow:0 0 0 3px rgba(18,185,129,.12)}
+  .B-body{display:grid;grid-template-columns:104px 1fr}
+  .B-fig{position:relative;border-right:1px solid #222c36;background:#000}
+  .B-fig video{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover}
+  .B-fig span{position:absolute;left:5px;bottom:5px;font-size:8.5px;letter-spacing:.1em;
+    color:#c9d2d8;background:rgba(6,10,13,.72);border:1px solid #2a343d;padding:2px 4px;border-radius:2px}
+  .B-spec{margin:0}
+  .B-spec div{display:flex;justify-content:space-between;align-items:baseline;
+    padding:8px 11px;border-bottom:1px solid #1a222a}
+  .B-spec div:last-child{border-bottom:0}
+  .B-spec dt{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#6b7682}
+  .B-spec dd{margin:0;font-size:12.5px;color:#dfe6e2;font-variant-numeric:tabular-nums}
+  .B-cue{padding:11px 14px;border-top:1px solid #222c36;font-size:11.5px;line-height:1.65;color:#96a0aa}
+  .B-cue .ar{display:block;margin-top:3px;color:#727c86}
+  .B-rest{display:flex;align-items:center;gap:13px;padding:13px 14px;border-top:1px solid #222c36;background:#0d131a}
+  .B-timer{position:relative;width:62px;height:62px;flex:0 0 62px;background:none;border:0;padding:0;cursor:pointer}
+  .B-timer svg{display:block;width:62px;height:62px;transform:rotate(-90deg)}
+  .B-timer .t-ring{fill:none;stroke:#1d3b32;stroke-width:3}
+  .B-timer .t-ring2{fill:none;stroke:#12b981;stroke-width:3;stroke-linecap:round;
+    stroke-dasharray:163.4;stroke-dashoffset:0;transition:stroke-dashoffset .35s linear}
+  .B-timer .t-digits{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;
+    color:#e8efec;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .B-timer.on .t-digits{color:#8ef0c9}
+  .B-lbl{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#6b7682;margin:0 0 5px}
+  .B-lbl b{color:#12b981;font-weight:600}
+  .B-note{font-size:11px;line-height:1.6;color:#8b95a0;margin:0}
+  .B-link{display:block;text-align:center;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:#8ef0c9;text-decoration:none;padding:11px;border-top:1px solid #222c36;background:#0c1512}
+  .B-link:active{background:#0f1d18}
+  .B-lic{padding:7px 14px;border-top:1px solid #1a222a;font-size:8.5px;letter-spacing:.08em;
+    color:#5c666f;display:flex;justify-content:space-between}
+  .B-lic a{color:#5c666f;text-decoration:none}
+
+  /* ================= C — Warm ================= */
+  .cardC{background:#17130f;border-radius:22px;padding:22px 20px 18px;
+    box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);color:#f6efe3}
+  .C-top{display:flex;align-items:flex-start;gap:14px}
+  .C-fig{position:relative;flex:0 0 104px;border-radius:14px;overflow:hidden;background:#000;
+    box-shadow:0 12px 26px rgba(0,0,0,.45)}
+  .C-fig video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+  .C-fig i{position:absolute;left:0;right:0;bottom:0;height:34px;
+    background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.6))}
+  .C-txt{flex:1;min-width:0;padding-top:2px}
+  .C-kicker{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#b99b6f}
+  .C-name{font-size:19px;font-weight:600;line-height:1.2;margin:7px 0 0;letter-spacing:-.01em}
+  .C-ar{font-size:13px;color:#b9ab97;margin:5px 0 0;line-height:1.5}
+  .C-cue{font-size:12.5px;line-height:1.65;color:#c3b8a8;margin:16px 0 0}
+  .C-cue .ar{display:block;margin-top:4px;font-size:12px;color:#9d9182;line-height:1.75}
+  .C-chips{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0 0}
+  .C-chips span{font-size:11.5px;color:#e8dcc9;background:rgba(255,255,255,.055);
+    border-radius:999px;padding:5px 11px;font-variant-numeric:tabular-nums}
+  .C-chips span b{color:#f6efe3;font-weight:600}
+  .C-timer{display:flex;align-items:center;gap:12px;width:100%;margin:17px 0 0;padding:13px 15px;
+    border:0;border-radius:16px;cursor:pointer;font:inherit;text-align:left;
+    background:linear-gradient(180deg,#e0c091,#cbab79);color:#221a10;
+    box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 16px rgba(0,0,0,.35)}
+  .C-timer:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(255,255,255,.2) inset}
+  .C-timer .t-digits{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .C-timer .C-lbl{flex:1;min-width:0;font-size:11px;line-height:1.35;color:#4a3a24}
+  .C-timer .C-lbl b{display:block;font-size:11.5px;color:#2b2114}
+  .C-timer .C-go{width:26px;height:26px;border-radius:50%;background:rgba(34,26,16,.14);
+    display:grid;place-items:center;font-size:9px}
+  .C-timer.on{background:linear-gradient(180deg,#2a241c,#221d17);color:#e8dcc9;
+    box-shadow:inset 0 0 0 1px rgba(226,192,138,.35)}
+  .C-timer.on .C-lbl,.C-timer.on .C-lbl b{color:#c0b3a0}
+  .C-timer.on .C-go{background:rgba(226,192,138,.18);color:#e2c08a}
+  .C-link{display:inline-flex;align-items:center;gap:7px;margin-top:15px;font-size:12.5px;color:#d8bd93;
+    text-decoration:none;border:1px solid rgba(226,192,138,.35);border-radius:999px;padding:7px 14px}
+  .C-lic{margin:14px 0 0;font-size:9.5px;letter-spacing:.06em;color:#7d7264}
+  .C-lic a{color:#8d8272;text-decoration:none;border-bottom:1px solid #3a332a}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="page-h">
+    <h1>One card, three directions</h1>
+    <p>Same data in all three. Tap the timer in each one.</p>
+    <span class="ar" dir="rtl">نفس البيانات في التلاتة. دوس على التايمر في كل واحد.</span>
+  </div>
+
+  <div class="wrap">
+
+    <!-- ============ A ============ -->
+    <section class="dir">
+      <div class="dir-h"><b>A</b><span>Editorial</span><i>serif · hairline rules</i></div>
+      <article class="cardA">
+        <div class="A-top"><b>No. 01</b><span>Push · Chest</span></div>
+        <h3 class="A-name">Chest press machine</h3>
+        <p class="A-ar" dir="rtl">جهاز دفع الصدر</p>
+        <figure class="A-fig">
+          <video src="https://mostafashelpaya.github.io/mahmoud-program/clip-chest-press-machine-45.mp4"
+                 poster="https://mostafashelpaya.github.io/mahmoud-program/clip-chest-press-machine-45.jpg"
+                 autoplay muted loop playsinline preload="metadata"></video>
+          <figcaption><span>0:08 · Pexels</span><a href="https://www.pexels.com/license/" target="_blank" rel="noopener">licence</a></figcaption>
+        </figure>
+        <p class="A-cue">Back on the pad, grip level with mid-chest, press until the elbows are almost straight.<span class="ar" dir="rtl">ضهرك على المسند، امسك بمستوى وسط صدرك، ودفّع لحد ما الكوع يقرب يستقيم</span></p>
+        <ul class="A-sets">
+          <li><span class="A-t">Set 1</span><i></i><span class="A-v">10 reps</span><span class="A-w">40 kg</span></li>
+          <li><span class="A-t">Set 2</span><i></i><span class="A-v">10 reps</span><span class="A-w">40 kg</span></li>
+          <li><span class="A-t">Set 3</span><i></i><span class="A-v">8 reps</span><span class="A-w">42.5 kg</span></li>
+        </ul>
+        <div class="A-rest">
+          <button class="A-timer" type="button" data-timer="90" aria-label="Start a 1:30 rest">
+            <span class="A-play" aria-hidden="true">▶</span>
+            <span class="A-track"><i class="t-fill"></i></span>
+            <span class="A-digits t-digits">1:30</span>
+          </button>
+          <span class="A-hint">Rest · بين المجموعات</span>
+        </div>
+        <a class="A-link" href="https://www.youtube.com/watch?v=sqNwDkUU_Ps" target="_blank" rel="noopener">Watch the move <span>↗</span></a>
+      </article>
+    </section>
+
+    <!-- ============ B ============ -->
+    <section class="dir">
+      <div class="dir-h"><b>B</b><span>Console</span><i>mono · spec sheet</i></div>
+      <article class="cardB">
+        <div class="B-head">
+          <span class="B-no">01</span>
+          <div class="B-name">Chest press machine<span class="B-ar" dir="rtl">جهاز دفع الصدر</span></div>
+          <span class="B-dot" aria-hidden="true"></span>
+        </div>
+        <div class="B-body">
+          <div class="B-fig">
+            <video src="https://mostafashelpaya.github.io/mahmoud-program/clip-chest-press-machine-45.mp4"
+                   poster="https://mostafashelpaya.github.io/mahmoud-program/clip-chest-press-machine-45.jpg"
+                   autoplay muted loop playsinline preload="metadata"></video>
+            <span>0:08</span>
+          </div>
+          <dl class="B-spec">
+            <div><dt>Sets</dt><dd>3</dd></div>
+            <div><dt>Reps</dt><dd>10 / 10 / 8</dd></div>
+            <div><dt>Load</dt><dd>40 kg</dd></div>
+            <div><dt>Rest</dt><dd>90 s</dd></div>
+          </dl>
+        </div>
+        <p class="B-cue">Back on the pad, grip level with mid-chest, press until the elbows are almost straight.<span class="ar" dir="rtl">ضهرك على المسند، امسك بمستوى وسط صدرك، ودفّع لحد ما الكوع يقرب يستقيم</span></p>
+        <div class="B-rest">
+          <button class="B-timer" type="button" data-timer="90" aria-label="Start a 1:30 rest">
+            <svg viewBox="0 0 62 62" aria-hidden="true">
+              <circle class="t-ring" cx="31" cy="31" r="26"></circle>
+              <circle class="t-ring2" cx="31" cy="31" r="26"></circle>
+            </svg>
+            <span class="t-digits">1:30</span>
+          </button>
+          <div>
+            <p class="B-lbl">Rest <b>90 s</b></p>
+            <p class="B-note">Tap the dial to start. بين المجموعات</p>
+          </div>
+        </div>
+        <a class="B-link" href="https://www.youtube.com/watch?v=sqNwDkUU_Ps" target="_blank" rel="noopener">▶ Watch the move</a>
+        <div class="B-lic"><span>Footage: Pexels</span><a href="https://www.pexels.com/license/" target="_blank" rel="noopener">LICENCE</a></div>
+      </article>
+    </section>
+
+    <!-- ============ C ============ -->
+    <section class="dir">
+      <div class="dir-h"><b>C</b><span>Warm</span><i>soft · rounded</i></div>
+      <article class="cardC">
+        <div class="C-top">
+          <div class="C-fig">
+            <video src="https://mostafashelpaya.github.io/mahmoud-program/clip-chest-press-machine-45.mp4"
+                   poster="https://mostafashelpaya.github.io/mahmoud-program/clip-chest-press-machine-45.jpg"
+                   autoplay muted loop playsinline preload="metadata"></video>
+            <i></i>
+          </div>
+          <div class="C-txt">
+            <div class="C-kicker">Move 01 · Push</div>
+            <h3 class="C-name">Chest press machine</h3>
+            <p class="C-ar" dir="rtl">جهاز دفع الصدر</p>
+          </div>
+        </div>
+        <p class="C-cue">Back on the pad, grip level with mid-chest, press until the elbows are almost straight.<span class="ar" dir="rtl">ضهرك على المسند، امسك بمستوى وسط صدرك، ودفّع لحد ما الكوع يقرب يستقيم</span></p>
+        <div class="C-chips">
+          <span><b>3</b> sets</span>
+          <span><b>10</b> reps</span>
+          <span><b>40</b> kg</span>
+        </div>
+        <button class="C-timer" type="button" data-timer="90" aria-label="Start a 1:30 rest">
+          <span class="t-digits">1:30</span>
+          <span class="C-lbl"><b>Start rest</b>بين المجموعات · 90 ثانية</span>
+          <span class="C-go" aria-hidden="true">▶</span>
+        </button>
+        <a class="C-link" href="https://www.youtube.com/watch?v=sqNwDkUU_Ps" target="_blank" rel="noopener">Watch the move ↗</a>
+        <p class="C-lic">Footage: Pexels · <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">licence</a></p>
+      </article>
+    </section>
+
+  </div>
+</div>
+<script>
+(function(){
+  function fmt(n){ n=Math.max(0,n); return Math.floor(n/60)+':'+String(n%60).padStart(2,'0'); }
+  function beep(){
+    try{
+      var C=window.AudioContext||window.webkitAudioContext; if(!C) return;
+      var ctx=new C(), o=ctx.createOscillator(), g=ctx.createGain();
+      o.type='sine'; o.frequency.value=880; g.gain.value=0.12;
+      o.connect(g); g.connect(ctx.destination); o.start();
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime+0.9);
+      o.stop(ctx.currentTime+0.95);
+    }catch(e){}
+    try{ if(navigator.vibrate) navigator.vibrate([180,90,180]); }catch(e){}
+  }
+  var ringLen = 2*Math.PI*26;
+  document.querySelectorAll('[data-timer]').forEach(function(btn){
+    var total=Number(btn.dataset.timer)||90, left=total, run=null;
+    var digits=btn.querySelector('.t-digits');
+    var fill=btn.querySelector('.t-fill');
+    var ring=btn.querySelector('.t-ring2');
+    if(ring){ ring.style.strokeDasharray=ringLen; ring.style.strokeDashoffset=0; }
+    function paint(){
+      if(digits) digits.textContent=fmt(left);
+      var p=1-(left/total);
+      if(fill) fill.style.width=(p*100).toFixed(1)+'%';
+      if(ring) ring.style.strokeDashoffset=(ringLen*p).toFixed(1);
+    }
+    btn.addEventListener('click',function(){
+      if(run){ clearInterval(run); run=null; btn.classList.remove('on'); left=total; paint(); return; }
+      btn.classList.add('on'); left=total; paint();
+      run=setInterval(function(){
+        left--;
+        if(left<=0){ clearInterval(run); run=null; btn.classList.remove('on'); left=total; paint(); beep(); return; }
+        paint();
+      },1000);
+    });
+  });
+})();
+</script>
+</body>
+</html>
