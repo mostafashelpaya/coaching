@@ -79,6 +79,33 @@
       '<button class="btn" type="button" data-go="money">Money <span class="ar" dir="rtl" lang="ar">الفلوس</span></button>' +
     '</div>';
 
+    // Who trains today and who has already told him. The day comes from the
+    // client's own training days, so a rest day shows nothing to chase. Nothing
+    // reported sorts first: those are the ones worth a nudge.
+    var now = W.cairoParts(0);
+    var training = clients.filter(function (c) { return W.trainDaysOf(c).indexOf(now.dow) >= 0; })
+      .map(function (c) { return { c: c, rs: W.runState(c) }; })
+      .sort(function (a, b) {
+        var rank = { red: 0, grey: 1, blue: 2 };
+        return (rank[a.rs.key] - rank[b.rs.key]) || String(a.c.name || '').localeCompare(String(b.c.name || ''));
+      });
+    var reported = training.filter(function (x) { return x.rs.key === 'blue'; }).length;
+
+    html += '<section class="sec half">' + secHead("Today's training", 'تمرين النهاردة', null,
+      training.length ? (reported + ' of ' + training.length + ' reported') : '');
+    if (!training.length) {
+      html += '<p class="p">Nobody trains today.' +
+        '<span class="ar" dir="rtl" lang="ar" style="display:block;margin-top:4px">محدش بيتمرن النهاردة.</span></p>';
+    } else {
+      html += training.map(function (x) {
+        var last = W.lastCheckin(x.c.id);
+        var d = last ? W.daysSince(last.date) : null;
+        var detail = last ? ('Check-in: ' + esc(fmt(last.date)) + (d !== null ? ' · ' + d + ' days ago' : '')) : 'Check-in: none recorded yet';
+        return clientRow(x.c, '', detail);
+      }).join('');
+    }
+    html += '</section>';
+
     html += '<section class="sec half">' + secHead('Due a check-in', 'مستنيين متابعة');
     if (!due.length) {
       html += '<p class="p">Nobody is overdue. Everyone has a check-in in the last week.' +
