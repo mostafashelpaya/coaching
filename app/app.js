@@ -301,8 +301,9 @@
     var fn = VIEWS.today;
     if (r.length === 0) fn = VIEWS.today;
     else if (r[0] === 'clients') fn = VIEWS.clients;
+    else if (r[0] === 'c' && r[1] && r[2]) fn = VIEWS.form;
     else if (r[0] === 'c' && r[1]) fn = VIEWS.client;
-    else if (r[0] === 'new') fn = VIEWS.clientForm;
+    else if (r[0] === 'new') fn = VIEWS.form;
     else if (r[0] === 'money') fn = VIEWS.money;
     else fn = VIEWS.today;
     if (!fn) return;
@@ -330,6 +331,14 @@
 
   function runsOf(id) {
     return list('runs').filter(function (r) { return r && r.clientId === id && r.date; });
+  }
+
+  // The last day a finish report actually arrived from his page. Page opens
+  // are not reports, so they never count here.
+  function lastReport(id) {
+    var rs = runsOf(id).filter(function (r) { return r.kind !== 'open' && r.date; });
+    rs.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+    return rs.length ? String(rs[0].date) : '';
   }
 
   function trainDaysOf(c) {
@@ -419,7 +428,7 @@
     esc: esc, clean: clean, num: num, egp: egp, today: today, fmt: fmt, fmtAr: fmtAr,
     daysSince: daysSince, initials: initials, kv: kv, chart: chart, statBox: statBox,
     go: go, render: render, app: app, gate: gate, boot: boot, LISTS: LISTS, EP: EP,
-    runsOf: runsOf, runState: runState, programUrlOf: programUrlOf, cairoParts: cairoParts, trainDaysOf: trainDaysOf,
+    runsOf: runsOf, lastReport: lastReport, runState: runState, programUrlOf: programUrlOf, cairoParts: cairoParts, trainDaysOf: trainDaysOf,
     VIEWS: VIEWS, route: route, newId: newId, setSession: setSession, getSession: getSession, hashPass: hashPass, get: get, post: post
   };
 })();

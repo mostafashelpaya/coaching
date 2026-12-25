@@ -232,3 +232,9 @@
 .row-wrap .row { border-bottom: 0; flex: 1 1 auto; }
 .row-prog { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--hairline-soft); display: inline-flex; align-items: center; justify-content: center; color: var(--teal); text-decoration: none; font-size: 13px; line-height: 1; }
 .row-prog:hover { background: rgba(18,185,129,0.10); border-color: rgba(18,185,129,0.45); }
+.row-copy { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--hairline-soft); background: none; color: var(--ink-3); font-family: Inter, sans-serif; font-size: 13px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.row-copy:hover { background: rgba(18,185,129,0.10); border-color: rgba(18,185,129,0.45); color: var(--teal); }
+.row-copy.copied { color: var(--teal); border-color: rgba(18,185,129,0.55); }
+.row-copy.copyfail { color: #e08a8a; border-color: rgba(224,138,138,0.5); }
+.row-v .btn + .btn { margin-left: 6px; }
+.vtag { display: inline-block; margin-left: 8px; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-4); }
