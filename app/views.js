@@ -167,8 +167,8 @@
           '<button class="row" type="button" data-go="c/' + esc(c.id) + '">' +
             '<span class="avatar">' + esc(initials(c.name)) + '</span>' +
             '<span class="row-body"><span class="row-t">' + esc(clean(c.name) || 'No name') + '</span>' +
-            '<span class="row-d">No program link yet' +
-              '<span class="ar" dir="rtl" lang="ar" style="display:block;margin-top:3px">لسه مفيش لينك برنامج</span></span></span>' +
+            '<span class="row-d">No program yet' +
+              '<span class="ar" dir="rtl" lang="ar" style="display:block;margin-top:3px">لسه مفيش برنامج</span></span></span>' +
           '</button>' +
           '<button class="btn btn-sm" type="button" data-build="1">Build <span class="ar" dir="rtl" lang="ar">ابنِ</span></button>' +
         '</div>';
@@ -199,7 +199,13 @@
 
     app.innerHTML = html;
     var ex = document.getElementById('export');
-    if (ex) ex.addEventListener('click', function () { exportCsv(); });
+    if (ex) ex.addEventListener('click', function () {
+      exportCsv();
+      var was = ex.innerHTML;
+      ex.innerHTML = 'Exported &#10003; <span class="ar" dir="rtl" lang="ar">تم</span>';
+      ex.disabled = true;
+      setTimeout(function () { ex.innerHTML = was; ex.disabled = false; }, 2200);
+    });
   };
 
   /* ---------- clients ---------- */

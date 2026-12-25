@@ -237,4 +237,6 @@
 .row-copy.copied { color: var(--teal); border-color: rgba(18,185,129,0.55); }
 .row-copy.copyfail { color: #e08a8a; border-color: rgba(224,138,138,0.5); }
 .row-v .btn + .btn { margin-left: 6px; }
+.row-v .btn { min-width: 84px; text-align: center; }
+.row-wrap .btn-sm { padding: 7px 11px; }
 .vtag { display: inline-block; margin-left: 8px; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-4); }
