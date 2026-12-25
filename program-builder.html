@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0e13">
+<meta name="color-scheme" content="dark">
+<title>Program builder | Coach Mostafa Shelpaya</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%23100e0c'/%3E%3Cpath d='M12 34V14l12 13 12-13v20' fill='none' stroke='%23e2c08a' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Instrument;src:url('./InstrumentSerif-400.woff2') format('woff2');font-display:swap}
+:root{color-scheme:dark;--bg:#0b0e13;--surface:#100e0c;--text:#f2ece1;--sub:#b0a595;--dim:#a89b87;--gold:#e2c08a;--line:rgba(226,192,138,.18);--well:#171310}
+*{box-sizing:border-box} [hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scrollbar-color:#5f5141 var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Arabic",sans-serif;-webkit-font-smoothing:antialiased}
+input,button,select{font:inherit;color:inherit}input,select{min-width:0;width:100%;background:#100f10;border:1px solid var(--line);border-radius:6px;padding:10px 11px;min-height:44px;font-size:16px;color:var(--text)}
+button{cursor:pointer}button:disabled{opacity:.38;cursor:default}::placeholder{color:#a39888}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+a{color:var(--gold)}h1,h2,h3,p{margin:0} h2{font-size:17px;font-weight:600;letter-spacing:.01em} .wrap{width:min(100%,960px);margin:auto;padding:30px 16px calc(35px + env(safe-area-inset-bottom,0px))}
+.client-shell{width:min(100%,570px)} .brand,.eyebrow{font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:.19em;font-weight:650}.brand{display:flex;align-items:center;gap:9px}.brand:before{content:'';width:18px;height:1px;background:#c2a97f}
+.hero{margin:23px 0 20px;padding-bottom:19px;border-bottom:1px solid var(--line)} .hero h1{font:400 clamp(42px,8vw,61px)/.97 Instrument,Georgia,serif;color:#f7f0e3;overflow-wrap:anywhere}
+.hero .title-ar{margin-top:8px;font-size:15px;color:#d6c7b3}.hero .intro{margin-top:12px;color:var(--sub);font-size:12px}.ar{display:block}.ar[dir=rtl]{text-align:start}.title-ar[dir=rtl],.ar.left[dir=rtl]{text-align:left}.hint,.status,.small{font-size:12px;color:var(--dim)}.hint .ar,.status .ar{font-size:11.5px;margin-top:3px}.status{margin-top:8px;min-height:21px}.bad{color:#ffb4a4}.good{color:#e2c08a}
+.grid{display:grid;gap:13px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}.panel-header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.panel-header .ar,h2 .ar{font-size:12px;font-weight:400;color:var(--sub);margin-top:3px}.pill{display:inline-flex;align-items:center;min-height:25px;border:1px solid var(--line);border-radius:4px;padding:1px 7px;color:var(--gold);font-size:9px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.setup{margin:0 0 13px}.setup-fields{display:grid;grid-template-columns:1fr 100px;gap:9px;margin-top:12px}.field{display:grid;gap:5px;font-size:11px;font-weight:600;color:#c9bba6}.field span[lang=ar]{font-weight:400;color:var(--dim);font-size:10px}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 0}.btn{padding:8px 12px;min-height:44px;min-width:44px;border-radius:6px;border:1px solid var(--line);background:var(--well);color:var(--text);font-size:12px;font-weight:600;text-align:center;text-decoration:none}.btn .ar{font-weight:400;font-size:10px;color:#c6b396}.btn.main{border-color:#dbb984;background:#dfc08f;color:#20180e}.btn.main .ar{color:#423021}.btn.quiet{background:transparent}.btn:active:not(:disabled){transform:translateY(1px)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0}.tabs .btn{flex:0 0 auto;padding:5px 9px}.tabs .btn[aria-pressed=true]{border-color:#9e8257;background:#241c14;color:#f6dec0}
+.day-heading{display:flex;align-items:flex-end;gap:7px;margin:8px 0 11px}.day-heading .field{flex:1}.day-heading .btn{font-size:11px}.workout-list,.catalog{list-style:none;padding:0;margin:0}.workout-list li,.catalog li{border-top:1px solid rgba(226,192,138,.12);padding:9px 0}.workout-list li:first-child,.catalog li:first-child{padding-top:9px}.move-title{font-size:13px;font-weight:600;line-height:1.3}.move-title .ar{font-size:11px;color:var(--sub);margin-top:3px;font-weight:400}.workout-row{display:flex;align-items:center;justify-content:space-between;gap:4px}.iconbar{display:flex;gap:3px}.iconbar .btn{padding:4px;min-width:44px;font-size:13px}.dose{margin-top:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.dose .field{font-size:10px}.dose input{padding:6px 4px;text-align:center}.empty{border:1px dashed var(--line);padding:15px 12px;border-radius:6px;margin:0;color:var(--dim);font-size:12px}.empty .ar{margin-top:3px}
+.searchbar{margin-top:12px}.library-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px 0;font-size:11px;color:var(--dim)}.library-meta label{display:flex;align-items:center;gap:5px;min-height:44px}.library-meta input{min-height:0;width:16px;height:16px;accent-color:#d4ac72}.catalog{max-height:380px;overflow:auto;padding-inline-end:4px}.catalog-row{display:grid;grid-template-columns:43px minmax(0,1fr) 48px;align-items:center;gap:9px}.catalog img,.catalog .placeholder{width:43px;height:48px;object-fit:cover;border-radius:4px;border:1px solid var(--line);background:#090807}.catalog .placeholder{display:grid;place-content:center;color:#bfa77d;font-size:12px}.catalog .avail{display:block;color:#bc9f72;font-size:9px;letter-spacing:.075em;margin-top:3px;text-transform:uppercase}.catalog .btn{padding:4px;min-width:0;height:44px}.catalog .btn .ar{font-size:9px}
+.generate{margin-top:13px}.generate .toolbar{margin-top:0}.generate .hint{margin-top:9px}.linkbox{margin-top:12px}.linkbox input{font-size:16px}.linkbox .toolbar{margin-top:6px}.notice{border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:14px;background:var(--well);color:#d9c6ac;font-size:12px}.notice .ar{margin-top:3px}.notice button{margin-top:7px}.app-footer{margin-top:20px;padding-top:13px;border-top:1px solid var(--line);color:var(--dim);font-size:11px}.app-footer .ar{margin-top:4px}
+/* Exercise card styles follow the approved C2 sample. */
+.cardC2{background:#100e0c;border:1px solid rgba(226,192,138,.12);border-radius:10px;padding:26px 24px 22px}
+  .C2-top{display:flex;align-items:flex-start;gap:17px}
+  .C2-fig{flex:0 0 88px;border-radius:4px;overflow:hidden;border:1px solid rgba(226,192,138,.13);background:#000}
+  .C2-fig video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+  .C2-kicker{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#8c7a5d}
+  .C2-name{font-size:19px;font-weight:500;letter-spacing:.002em;line-height:1.22;margin:9px 0 0;color:#f2ece1}
+  .C2-ar{font-size:12px;color:#9d9080;margin:7px 0 0;line-height:1.55}
+  .C2-cue{font-size:12px;line-height:1.75;color:#b0a595;margin:20px 0 0}
+  .C2-cue .ar{display:block;margin-top:6px;font-size:11.5px;color:#8e8272;line-height:1.85}
+  .C2-meta{margin:18px 0 0;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#9a8b74}
+  .C2-meta b{color:#e4d8c4;font-weight:600}
+  .C2-meta i{font-style:normal;color:#5d5548;padding:0 6px}
+  .C2-timer{position:relative;display:flex;align-items:center;gap:13px;width:100%;margin:18px 0 0;
+    padding:15px 16px 17px;border:1px solid rgba(226,192,138,.19);border-radius:10px;cursor:pointer;
+    font:inherit;text-align:left;background:#171310;color:#f0e4cf;overflow:hidden}
+  .C2-timer:active{background:#1c1814}
+  .C2-timer .t-digits{font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .C2-timer .C2-lbl{flex:1;min-width:0;font-size:10px;line-height:1.4;letter-spacing:.11em;
+    text-transform:uppercase;color:#9a8b74}
+  .C2-timer .C2-lbl b{display:block;font-size:11.5px;letter-spacing:.02em;text-transform:none;color:#e9dcc6}
+  .C2-timer .C2-go{font-size:11px;color:#c2a97f}
+  .C2-timer .C2-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(226,192,138,.12)}
+  .C2-timer .C2-bar i{display:block;height:100%;width:0;background:#c2a97f;transition:width .35s linear}
+  .C2-timer.on{border-color:rgba(226,192,138,.45)}
+  .C2-link{display:inline-block;margin-top:17px;font-size:11.5px;letter-spacing:.02em;color:#bda37c;
+    text-decoration:none;border-bottom:1px solid rgba(226,192,138,.25);padding-bottom:2px}
+  .C2-lic{margin:16px 0 0;font-size:9px;letter-spacing:.09em;color:#6f6656}
+  .C2-lic a{color:#6f6656;text-decoration:none;border-bottom:1px solid #302b25}
+.cardC2{margin-bottom:12px}.C2-head{flex:1;min-width:0;padding-top:3px}.C2-kicker{color:#a89679}.C2-link{min-height:44px;display:inline-flex;align-items:center;border-bottom:0;text-decoration:underline;text-decoration-color:#6e583b;text-underline-offset:4px;margin-top:4px}.C2-lic{margin-top:0;color:#a59783}.C2-lic a{color:inherit}.C2-timer .C2-lbl .ar{letter-spacing:0;text-transform:none}.C2-meta{line-height:1.9}.C2-top .C2-ar{text-align:right}.C2-cue .ar{text-align:right}.C2-fig video{height:auto}.C2-timer .t-digits{min-width:50px}.C2-timer:disabled{opacity:1;cursor:default}
+.clientbar{display:grid;gap:7px;margin-bottom:14px}.clientbar .tabs{margin:0}.clientbar .field{max-width:160px}.session-title{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:0 0 12px}.session-title .hint{text-align:right}.setlog{margin-top:13px;padding-top:9px;border-top:1px solid rgba(226,192,138,.13);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#a89679}.setlog .ar{letter-spacing:0;text-transform:none}.setrow{display:grid;grid-template-columns:minmax(50px,1fr) minmax(65px,100px) 44px;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(226,192,138,.095)}.setrow:last-child{border-bottom:0}.setnum{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#d0bda3}.setnum .ar{color:var(--dim);font-size:10px;letter-spacing:0}.setrow input{background:var(--well);text-align:center;padding:5px}.tick[aria-pressed=true]{background:#2d2418;border-color:#91784e;color:#f4dfba}.tick{font-size:17px}.checkin{margin-top:18px}.checkin .field{margin-top:9px;max-width:150px}.checkin .hint{margin-top:8px}.checkin .toolbar .btn[aria-pressed=true]{border-color:#977b51;background:#292015;color:#f4dfba}
+@media(min-width:760px){.grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}.setup-fields{max-width:550px}.panel{padding:19px}.catalog{max-height:510px}.wrap{padding-top:45px}.client-shell{padding-top:34px}.day-heading{margin-top:10px}}
+@media(max-width:360px){.panel{padding:12px}.wrap{padding-inline:12px}.cardC2{padding:20px 15px}.C2-top{gap:12px}.C2-fig{flex-basis:74px}.btn{padding-inline:8px}.iconbar{gap:1px}.iconbar .btn{min-width:44px}.dose .field{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<noscript>This page needs JavaScript. <span lang="ar" dir="rtl">الصفحة دي محتاجة جافاسكريبت.</span></noscript>
+<script id="moves" type="application/json">{"1":{"n":"Chest press machine","ar":"جهاز دفع الصدر","sets":3,"target":8,"rest":90,"cue":"Back on the pad, grip level with mid-chest, press until the elbows are almost straight","arc":"ضهرك على المسند، امسك بمستوى وسط صدرك، ودفّع لحد ما الكوع يقرب يستقيم","link":"https://www.youtube.com/watch?v=sqNwDkUU_Ps","perLeg":false,"media":"https://mostafashelpaya.github.io/mahmoud-program/clip-chest-press-machine-45","credit":"Pexels"},"2":{"n":"Shoulder press machine","ar":"جهاز دفع الكتف","sets":2,"target":8,"rest":90,"cue":"Handles at ear height, ribs down, press until the elbows are nearly straight","arc":"المقابض عند ودنك، ضلوعك لتحت، واضغط لحد ما الكوع يقرب يستقيم","link":"https://www.youtube.com/watch?v=7ijGii2c02o","perLeg":false,"media":"https://mostafashelpaya.github.io/mahmoud-program/clip-shoulder-press-machine-45","credit":"Pexels"},"3":{"n":"Lat pulldown","ar":"السحب العالي","sets":3,"target":8,"rest":90,"cue":"Grip just outside the shoulders, pull to your upper chest, blades down","arc":"قبضة أوسع من كتفك شوية، اسحب لأعلى صدرك، ولوح الكتف لتحت","link":"https://www.youtube.com/watch?v=z-lxcsIN4T4","perLeg":false,"media":"https://mostafashelpaya.github.io/mahmoud-program/clip-lat-pulldown-45","credit":"Pexels"},"4":{"n":"Leg press","ar":"جهاز الأرجل","sets":3,"target":10,"rest":120,"cue":"Feet hip-width, lower to about 90 degrees at the knee, drive through the heel","arc":"قدميك بعرض الحوض، انزل لحد 90 درجة في الركبة، وادفع من الكعب","link":"https://www.youtube.com/watch?v=G4elY53UFOQ","perLeg":false,"media":"https://mostafashelpaya.github.io/mahmoud-program/clip-leg-press-45","credit":"Pexels"},"5":{"n":"Cable lateral raise","ar":"رفرفة جانبية كابل","sets":2,"target":12,"rest":45,"cue":"Low pulley behind you, raise the arm out to shoulder height","arc":"الكابل من تحت وراك، ارفع دراعك لجنبك لحد مستوى الكتف","link":"https://www.youtube.com/watch?v=qitQHqNZbeM","perLeg":false,"media":"https://mostafashelpaya.github.io/mahmoud-program/clip-cable-lateral-raise-45","credit":"Pexels"},"6":{"n":"Hip thrust","ar":"دفع الحوض","sets":3,"target":10,"rest":90,"cue":"Upper back on a bench, weight on the hips, drive up to one straight line","arc":"أعلى ضهرك على مقعد، الوزن على حوضك، وارفع لحد ما جسمك يبقى خط واحد","link":"https://www.youtube.com/watch?v=W86oVlnLqY4","perLeg":false,"media":"https://mostafashelpaya.github.io/mahmoud-program/clip-hip-thrust-45","credit":"Pixabay"},"7":{"n":"Seated calf raise","ar":"سمانة جالس","sets":3,"target":15,"rest":45,"cue":"Pad across the knees, rise onto the toes, lower slowly","arc":"الوسادة على ركبك، اطلع على صوابعك، وانزل بالراحة","link":"https://www.youtube.com/watch?v=JbyjNymZOt0","perLeg":false,"media":"https://mostafashelpaya.github.io/mahmoud-program/clip-seated-calf-raise-45","credit":""},"8":{"n":"Standing calf raise","ar":"سمانة واقف","sets":3,"target":12,"rest":45,"cue":"Balls of the feet on the platform, drop the heels below, rise to the top","arc":"أطراف صوابعك على المنصة، نزّل الكعب تحت، واطلع لأعلى نقطة","link":"https://www.youtube.com/watch?v=Lqpb-IiSFC4","perLeg":false,"media":"https://mostafashelpaya.github.io/mahmoud-program/clip-standing-calf-raise-45","credit":""},"9":{"n":"Bulgarian split squat","ar":"سكوات بلغاري","sets":2,"target":8,"rest":90,"cue":"Rear foot on a bench, front foot forward, lower straight down","arc":"رجل ورا على مقعد، والدامية قدامك، انزل لتحت على طول","link":"https://www.youtube.com/watch?v=4Qnfw1FqWxQ","perLeg":true},"10":{"n":"Cable crunch","ar":"بطن كابل","sets":2,"target":12,"rest":45,"cue":"Rope behind your head, curl the ribs down toward the floor","arc":"الحبل ورا راسك، ولف ضلوعك ناحية الأرض","link":"https://www.youtube.com/watch?v=AV5PmZJIrrw","perLeg":false},"11":{"n":"Cable curl","ar":"بايسبس كابل","sets":2,"target":10,"rest":60,"cue":"Elbows at your sides, curl up, lower for two seconds","arc":"الكوع في جنبك، ارفع، وانزل في تانيين","link":"https://www.youtube.com/watch?v=MtwXR7frj-s","perLeg":false},"12":{"n":"Chest-supported row","ar":"سحب بصدر مدعوم","sets":3,"target":10,"rest":90,"cue":"Chest on the pad, row to your sides, squeeze the blades","arc":"صدرك على المسند، اسحب لجنبك، واعصر لوح الكتف","link":"https://www.youtube.com/watch?v=H75im9fAUMc","perLeg":false},"13":{"n":"Close-grip seated row","ar":"سحب أرضي قبضة ضيقة","sets":3,"target":10,"rest":90,"cue":"Narrow handle, row to the stomach, elbows close to the body","arc":"مقبض ضيق، اسحب لبطنك، والكوع قريب من جسمك","link":"https://www.youtube.com/watch?v=6Pgo6vwHuGw","perLeg":false},"14":{"n":"Dumbbell Romanian deadlift","ar":"رفعة رومانية بالدمبل","sets":3,"target":8,"rest":90,"cue":"Dumbbells in front of your thighs, push the hips back, slide down the legs","arc":"الدمبل قدام فخدك، ادفع الحوض لورا، وانزل بالدمبل على رجلّك","link":"https://www.youtube.com/watch?v=hu3jRvTc_po","perLeg":false},"15":{"n":"Face pull","ar":"فيس بول","sets":2,"target":15,"rest":45,"cue":"Rope at face height, pull toward your eyes, elbows above the hands","arc":"الحبل بمستوى وشك، اسحب ناحية عينك، والكوع أعلى من إيدك","link":"https://www.youtube.com/watch?v=sHSY0Ao8QHs","perLeg":false},"16":{"n":"Goblet squat","ar":"سكوات جوبليت","sets":3,"target":8,"rest":120,"cue":"One dumbbell at your chest, elbows inside the knees, sit down between your feet","arc":"دمبل واحد عند صدرك، الكوع جوه الركب، اقعد بين رجليك","link":"https://www.youtube.com/watch?v=zBV3ceGyAxw","perLeg":false},"17":{"n":"Hammer curl","ar":"هامر كيرل","sets":2,"target":10,"rest":60,"cue":"Neutral grip like holding a hammer, curl without twisting","arc":"قبضة محايدة زي الشاكوش، ارفع من غير لف الرسغ","link":"https://www.youtube.com/watch?v=EWWKFb0q0Uc","perLeg":false},"18":{"n":"Incline chest press machine","ar":"جهاز دفع صدر مائل","sets":3,"target":10,"rest":90,"cue":"Handles to upper-chest level, press up and slightly forward","arc":"المقابض لمستوى أعلى صدرك، واضغط لفوق وقدام شوية","link":"https://www.youtube.com/watch?v=QBbsau-fUOg","perLeg":false},"19":{"n":"Incline dumbbell press","ar":"دمبل مائل","sets":3,"target":8,"rest":90,"cue":"Bench at 30 degrees, dumbbells at upper-chest level, press up and slightly out","arc":"الكرسي على 30 درجة، الدمبل عند أعلى صدرك، ودفّع لفوق وبرّه شوية","link":"https://www.youtube.com/watch?v=oZVCBM9f8Eo","perLeg":false},"20":{"n":"Dumbbell lateral raise","ar":"رفرفة جانبية دمبل","sets":3,"target":12,"rest":45,"cue":"Light weight, soft elbows, raise out to shoulder height and stop","arc":"وزن خفيف، كوع مرتخي، ارفع لجنبك لحد مستوى الكتف وخلاص","link":"https://www.youtube.com/watch?v=HcuY34Vz8WQ","perLeg":false},"21":{"n":"Lying leg curl","ar":"ثني الأرجل نايم","sets":2,"target":12,"rest":60,"cue":"Hips on the pad, curl the heels toward the glutes, lower slowly","arc":"وسطك على المسند، اثني الكعب ناحية المؤخرة، وانزل بالراحة","link":"https://www.youtube.com/watch?v=vl5nUdE9mWM","perLeg":false},"22":{"n":"Leg extension","ar":"تمديد الأرجل","sets":2,"target":12,"rest":60,"cue":"Sit tall, shins behind the pad, straighten to almost locked","arc":"اقعد مستقيم، رجلك ورا الوسادة، وافرد لحد ما تقرب تقفل","link":"https://www.youtube.com/watch?v=xd9m2S_Rw4s","perLeg":false},"23":{"n":"Overhead rope extension","ar":"ترايسبس خلف الرأس بالحبل","sets":2,"target":12,"rest":60,"cue":"Face away from the cable, rope behind your head, elbows close and still","arc":"ضهرك للكابل، الحبل ورا راسك، والكوع قريب وثابت","link":"https://www.youtube.com/watch?v=kqidUIf1eJE","perLeg":false},"24":{"n":"Reverse pec deck","ar":"دلت خلفي جهاز","sets":2,"target":15,"rest":45,"cue":"Chest on the pad, soft elbows, open the arms out to the sides","arc":"صدرك على المسند، كوع مرتخي، افتح دراعك للجنب","link":"https://www.youtube.com/watch?v=vJYkqD7a0gM","perLeg":false},"25":{"n":"Rope pushdown","ar":"بوش داون حبل","sets":2,"target":10,"rest":60,"cue":"Elbows pinned to your sides, push down and split the rope at the end","arc":"الكوع ملزوق في جنبك، دفع لتحت وافتح الحبل في الآخر","link":"https://www.youtube.com/watch?v=qHDrQglWgS4","perLeg":false},"26":{"n":"Seated cable row","ar":"السحب الأرضي","sets":3,"target":8,"rest":90,"cue":"Sit tall, set the shoulder blades first, then row the handle to your stomach","arc":"اقعد مستقيم، ثبّت لوح الكتف الأول، وبعدها اسحب المقبض لبطنك","link":"https://www.youtube.com/watch?v=ac0EEE4yX2c","perLeg":false},"27":{"n":"Seated leg curl","ar":"ثني أرجل جالس","sets":2,"target":12,"rest":60,"cue":"Shins on the pad, curl the knee down slowly","arc":"رجلّك على الوسادة، واثني الركبة لتحت بالراحة","link":"https://www.youtube.com/watch?v=7PE3MlvGAts","perLeg":false},"28":{"n":"Wide-grip pulldown","ar":"سحب عالي قبضة واسعة","sets":3,"target":10,"rest":90,"cue":"Wider grip, pull to the upper chest, open the chest at the top","arc":"قبضة أوسع، اسحب لأعلى صدرك، وافتح صدرك فوق","link":"https://www.youtube.com/watch?v=xyoFXl-k644","perLeg":false}}</script>
+<script>
+(()=>{
+'use strict';
+const db=JSON.parse(document.getElementById('moves').textContent), catalog=Object.keys(db).map(Number), clipCount=catalog.filter(i=>db[i].media).length;
+const types=[['Gym training','برنامج تمرين جيم'],['Strength training','برنامج قوة'],['Full-body training','تمرين الجسم كله'],['Push / Pull / Legs','دفع / سحب / أرجل'],['Upper / Lower','علوي / سفلي']];
+const days=[['Session','التمرين'],['Push','دفع'],['Pull','سحب'],['Legs','أرجل'],['Upper','علوي'],['Lower','سفلي'],['Full body','الجسم كله'],['Core','البطن والثبات']];
+const MAX_DAYS=7,MAX_MOVES=12,DRAFT='ms.program-builder.v1',app=document.getElementById('app');
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ar=(x,cls='')=>`<span class="ar ${cls}" lang="ar" dir="rtl">${esc(x)}</span>`;
+const both=(en,az)=>`${esc(en)}${ar(az,'left')}`;
+const btn=(key,en,az,cls='',more='')=>`<button type="button" class="btn ${cls}" data-act="${key}" ${more}>${both(en,az)}</button>`;
+const by=s=>app.querySelector(s);
+function get(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+function put(key,data){try{localStorage.setItem(key,JSON.stringify(data));return true}catch{return false}}
+const int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
+const validKg=(v,min=0,max=1000)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max&&Math.abs(v*100-Math.round(v*100))<0.000001;
+function isValid(p,finished=false){return Array.isArray(p)&&p.length===4&&typeof p[0]==='string'&&/^[-\w]{12,28}$/.test(p[0])&&int(p[1],0,types.length-1)&&int(p[2],1,12)&&Array.isArray(p[3])&&p[3].length>=1&&p[3].length<=MAX_DAYS&&p[3].every(d=>Array.isArray(d)&&d.length===2&&int(d[0],0,days.length-1)&&Array.isArray(d[1])&&(!finished||d[1].length>0)&&d[1].length<=MAX_MOVES&&d[1].every(m=>Array.isArray(m)&&m.length===5&&int(m[0],1,catalog.length)&&Object.hasOwnProperty.call(db,m[0])&&int(m[1],1,12)&&int(m[2],1,100)&&int(m[3],5,600)&&(m[4]===null||validKg(m[4]))));}
+const newId=()=>Array.from(crypto.getRandomValues(new Uint8Array(9)),v=>v.toString(16).padStart(2,'0')).join('');
+const fresh=()=>[newId(),0,1,[[0,[]]]];
+const stored=get(DRAFT,null);
+let draft=isValid(stored)?stored:fresh(), editDay=0, query='', clipOnly=false, mode='edit', week=0, day=0, progress={}, launched=null, logKey='', interval=null, timers=new Map(), share='';
+const rootUrl=()=>location.origin+location.pathname;
+const encode=p=>btoa(JSON.stringify(p)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const decode=s=>JSON.parse(atob(s.replace(/-/g,'+').replace(/_/g,'/')));
+const picks=(list,sel)=>list.map(([en],i)=>`<option value="${i}"${i===sel?' selected':''}>${esc(en)}</option>`).join('');
+const numbers=(n,sel)=>Array.from({length:n},(_,i)=>`<option value="${i+1}"${i+1===sel?' selected':''}>${i+1}</option>`).join('');
+const dayText=(p,i)=>p[3][i][0]===0?[`Session ${i+1}`,`التمرين ${i+1}`]:days[p[3][i][0]];
+const dayButtons=(p,selected,key)=>p[3].map((d,i)=>btn(key,...dayText(p,i),'quiet',`data-i="${i}" aria-pressed="${i===selected}"`)).join('');
+function hero(en,az,intro='',introAr=''){return `<header><p class="brand">Coach Mostafa Shelpaya</p><div class="hero"><h1>${esc(en)}</h1>${ar(az,'title-ar')}${intro?`<p class="intro">${both(intro,introAr)}</p>`:''}</div></header>`;}
+function say(el,en,az,state=''){if(el){el.innerHTML=both(en,az);el.classList.toggle('bad',state==='bad');el.classList.toggle('good',state==='good');}}
+function saveDraft(){if(!put(DRAFT,draft))say(by('#edit-status'),'Draft storage is unavailable. Keep this page open.','المسودة مش هتتحفظ على الجهاز. خليك فاتح الصفحة.','bad');}
+function renderEditor(){
+ mode='edit';clearInterval(interval);timers.clear();app.className='wrap';document.title='Program builder | Coach Mostafa Shelpaya';
+ app.innerHTML=hero('Program builder','باني البرامج','Pick exercises, set the numbers and send a ready-to-use program.','اختار التمارين، ظبّط الأرقام، وابعت برنامج جاهز للعميل.')+`
+ <section class="panel setup"><div class="panel-header"><h2>${both('Program setup','إعداد البرنامج')}</h2><span class="pill">Coach workspace</span></div>
+ <div class="setup-fields"><label class="field">${both('Program type','نوع البرنامج')}<select data-edit="type" aria-label="Program type">${picks(types,draft[1])}</select></label><label class="field">${both('Weeks','أسابيع')}<select data-edit="weeks" aria-label="Weeks">${numbers(12,draft[2])}</select></label></div></section>
+ <div class="grid"><section class="panel" aria-label="Sessions"><div class="panel-header"><h2>${both('Sessions','أيام التمرين')}</h2><span class="pill" id="session-count"></span></div>
+ <div id="days-panel"></div></section>
+ <section class="panel" aria-label="Exercise library"><div class="panel-header"><h2>${both('Exercise library','مكتبة التمارين')}</h2><span class="pill">${clipCount} clips</span></div>
+ <div class="searchbar"><input type="search" id="search" maxlength="80" value="${esc(query)}" placeholder="Search · ابحث عن تمرين" aria-label="Search exercises"></div>
+ <div class="library-meta"><span id="catalog-count" aria-live="polite"></span><label><input type="checkbox" id="clip-filter"${clipOnly?' checked':''}> Clips only · بالكليب</label></div>
+ <ul class="catalog" id="catalog"></ul></section></div>
+ <section class="panel generate" aria-label="Generate program"><div class="toolbar">${btn('preview','Preview client page','معاينة صفحة العميل')}${btn('generate','Create client link','اعمل لينك للعميل','main')}${btn('new-draft','New draft','مسودة جديدة','quiet')}</div>
+ <p class="hint">${both('No login. Anyone with the client link can open it. No client names or contact details are included.','من غير تسجيل. أي حد معاه لينك العميل يقدر يفتحه. مفيش أسماء أو بيانات تواصل جوّه اللينك.')}</p>
+ <p id="edit-status" class="status" role="status"></p><div class="linkbox" id="link-box" hidden></div></section>
+ <footer class="app-footer">${both('Your draft stays in this browser. Weeks repeat the sessions you set.','المسودة بتتحفظ على المتصفح ده. نفس أيام التمرين بتتكرر كل أسبوع.')}</footer>`;
+ drawDays();drawCatalog(true);
+}
+function doseInput(i,field,name,az,val,min,max,step){return `<label class="field">${both(name,az)}<input type="number" inputmode="${step===1?'numeric':'decimal'}" value="${esc(val)}" min="${min}" max="${max}" step="${step}"${field===4?' placeholder="—"':' required'} data-dose="${field}" data-i="${i}" aria-label="${name} for move ${i+1}"></label>`;}
+function drawDays(){
+ const list=draft[3][editDay][1]; by('#session-count').textContent=`${draft[3].length} / ${MAX_DAYS}`;
+ by('#days-panel').innerHTML=`<div class="tabs" aria-label="Pick session">${dayButtons(draft,editDay,'select-day')}${btn('add-day','+ Add day','يوم جديد','quiet',draft[3].length===MAX_DAYS?'disabled':'')}</div>
+ <div class="day-heading"><label class="field">${both('Session focus','نوع اليوم')}<select data-edit="day-type" aria-label="Session focus">${picks(days,draft[3][editDay][0])}</select></label>${draft[3].length>1?btn('remove-day','Remove day','احذف اليوم','quiet'):''}</div>`+
+ (list.length?`<ol class="workout-list">${list.map((m,i)=>{const e=db[m[0]];
+ return `<li><div class="workout-row"><span class="move-title">${i+1}. ${both(e.n,e.ar)}</span><div class="iconbar">
+ <button type="button" class="btn quiet" data-act="up" data-i="${i}" aria-label="Move ${esc(e.n)} up"${i?'':' disabled'}>↑</button>
+ <button type="button" class="btn quiet" data-act="down" data-i="${i}" aria-label="Move ${esc(e.n)} down"${i<list.length-1?'':' disabled'}>↓</button>
+ <button type="button" class="btn quiet" data-act="remove-move" data-i="${i}" aria-label="Remove ${esc(e.n)}">×</button></div></div><div class="dose">
+ ${doseInput(i,1,'Sets','مجموعات',m[1],1,12,1)}${doseInput(i,2,'Reps','عدّات',m[2],1,100,1)}${doseInput(i,3,'Rest (s)','راحة ث',m[3],5,600,1)}${doseInput(i,4,'Start kg','كجم أولي',m[4],0,1000,.01)}</div></li>`;
+ }).join('')}</ol>`:`<p class="empty">${both('No exercises yet. Use Add in the library below.','لسه مفيش تمارين. اضغط ضيف من المكتبة.')}</p>`);
+}
+const norm=x=>x.normalize('NFKC').toLowerCase().replace(/[إأآٱ]/g,'ا').replace(/[ىي]/g,'ي').replace(/ة/g,'ه').replace(/[\u064b-\u065f\u0640]/g,'');
+function drawCatalog(reset=false){
+ const el=by('#catalog'), pos=reset?0:el.scrollTop, q=norm(query.trim());
+ const ids=catalog.filter(i=>{const e=db[i];return (!clipOnly||e.media)&&q.split(/\s+/).every(w=>norm(e.n+' '+e.ar).includes(w));});
+ by('#catalog-count').textContent=`${ids.length} / ${catalog.length} exercises`;
+ const full=draft[3][editDay][1].length>=MAX_MOVES;
+ el.innerHTML=ids.length?ids.map(i=>{const e=db[i], found=draft[3][editDay][1].some(m=>m[0]===i);
+ return `<li class="catalog-row">${e.media?`<img src="${esc(e.media)}.jpg" alt="" loading="lazy" decoding="async">`:'<span class="placeholder" aria-hidden="true">▶</span>'}<span class="move-title">${both(e.n,e.ar)}<span class="avail">${e.media?'Built-in clip':'YouTube'} · ${found?'Added':e.media?'كليب':'يوتيوب'}</span></span>${btn('add-move',found?'✓':'Add',found?'اتضاف':'ضيف','quiet',`data-i="${i}" aria-label="Add ${esc(e.n)}" ${found||full?'disabled':''}`)}</li>`;}).join(''):`<li><p class="empty">${both('No matching exercises.','مفيش تمرين مطابق للبحث.')}</p></li>`;
+ el.scrollTop=pos;
+}
+function invalidate(){share=''; const box=by('#link-box');if(box){box.hidden=true;box.replaceChildren();} const s=by('#edit-status');if(s)s.textContent='';}
+function refreshEdit(){invalidate();drawDays();drawCatalog();saveDraft();}
+function pickDose(){const first=Array.from(by('#days-panel').querySelectorAll('[data-dose]')).find(el=>!el.checkValidity());if(first){first.reportValidity();return false;}return true;}
+function createLink(){
+ if(!pickDose())return;if(!isValid(draft,true))return say(by('#edit-status'),'Add at least one exercise to each session first.','ضيف تمرين واحد على الأقل لكل يوم الأول.','bad');
+ const p=[newId(),...draft.slice(1)]; share=`${rootUrl()}#p1.${encode(p)}`;
+ const box=by('#link-box');box.hidden=false;box.innerHTML=`<label class="field">${both('Client link','لينك العميل')}<input readonly id="share-link" aria-label="Client link" value="${esc(share)}"></label><div class="toolbar">${btn('copy-link','Copy link','انسخ اللينك','main')}<a class="btn quiet" href="${esc(share)}" target="_blank" rel="noopener">${both('Open client link','افتح لينك العميل')}</a></div>`;
+ say(by('#edit-status'),'Link ready. Nothing has been sent.','اللينك جاهز. مبعتناش حاجة.','good');
+}
+async function copyText(value,el){try{await navigator.clipboard.writeText(value);return true}catch{if(el){el.focus();el.select();try{return document.execCommand('copy')}catch{}}return false}}
+function active(){return mode==='preview'?draft:launched;}
+function fmt(sec){return `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;}
+function doseMeta(m,e){return `<p class="C2-meta"><b>${m[1]}</b> sets <i>·</i> <b>${m[2]}</b> reps${e.perLeg?' / side':''}${m[4]===null?'':` <i>·</i> <b>${m[4]}</b> kg`} <i>·</i> <b>${m[3]}</b> s rest</p>`;}
+const slot=(i,s)=>`${week}.${day}.${i}.${s}`;
+function workCard(m,i,focus){
+ const e=db[m[0]], src=e.media, meter=fmt(m[3]);
+ const clip=src?`<div class="C2-fig"><video src="${esc(src)}.mp4" poster="${esc(src)}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${esc(e.n)} exercise clip"></video></div>`:'';
+ const lic=e.credit==='Pexels'?'https://www.pexels.com/license/':e.credit==='Pixabay'?'https://pixabay.com/service/license-summary/':'';
+ return `<article class="cardC2" data-card="${i}"><div class="C2-top">${clip}<div class="C2-head"><div class="C2-kicker">Move ${String(i+1).padStart(2,'0')} · ${esc(focus)}</div><h3 class="C2-name">${esc(e.n)}</h3><p class="C2-ar" lang="ar" dir="rtl">${esc(e.ar)}</p></div></div>
+ <p class="C2-cue">${both(e.cue,e.arc)}</p>${doseMeta(m,e)}
+ <button class="C2-timer" type="button" data-act="timer" data-i="${i}" aria-label="Start rest for ${esc(e.n)}"><span class="t-digits">${meter}</span><span class="C2-lbl"><b>Start rest</b>${ar('بين المجموعات')}</span><span class="C2-go" aria-hidden="true">▶</span><span class="C2-bar" aria-hidden="true"><i></i></span></button>
+ <a class="C2-link" href="${esc(e.link)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${esc(e.n)} on YouTube">${src?'Watch this move':'Watch this move on YouTube'} ↗</a>
+ ${lic?`<p class="C2-lic">Footage: ${esc(e.credit)} · <a href="${lic}" target="_blank" rel="noopener noreferrer">licence</a></p>`:''}
+ <p class="setlog">${both('Weight per set (kg)','وزن كل مجموعة (كجم)')}</p>${Array.from({length:m[1]},(_,s)=>{const k=slot(i,s), checked=progress.done?.[k]===true;
+ return `<div class="setrow"><span class="setnum">${both(`Set ${s+1}`,`مجموعة ${s+1}`)}</span><input type="number" autocomplete="off" inputmode="decimal" min="0" max="1000" step=".01" placeholder="kg" aria-label="${esc(e.n)} set ${s+1} weight in kg" data-log="${k}" value="${esc(progress.kg?.[k]??m[4])}"><button type="button" class="btn tick" data-act="set" data-i="${i}" data-s="${s}" aria-label="Mark ${esc(e.n)} set ${s+1} complete" aria-pressed="${checked}">✓</button></div>`;
+ }).join('')}</article>`;
+}
+function renderClient(){
+ clearInterval(interval);const p=active(), d=p[3][day], focus=dayText(p,day), title=types[p[1]], completed=progress.sessions?.[`${week}.${day}`]===true;
+ document.title=`${title[0]} | Coach Mostafa Shelpaya`;app.className='wrap client-shell';
+ app.innerHTML=(mode==='preview'?`<aside class="notice">${both('Client preview. Test entries here are not saved.','دي المعاينة للعميل. أي تسجيل للتجربة هنا مش بيتحفظ.')}${btn('back','Back to builder','ارجع للباني','quiet')}</aside>`:'')+hero(...title)+`
+ <nav class="clientbar" aria-label="Program navigation">${p[2]>1?`<label class="field">${both('Training week','أسبوع التمرين')}<select data-edit="client-week" aria-label="Training week">${numbers(p[2], week+1)}</select></label>`:''}<div class="tabs" aria-label="Training sessions">${dayButtons(p,day,'client-day')}</div></nav>
+ <div class="session-title"><h2>${both(...focus)}</h2><p class="hint" id="set-count"></p></div>
+ ${d[1].map((m,i)=>workCard(m,i,focus[0])).join('')}
+ <section class="panel checkin"><div class="panel-header"><h2>${both('Session done / Check-in','خلصت التمرين / المتابعة')}</h2><span class="pill">Week ${week+1}</span></div>
+ <div class="toolbar">${btn('session',completed?'Session marked done':'Mark session done',completed?'التمرين متسجّل':'سجّل إنك خلصت','quiet',`aria-pressed="${completed}"`)}
+ ${btn('copy-report','Copy check-in','انسخ المتابعة','quiet')} </div>
+ <label class="field">${both('Body weight (kg), optional','وزن الجسم (كجم)، اختياري')}<input data-body-weight type="number" min="20" max="500" step=".01" inputmode="decimal" value="${esc(progress.body?.[week])}" aria-label="Body weight in kg, optional"></label>
+ <p class="hint">${both('Logs stay on this device. Copy your check-in and send it to your coach yourself.','التسجيل بيبقى على الجهاز ده. انسخ المتابعة وابعتها للكوتش بنفسك.')}</p><p class="status" id="client-status" role="status"></p></section>
+ <footer class="app-footer">${both('This program is for you. Please don’t share your link.','البرنامج ده ليك إنت. من فضلك ما تشاركش اللينك.')}</footer>`;
+ updateSetCount();updateTimers();interval=setInterval(updateTimers,250);
+}
+function countSets(){const a=active()[3][day][1];let total=0,checked=0;a.forEach((m,i)=>{for(let s=0;s<m[1];s++){total++;if(progress.done?.[slot(i,s)])checked++;}});return[checked,total];}
+function updateSetCount(){const [count,total]=countSets(); say(by('#set-count'),`${count} / ${total} sets done`,`${count} من ${total} مجموعات خلصت`);}
+function savedLog(){if(mode==='client'&&!put(logKey,progress)){say(by('#client-status'),'Storage is off in this browser. Copy your check-in before leaving.','الحفظ مقفول في المتصفح ده. انسخ المتابعة قبل ما تقفل.','bad');return false;}return true;}
+function timerKey(i){return `${week}.${day}.${i}`;}
+function startTimer(i, betweenMoves=false){
+ const list=active()[3][day][1], current=list[i][3], next=list[i+1]?.[3];
+ const sec=betweenMoves?(next>=120?120:next>=90&&current>=90?90:60):current;
+ const ms=sec*1000; timers.set(timerKey(i),{until:Date.now()+ms,left:ms,total:ms,betweenMoves});updateTimers();
+}
+function updateTimers(){
+ app.querySelectorAll('.C2-timer').forEach(el=>{const i=Number(el.dataset.i), t=timers.get(timerKey(i));if(!t)return;
+ const left=t.until?Math.max(0,t.until-Date.now()):t.left, running=!!t.until&&left>0, done=left===0;
+ const en=done?'Rest complete':running?'Pause rest':'Resume rest', az=done?'الراحة خلصت':running?(t.betweenMoves?'قبل التمرين اللي بعده':'اضغط عشان توقف مؤقت'):'كمّل الراحة';
+ const stamp=fmt(Math.ceil(left/1000)); if(el.querySelector('.t-digits').textContent!==stamp)el.querySelector('.t-digits').textContent=stamp;
+ if(el.querySelector('b').textContent!==en){el.querySelector('b').textContent=en;el.querySelector('.C2-lbl .ar').textContent=az;el.querySelector('.C2-go').textContent=done?'✓':running?'Ⅱ':'▶';el.setAttribute('aria-label',en+' for '+active()[3][day][1].map(m=>db[m[0]].n)[i]);el.classList.toggle('on',running);}
+ el.querySelector('.C2-bar i').style.width=`${(100*(1-left/t.total)).toFixed(2)}%`;
+ });
+}
+function reportText(){
+ const p=active(), reports=[`Training check-in · Week ${week+1}`];
+ const body=progress.body?.[week];if(validKg(body,20,500))reports.push(`Body weight: ${body} kg`);
+ p[3].forEach((d,di)=>{const lines=[];d[1].forEach((m,i)=>{const values=[];for(let s=0;s<m[1];s++){const k=`${week}.${di}.${i}.${s}`;if(progress.done?.[k]){const w=progress.kg?.[k]??m[4];values.push(`${s+1}: ${validKg(w)?w+' kg':'done'}`);}}if(values.length)lines.push(`${db[m[0]].n} (${values.join(', ')})`);});if(lines.length||progress.sessions?.[`${week}.${di}`])reports.push(`${dayText(p,di)[0]}${progress.sessions?.[`${week}.${di}`]?' ✓':''}`,...lines);});
+ return reports.length>1?reports.join('\n'):'';
+}
+app.addEventListener('input',ev=>{
+ const input=ev.target;
+ if(mode==='edit'){
+  if(input.id==='search'){query=input.value;drawCatalog(true);return;}
+  if(input.dataset.dose){invalidate(); if(input.checkValidity()){const m=draft[3][editDay][1][+input.dataset.i],f=+input.dataset.dose;m[f]=input.value===''?null:Number(input.value);saveDraft();}return;}
+ }else if(input.dataset.log||input.hasAttribute('data-body-weight')){
+  const data=input.dataset.log?(progress.kg??={}):(progress.body??={}), key=input.dataset.log??week;
+  if(input.value==='')delete data[key];else if(input.checkValidity())data[key]=Number(input.value);else return;
+  savedLog();
+ }
+});
+app.addEventListener('change',ev=>{
+ const el=ev.target,e=el.dataset.edit;
+ if(mode==='edit'){
+  if(el.id==='clip-filter'){clipOnly=el.checked;drawCatalog(true);return;}
+  if(e==='type')draft[1]=Number(el.value);else if(e==='weeks')draft[2]=Number(el.value);else if(e==='day-type')draft[3][editDay][0]=Number(el.value);else return;
+  invalidate();if(e==='day-type')drawDays();saveDraft();
+ }else if(e==='client-week'){week=Number(el.value)-1;renderClient();}
+});
+app.addEventListener('click',async ev=>{
+ const b=ev.target.closest('button[data-act]');if(!b||b.disabled)return;const act=b.dataset.act,i=Number(b.dataset.i);
+ if(mode==='edit'){
+  const l=draft[3][editDay][1];
+  switch(act){
+   case 'new-draft': if(draft[3].some(d=>d[1].length)&&!confirm('Replace this draft? Links you already created will still work. / تبدأ مسودة جديدة؟ اللينكات اللي عملتها هتفضل شغّالة.'))return;draft=fresh();editDay=0;query='';clipOnly=false;share='';renderEditor();saveDraft();scrollTo(0,0);return;
+   case 'select-day': if(!pickDose())return;editDay=i;refreshEdit();return;
+   case 'add-day': if(!pickDose()||draft[3].length>=MAX_DAYS)return;editDay=draft[3].push([0,[]])-1;refreshEdit();return;
+   case 'remove-day': if(l.length&&!confirm('Remove this session and its exercises? / تحذف اليوم وتمارينه؟'))return;draft[3].splice(editDay,1);editDay=Math.max(0,editDay-1);refreshEdit();return;
+   case 'add-move': if(!pickDose()||l.length>=MAX_MOVES||l.some(m=>m[0]===i))return;l.push([i,db[i].sets,db[i].target,db[i].rest,null]);refreshEdit();say(by('#edit-status'),`Added ${db[i].n} to ${dayText(draft,editDay)[0]}.`,`اتضاف: ${db[i].ar}.`,'good');return;
+   case 'up':case 'down':{if(!pickDose())return;const j=i+(act==='up'?-1:1);[l[i],l[j]]=[l[j],l[i]];refreshEdit();return;}
+   case 'remove-move':l.splice(i,1);refreshEdit();return;
+   case 'preview':if(!pickDose())return;if(!isValid(draft,true))return say(by('#edit-status'),'Add at least one exercise to each session first.','ضيف تمرين واحد على الأقل لكل يوم الأول.','bad');mode='preview';week=0;day=editDay;progress={};renderClient();scrollTo(0,0);return;
+   case 'generate':createLink();if(share)by('#link-box').scrollIntoView({block:'nearest'});return;
+   case 'copy-link':{const ok=await copyText(share,by('#share-link'));say(by('#edit-status'),ok?'Client link copied.':'Select and copy the client link from the box.',ok?'لينك العميل اتنسخ.':'حدد اللينك من الخانة وانسخه يدوي.','good');return;}
+  }
+ }else{
+  switch(act){
+   case 'back':renderEditor();scrollTo(0,0);return;
+   case 'client-day':day=i;renderClient();return;
+   case 'timer':{const t=timers.get(timerKey(i)), now=Date.now();if(!t||(t.until&&t.until<=now)){startTimer(i);return;}if(t.until){t.left=t.until-now;t.until=null;}else{t.until=now+t.left;}updateTimers();return;}
+   case 'set':{const s=Number(b.dataset.s),k=slot(i,s), row=b.parentNode.querySelector('input');if(!row.checkValidity()){row.reportValidity();return;}
+    const map=progress.done??={}; if(map[k]){delete map[k];b.setAttribute('aria-pressed','false');}else{map[k]=true;b.setAttribute('aria-pressed','true');const moves=active()[3][day][1];if(s+1<moves[i][1])startTimer(i);else if(i+1<moves.length)startTimer(i,true);}savedLog();updateSetCount();return;}
+   case 'session':{const k=`${week}.${day}`,map=progress.sessions??={};if(map[k])delete map[k];else map[k]=true;savedLog();b.setAttribute('aria-pressed',String(!!map[k]));b.innerHTML=map[k]?both('Session marked done','التمرين متسجّل'):both('Mark session done','سجّل إنك خلصت');return;}
+   case 'copy-report':{const report=reportText();if(!report)return say(by('#client-status'),'Mark a set, finish a session, or enter your weight first.','علّم على مجموعة، خلّص تمرين، أو اكتب وزنك الأول.','bad');if(await copyText(report))return say(by('#client-status'),'Check-in copied. Nothing has been sent.','المتابعة اتنسخت. مبعتناش حاجة.','good');let field=by('#report-copy');if(!field){field=document.createElement('textarea');field.id='report-copy';field.setAttribute('aria-label','Check-in text to copy');field.style.width='100%';field.readOnly=true;by('#client-status').after(field);}field.value=report;field.focus();field.select();say(by('#client-status'),'Copy the selected check-in text.','انسخ نص المتابعة المحدد.');return;}
+  }
+ }
+});
+function start(){
+ const h=location.hash;
+ if(!h){renderEditor();return;}
+ try{if(!/^#p1\.[_a-zA-Z0-9-]{1,6500}$/.test(h))throw Error();launched=decode(h.slice(4));if(!isValid(launched,true))throw Error();
+  mode='client'; const canonical=encode(launched);logKey=`ms.program.log.v1.${canonical}`;progress=get(logKey,{});if(!progress||Array.isArray(progress)||typeof progress!=='object')progress={};week=0;day=0;timers.clear();renderClient();
+ }catch{clearInterval(interval);document.title='Link unavailable | Coach Mostafa Shelpaya'; app.className='wrap client-shell';app.innerHTML=hero('Link unavailable','اللينك مش شغّال')+`<p class="notice">${both('This program link is incomplete or invalid. Ask your coach for the full link.','لينك البرنامج ناقص أو مش صحيح. اطلب اللينك كامل من الكوتش.')}</p>`;}
+}
+window.addEventListener('hashchange',start);start();
+})();
+
+</script>
+</body>
+</html>
