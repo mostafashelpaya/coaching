@@ -164,6 +164,7 @@
   .field > label{display:block;font-size:15px;font-weight:600;margin-bottom:3px}
   .field .sub{font-family:"Inter",sans-serif;font-size:11px;color:var(--ink-4);margin-bottom:10px;unicode-bidi:plaintext;direction:ltr;text-align:right}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip bdi{unicode-bidi:isolate}
   .chip{
     -webkit-appearance:none;appearance:none;font-family:inherit;font-size:14px;
     padding:12px 16px;border-radius:11px;min-height:48px;cursor:pointer;
@@ -254,11 +255,11 @@
     <div class="field" data-f="age">
       <label>السن</label><div class="sub">Age</div>
       <div class="chips">
-        <button class="chip" data-v="under18">أقل من 18</button>
-        <button class="chip" data-v="18-24">18 – 24</button>
-        <button class="chip" data-v="25-34">25 – 34</button>
-        <button class="chip" data-v="35-44">35 – 44</button>
-        <button class="chip" data-v="45+">45+</button>
+        <button class="chip" data-v="under18">أقل من <bdi>18</bdi></button>
+        <button class="chip" data-v="18-24"><bdi>18 – 24</bdi></button>
+        <button class="chip" data-v="25-34"><bdi>25 – 34</bdi></button>
+        <button class="chip" data-v="35-44"><bdi>35 – 44</bdi></button>
+        <button class="chip" data-v="45+"><bdi>45+</bdi></button>
       </div>
     </div>
 
@@ -266,19 +267,19 @@
       <label>خبرة التدريب</label><div class="sub">Training experience</div>
       <div class="chips">
         <button class="chip" data-v="lt1">أقل من سنة</button>
-        <button class="chip" data-v="1-3">1 – 3 سنوات</button>
-        <button class="chip" data-v="3-5">3 – 5 سنوات</button>
-        <button class="chip" data-v="5+">أكثر من 5</button>
+        <button class="chip" data-v="1-3"><bdi>1 – 3</bdi> سنوات</button>
+        <button class="chip" data-v="3-5"><bdi>3 – 5</bdi> سنوات</button>
+        <button class="chip" data-v="5+">أكثر من <bdi>5</bdi></button>
       </div>
     </div>
 
     <div class="field" data-f="days">
       <label>أيام التمرين في الأسبوع حالياً</label><div class="sub">Days trained per week</div>
       <div class="chips">
-        <button class="chip" data-v="1-2">1 – 2</button>
-        <button class="chip" data-v="3-4">3 – 4</button>
-        <button class="chip" data-v="5-6">5 – 6</button>
-        <button class="chip" data-v="7">7</button>
+        <button class="chip" data-v="1-2"><bdi>1 – 2</bdi></button>
+        <button class="chip" data-v="3-4"><bdi>3 – 4</bdi></button>
+        <button class="chip" data-v="5-6"><bdi>5 – 6</bdi></button>
+        <button class="chip" data-v="7"><bdi>7</bdi></button>
       </div>
     </div>
 
