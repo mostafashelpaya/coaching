@@ -47,6 +47,20 @@
   .gulf .hero-figure img { width: 100%; height: auto; }
   .gulf .closing { text-align: right; }
   .gulf .closing .en { text-align: left; }
+  /* card colour variables (the site sets these per card in .cards; our cards sit outside it) */
+  .gulf .card { --pkg: #12b981; --pkg-ink: #04110c; --pkg-glow: rgba(18, 185, 129, 0.24); --pkg-line: rgba(18, 185, 129, 0.45); }
+  .gulf .card-list li { padding-left: 0; padding-right: 15px; }
+  .gulf .card-list li::before { left: auto; right: 0; }
+  .gulf .card-list li .en { display: block; }
+  .gulf .price-line { text-align: right; }
+  .gulf .kicker-en { text-align: right; }
+  .gulf .btn-solid .btn-ar, .gulf .card .btn-solid .btn-ar { color: #04110c; font-weight: 600; }
+  .gulf .btn-solid .btn-en, .gulf .card .btn-solid .btn-en { color: rgba(4, 17, 12, 0.72); }
+  /* hero stays a left-aligned brand block, like the rest of the site */
+  .gulf .hero .kicker, .gulf .hero .kicker-en, .gulf .hero .role,
+  .gulf .hero .lead-ar, .gulf .hero .en { text-align: left; }
+  .gulf .hero .lead-ar { margin-left: 0; }
+  .gulf .hero-figure { margin: 26px auto 0 0; }
 </style>
 </head>
 <body class="gulf">
