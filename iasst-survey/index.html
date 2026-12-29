@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b0f">
+<title>استبيان · تكرار التدريب — Coach Mostafa Shelpaya</title>
+<meta name="description" content="استبيان بحث تخرج عن تكرار التدريب والحجم الأسبوعي. ثلاث دقائق، بدون تسجيل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080b0f; --bg-2:#0b1016;
+    --ink:#f5f3ef; --ink-2:#c9ccc7; --ink-3:#9aa29d; --ink-4:#78807c;
+    --sand:#e7d3ae;
+    --surface:rgba(255,255,255,.032); --surface-2:rgba(255,255,255,.055);
+    --hairline:rgba(245,243,239,.12); --hairline-soft:rgba(245,243,239,.07);
+    --teal:#12b981; --teal-deep:#0d8f66; --teal-lift:#1ad79a;
+    --danger:#e0655f;
+    --r:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"IBM Plex Sans Arabic","Inter",-apple-system,"Helvetica Neue",sans-serif;
+    font-size:16px; line-height:1.65;
+    min-height:100dvh; display:flex; flex-direction:column;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(900px 480px at 82% -12%, rgba(18,185,129,.13), transparent 62%),
+      radial-gradient(700px 420px at 4% 8%, rgba(231,211,174,.055), transparent 60%);
+  }
+  .latin{font-family:"Inter",sans-serif}
+  .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+
+  /* ---------- shell ---------- */
+  header.top{
+    position:sticky; top:0; z-index:20;
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    background:linear-gradient(180deg, rgba(8,11,15,.94), rgba(8,11,15,.72));
+    border-bottom:1px solid var(--hairline-soft);
+  }
+  .top-in{display:flex;align-items:center;gap:12px;padding:14px 20px;max-width:760px;margin:0 auto}
+  .mark{
+    width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+    background:linear-gradient(150deg,var(--teal),var(--teal-deep));
+    color:#04110c;font-weight:700;font-size:13px;letter-spacing:.02em;
+    display:grid;place-items:center;font-family:"Inter",sans-serif;
+  }
+  .who{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .who b{font-weight:600;font-size:13.5px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .who span{font-size:11px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .spacer{flex:1}
+  .step-pill{
+    font-family:"Inter",sans-serif;font-size:11.5px;letter-spacing:.06em;
+    color:var(--ink-3);border:1px solid var(--hairline);border-radius:999px;
+    padding:5px 11px;white-space:nowrap
+  }
+  .bar{height:2px;background:rgba(245,243,239,.07)}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal-deep),var(--teal-lift));transition:width .45s cubic-bezier(.22,.61,.36,1)}
+
+  main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:26px 20px 40px;position:relative;z-index:1}
+  .screen{display:none;animation:in .38s cubic-bezier(.22,.61,.36,1) both}
+  .screen.on{display:block}
+  @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* ---------- intro ---------- */
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);
+    border:1px solid var(--hairline);border-radius:999px;padding:6px 12px;margin-bottom:22px;
+    font-family:"Inter",sans-serif
+  }
+  .eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal)}
+  h1{font-size:clamp(27px,7.4vw,40px);line-height:1.24;margin:0 0 10px;font-weight:600;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--sand)}
+  .lede{color:var(--ink-2);font-size:16px;margin:0 0 8px;max-width:46ch}
+  .lede-en{font-family:"Inter",sans-serif;color:var(--ink-4);font-size:12.5px;margin:0 0 26px;max-width:52ch;line-height:1.6}
+
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 26px}
+  .fact{background:var(--surface);border:1px solid var(--hairline-soft);border-radius:14px;padding:14px 13px}
+  .fact b{display:block;font-family:"Inter",sans-serif;font-size:20px;font-weight:600;letter-spacing:-.01em}
+  .fact span{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px}
+  .fact i{display:block;font-family:"Inter",sans-serif;font-style:normal;font-size:9.5px;color:var(--ink-4);letter-spacing:.04em;margin-top:1px}
+
+  .note{
+    border:1px solid var(--hairline-soft);border-right:2px solid var(--teal);
+    background:linear-gradient(180deg,var(--surface),transparent);
+    border-radius:12px;padding:14px 16px;margin:0 0 26px;
+  }
+  .note p{margin:0;font-size:13.5px;color:var(--ink-2)}
+  .note p + p{margin-top:7px}
+  .note b{color:var(--ink);font-weight:600}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    -webkit-appearance:none;appearance:none;border:0;cursor:pointer;
+    font-family:inherit;font-size:16px;font-weight:600;
+    padding:17px 22px;border-radius:14px;width:100%;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    transition:transform .12s ease, box-shadow .2s ease, background .2s ease;
+    min-height:56px;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{
+    background:linear-gradient(180deg,var(--teal-lift),var(--teal));
+    color:#04110c;box-shadow:0 10px 30px -12px rgba(18,185,129,.65)
+  }
+  .btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--hairline)}
+  .btn[disabled]{opacity:.45;pointer-events:none}
+  .under{text-align:center;color:var(--ink-4);font-size:11.5px;margin-top:12px;font-family:"Inter",sans-serif;letter-spacing:.02em}
+
+  /* ---------- statement screens ---------- */
+  .axis-head{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;flex-wrap:wrap}
+  .axis-kicker{font-family:"Inter",sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+  .axis-name{font-size:20px;font-weight:600;margin:0;line-height:1.35}
+  .axis-sub{font-family:"Inter",sans-serif;font-size:11.5px;color:var(--ink-4);margin:2px 0 20px}
+  .hint{font-size:12.5px;color:var(--ink-3);margin:0 0 18px}
+
+  .q{
+    background:var(--surface);border:1px solid var(--hairline-soft);
+    border-radius:var(--r);padding:16px 16px 14px;margin-bottom:12px;
+    transition:border-color .2s ease, background .2s ease
+  }
+  .q.answered{border-color:rgba(18,185,129,.32);background:rgba(18,185,129,.045)}
+  .q-top{display:flex;gap:11px;align-items:flex-start}
+  .q-n{
+    font-family:"Inter",sans-serif;font-size:11px;font-weight:500;color:var(--ink-4);
+    border:1px solid var(--hairline-soft);border-radius:7px;padding:2px 6px;flex:0 0 auto;margin-top:2px
+  }
+  .q-txt{font-size:16.5px;line-height:1.5;margin:0;font-weight:500}
+  .q-en{font-family:"Inter",sans-serif;font-size:11.5px;line-height:1.55;color:var(--ink-4);margin:6px 0 0}
+  .q-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+  .ab{
+    -webkit-appearance:none;appearance:none;font-family:inherit;font-size:14.5px;font-weight:600;
+    padding:13px 8px;border-radius:11px;cursor:pointer;min-height:50px;
+    border:1px solid var(--hairline);background:rgba(255,255,255,.022);color:var(--ink-2);
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    transition:all .16s ease
+  }
+  .ab .latin{font-size:9.5px;color:var(--ink-4);letter-spacing:.06em;font-weight:500}
+  .ab[aria-pressed="true"].yes{
+    background:linear-gradient(180deg,rgba(18,185,129,.22),rgba(18,185,129,.13));
+    border-color:var(--teal);color:#eafff6
+  }
+  .ab[aria-pressed="true"].yes .latin{color:rgba(234,255,246,.6)}
+  .ab[aria-pressed="true"].no{
+    background:rgba(245,243,239,.10);border-color:rgba(245,243,239,.34);color:#fff
+  }
+  .ab[aria-pressed="true"].no .latin{color:rgba(255,255,255,.55)}
+  .ab:active{transform:scale(.98)}
+
+  .nav{display:flex;gap:10px;align-items:center;margin-top:22px}
+  .back{
+    -webkit-appearance:none;appearance:none;background:none;border:0;color:var(--ink-3);
+    font-family:inherit;font-size:13.5px;cursor:pointer;padding:12px 4px;min-height:48px
+  }
+  .back:hover{color:var(--ink)}
+  .nav .btn{flex:1}
+
+  /* ---------- demographics ---------- */
+  .field{margin-bottom:22px}
+  .field > label{display:block;font-size:15px;font-weight:600;margin-bottom:3px}
+  .field .sub{font-family:"Inter",sans-serif;font-size:11px;color:var(--ink-4);margin-bottom:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    -webkit-appearance:none;appearance:none;font-family:inherit;font-size:14px;
+    padding:12px 16px;border-radius:11px;min-height:48px;cursor:pointer;
+    border:1px solid var(--hairline);background:rgba(255,255,255,.022);color:var(--ink-2);
+    transition:all .16s ease
+  }
+  .chip[aria-pressed="true"]{
+    background:linear-gradient(180deg,rgba(18,185,129,.2),rgba(18,185,129,.11));
+    border-color:var(--teal);color:#eafff6;font-weight:600
+  }
+
+  /* ---------- done ---------- */
+  .done{text-align:center;padding:24px 0 8px}
+  .tick{
+    width:66px;height:66px;border-radius:50%;margin:0 auto 22px;
+    display:grid;place-items:center;
+    background:radial-gradient(circle at 50% 40%,rgba(18,185,129,.28),rgba(18,185,129,.07));
+    border:1px solid rgba(18,185,129,.45)
+  }
+  .tick svg{width:28px;height:28px}
+  .done h2{font-size:25px;margin:0 0 8px;font-weight:600}
+  .done p{color:var(--ink-2);font-size:15px;margin:0 auto;max-width:38ch}
+  .share{display:flex;gap:10px;margin-top:28px}
+  .share .btn{font-size:14.5px}
+  .err{color:var(--danger);font-size:13px;margin-top:14px;text-align:center;display:none}
+  .err.on{display:block}
+  footer{padding:26px 20px 30px;text-align:center;color:var(--ink-4);font-size:11px;position:relative;z-index:1}
+  footer .latin{letter-spacing:.04em}
+  .spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(4,17,12,.3);border-top-color:#04110c;animation:sp .7s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  @media (max-width:420px){
+    .facts{grid-template-columns:repeat(3,1fr);gap:7px}
+    .fact{padding:11px 9px}
+    .fact b{font-size:17px}
+    .q-txt{font-size:15.5px}
+    main{padding:20px 15px 34px}
+    .top-in{padding:12px 15px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="mark">MS</div>
+    <div class="who">
+      <b>Coach Mostafa Shelpaya</b>
+      <span>بحث تخرج · أكاديمية IASST</span>
+    </div>
+    <div class="spacer"></div>
+    <div class="step-pill" id="stepPill">1 / 10</div>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+</header>
+
+<main>
+  <!-- 0 intro -->
+  <section class="screen on" id="s0">
+    <div class="eyebrow"><span class="dot"></span><span>IASST · CPT · Graduation research</span></div>
+    <h1>كم مرة تتمرن؟ <em>والنتيجة بتتغير؟</em></h1>
+    <p class="lede">استبيان قصير عن تكرار التدريب: عدد الأيام، الحجم الأسبوعي، والقوة. إجاباتك بتدخل في بحث تخرج حقيقي، وبلا أسماء.</p>
+    <p class="lede-en">A short survey on training frequency — days per week, weekly volume, strength. Your answers go into real graduation research, anonymously.</p>
+
+    <div class="facts">
+      <div class="fact"><b>32</b><span>عبارة</span><i>statements</i></div>
+      <div class="fact"><b>3</b><span>دقائق</span><i>minutes</i></div>
+      <div class="fact"><b>0</b><span>تسجيل</span><i>sign-up</i></div>
+    </div>
+
+    <div class="note">
+      <p><b>مفيش إجابة صح أو غلط.</b> اختار «أوافق» لو العبارة بتنطبق عليك، و«لا أوافق» لو مش بتنطبق.</p>
+      <p>الاستبيان بيقيس اللي إنت بتعمله وبتفكر فيه فعلاً — مش اللي المفروض تعمله.</p>
+    </div>
+
+    <button class="btn btn-primary" id="start">ابدأ الاستبيان · Start</button>
+    <div class="under">3 MIN · 32 STATEMENTS · NO SIGN-UP</div>
+  </section>
+
+  <!-- statement screens injected here -->
+  <div id="qScreens"></div>
+
+  <!-- demographics -->
+  <section class="screen" id="sdemo">
+    <div class="axis-head">
+      <span class="axis-kicker">About you</span>
+      <h2 class="axis-name">أربع معلومات وبس</h2>
+    </div>
+    <div class="axis-sub">لتحليل الإجابات في مجموعات، بلا أي بيانات تعرّف عنك.</div>
+
+    <div class="field" data-f="age">
+      <label>السن</label><div class="sub">Age</div>
+      <div class="chips">
+        <button class="chip" data-v="under18">أقل من 18</button>
+        <button class="chip" data-v="18-24">18 – 24</button>
+        <button class="chip" data-v="25-34">25 – 34</button>
+        <button class="chip" data-v="35-44">35 – 44</button>
+        <button class="chip" data-v="45+">45+</button>
+      </div>
+    </div>
+
+    <div class="field" data-f="exp">
+      <label>خبرة التدريب</label><div class="sub">Training experience</div>
+      <div class="chips">
+        <button class="chip" data-v="lt1">أقل من سنة</button>
+        <button class="chip" data-v="1-3">1 – 3 سنوات</button>
+        <button class="chip" data-v="3-5">3 – 5 سنوات</button>
+        <button class="chip" data-v="5+">أكثر من 5</button>
+      </div>
+    </div>
+
+    <div class="field" data-f="days">
+      <label>أيام التمرين في الأسبوع حالياً</label><div class="sub">Days trained per week</div>
+      <div class="chips">
+        <button class="chip" data-v="1-2">1 – 2</button>
+        <button class="chip" data-v="3-4">3 – 4</button>
+        <button class="chip" data-v="5-6">5 – 6</button>
+        <button class="chip" data-v="7">7</button>
+      </div>
+    </div>
+
+    <div class="field" data-f="coach">
+      <label>بتتمرن مع مدرب؟</label><div class="sub">Coached by a trainer</div>
+      <div class="chips">
+        <button class="chip" data-v="yes">نعم، حالياً</button>
+        <button class="chip" data-v="before">كان عندي مدرب قبل كده</button>
+        <button class="chip" data-v="no">لا</button>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="back" id="backDemo">رجوع</button>
+      <button class="btn btn-primary" id="submit">إرسال الإجابات · Send</button>
+    </div>
+    <div class="err" id="err">الإرسال ما تمّش. اتأكد من النت وجرّب تاني.</div>
+  </section>
+
+  <!-- done -->
+  <section class="screen" id="sdone">
+    <div class="done">
+      <div class="tick">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1ad79a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <h2>تمّ. شكراً بجد.</h2>
+      <p>إجاباتك وصلت. دي مساهمة حقيقية في بحث تخرج عن تكرار التدريب، وهتظهر في النتايج كأرقام مجمّعة بس.</p>
+      <div class="share">
+        <button class="btn btn-ghost" id="copyLink">انسخ اللينك · Copy link</button>
+      </div>
+      <div class="under" id="copyNote">SEND IT TO ANYONE WHO TRAINS</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="latin">IASST · CPT · 2026</span> — بحث تخرج عن تكرار التدريب
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbyzmScqOnF7eM7AGOme24SKMZ0vzWlikXcF-ujLyNunQsjgNsaGwWYWo3-yOk8DJm3U/exec";
+
+  var AXES = [
+    {n:"01", name:"التكرار والحجم الأسبوعي", en:"Frequency and weekly volume", items:[
+      ["زيادة أيام التمرين تزيد الضخامة حتى لو ظل إجمالي المجموعات كما هو.","More training days add size even when total sets stay the same."],
+      ["إجمالي المجموعات الأسبوعية للعضلة أهم عندي من عدد الأيام اللي بوزّعها عليها.","Weekly sets per muscle matter more than how many days I split them over."],
+      ["ينفع أوصل لنفس الضخامة بثلاثة أيام في الأسبوع زي ستة، لو الحجم متساوي.","Three days a week can build the same size as six when volume is equal."],
+      ["تمرين العضلة مرة واحدة في الأسبوع بعدد مجموعات كبير بيدي نفس نتيجة تقسيمها على يومين.","One big session a week per muscle matches splitting it over two days."],
+      ["بزوّد يوم تمرين لما التقدم يقف، قبل ما أعدّل التغذية أو النوم.","When progress stalls, I add a training day before I change food or sleep."],
+      ["التمرين كل يوم أفضل من ثلاثة أو أربعة أيام في الأسبوع لزيادة العضل.","Training every day beats three or four days a week for building muscle."],
+      ["كل ما زاد عدد الأيام زادت النتيجة، بغض النظر عن الحجم.","More days always means more results, whatever the volume."],
+      ["أنا عارف حجمي الأسبوعي (عدد المجموعات لكل عضلة) بدقة دلوقتي.","I know my weekly volume (sets per muscle) precisely right now."]
+    ]},
+    {n:"02", name:"التكرار والقوة", en:"Frequency and strength", items:[
+      ["تمرين العضلة مرتين في الأسبوع بيزيد القوة أكتر من مرة واحدة، بنفس الحجم.","Twice a week per muscle builds more strength than once, at equal volume."],
+      ["زيادة التكرار بتفيد القوة أكتر ما بتفيد الضخامة.","More frequency helps strength more than it helps size."],
+      ["لو وزّعت نفس الحجم على أربعة أيام بدل يومين، قوتي هتزيد.","Spreading the same volume over four days instead of two would raise my strength."],
+      ["خمسة أو ستة أيام تمرين في الأسبوع مناسبة للمبتدئ في تدريب القوة.","Five or six training days a week suit a beginner in strength training."],
+      ["أحسن تقدم في القوة عندي حصل لما كنت بدرّب نفس العضلة مرتين في الأسبوع.","My best strength progress came when I trained each muscle twice a week."],
+      ["زيادة التكرار مش بتعوّض نقص الشدة (الوزن) في تدريب القوة.","More frequency cannot make up for low intensity (load) in strength work."],
+      ["المدرب اللي بيزوّد أيام التمرين قبل ما يزوّد الحمل بيحط تقدم العميل في خطر.","A coach who adds days before adding load puts the client's progress at risk."],
+      ["الفرق بين يومين وأربعة أيام في القوة كبير لدرجة تستاهل إعادة تنظيم الأسبوع.","The strength gap between two and four days is big enough to reorganise the week."]
+    ]},
+    {n:"03", name:"التكرار والتعافي", en:"Frequency, recovery, training a muscle", items:[
+      ["العضلة محتاجة 48 ساعة على الأقل للتعافي قبل ما تدرّبها تاني.","A muscle needs at least 48 hours before it is trained again."],
+      ["أفضل تكرار لتدريب العضلة هو مرتين في الأسبوع.","Twice a week is the best frequency for training a muscle."],
+      ["تدريب العضلة أكتر من مرتين في الأسبوع مش بيضيف حاجة.","Training a muscle more than twice a week adds nothing."],
+      ["التكرار العالي (5 – 6 أيام) بيسبب إجهاد عصبي بيقلل النتايج.","High frequency (5–6 days) causes neural fatigue that lowers results."],
+      ["بحكم على تعافي العضلة من إحساسي بيها، مش من عدد الأيام.","I judge a muscle's recovery by how it feels, not by counting days."],
+      ["تقسيم Push / Pull / Legs أفضل من التمرين الكامل لأنه بيسمح بتكرار أعلى لكل عضلة.","Push/pull/legs beats full-body because it allows higher frequency per muscle."],
+      ["لو نمت أقل من 6 ساعات، لازم أقلل أيام التمرين.","Under six hours of sleep means I must cut training days."],
+      ["تدريب نفس العضلة كل يوم آمن لو الحجم منخفض.","Training the same muscle daily is safe when volume is low."]
+    ]},
+    {n:"04", name:"اللي بيحصل فعلاً", en:"What people actually do", items:[
+      ["بتمرن ثلاثة أيام أو أقل في الأسبوع دلوقتي.","I currently train three days a week or fewer."],
+      ["بتمرن خمسة أيام أو أكتر في الأسبوع دلوقتي.","I currently train five days a week or more."],
+      ["بخطّط أيام التمرين قبل بداية الأسبوع، ومش برتجلها.","I plan my training days before the week starts rather than improvising."],
+      ["عارف عدد المجموعات اللي بأديها لكل عضلة في الأسبوع.","I know how many sets I do per muscle each week."],
+      ["بزوّد أيام التمرين لما أحس إني مش بتقدم.","I add training days when I feel I am not progressing."],
+      ["بتمرن على برنامج مكتوب من مدرب أو من مصدر موثوق.","I train on a written program from a coach or a credible source."],
+      ["وقفت التمرين أسبوع أو أكتر في آخر ثلاثة شهور بسبب ضيق الوقت.","I stopped training for a week or more in the last three months because of time."],
+      ["لو مدرب تابعني، هلتزم بعدد الأيام اللي هيحدده هو.","If a coach followed me, I would stick to the number of days they set."]
+    ]}
+  ];
+
+  var TOTAL_STATEMENTS = 32, PER_SCREEN = 4, SCREENS = TOTAL_STATEMENTS / PER_SCREEN; // 8
+  var TOTAL_STEPS = SCREENS + 2; // intro + 8 + demographics = 10
+  var answers = {};   // q1..q32 -> 'a' | 'd'
+  var demo = {};
+  var cursor = 0;     // 0 = intro, 1..8 statement screens, 9 = demo, 10 = done
+  var rid = (function(){
+    try{ var k = localStorage.getItem('iasst_rid');
+      if(!k){ k = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); localStorage.setItem('iasst_rid', k); }
+      return k;
+    }catch(e){ return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+  })();
+
+  var $ = function(id){ return document.getElementById(id); };
+  var qScreens = $('qScreens');
+
+  // ---- build statement screens
+  var idx = 0;
+  for (var s = 0; s < SCREENS; s++){
+    var axis = AXES[Math.floor(s / 2)];
+    var half = s % 2; // 0 = first four, 1 = second four
+    var sec = document.createElement('section');
+    sec.className = 'screen';
+    sec.id = 's' + (s + 1);
+
+    var head = document.createElement('div');
+    head.innerHTML =
+      '<div class="axis-head">' +
+        '<span class="axis-kicker">Axis ' + axis.n + ' / 04 · ' + (half === 0 ? '1 of 2' : '2 of 2') + '</span>' +
+        '<h2 class="axis-name">' + axis.name + '</h2>' +
+      '</div>' +
+      '<div class="axis-sub">' + axis.en + '</div>' +
+      (half === 0 ? '<p class="hint">اختار «أوافق» أو «لا أوافق» لكل عبارة. مفيش إجابة صح أو غلط.</p>' : '<p class="hint">كمّل باقي المحور.</p>');
+    sec.appendChild(head);
+
+    for (var i = 0; i < PER_SCREEN; i++){
+      var gi = s * PER_SCREEN + i;           // global 0..31
+      var item = axis.items[(half * 4) + i];
+      var qid = 'q' + (gi + 1);
+      var card = document.createElement('div');
+      card.className = 'q';
+      card.setAttribute('data-q', qid);
+      card.innerHTML =
+        '<div class="q-top">' +
+          '<span class="q-n">' + String(gi + 1).padStart(2, '0') + '</span>' +
+          '<div>' +
+            '<p class="q-txt">' + item[0] + '</p>' +
+            '<p class="q-en">' + item[1] + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="q-btns">' +
+          '<button class="ab yes" type="button" data-q="' + qid + '" data-v="a" aria-pressed="false">أوافق <span class="latin">Agree</span></button>' +
+          '<button class="ab no" type="button" data-q="' + qid + '" data-v="d" aria-pressed="false">لا أوافق <span class="latin">Disagree</span></button>' +
+        '</div>';
+      sec.appendChild(card);
+    }
+
+    var nav = document.createElement('div');
+    nav.className = 'nav';
+    var back = document.createElement('button');
+    back.className = 'back'; back.type = 'button'; back.textContent = 'رجوع';
+    back.addEventListener('click', function(){ go(cursor - 1); });
+    var next = document.createElement('button');
+    next.className = 'btn btn-primary'; next.type = 'button'; next.textContent = 'التالي · Next';
+    next.disabled = true;
+    next.addEventListener('click', function(){ go(cursor + 1); });
+    nav.appendChild(back); nav.appendChild(next);
+    sec.appendChild(nav);
+
+    qScreens.appendChild(sec);
+  }
+
+  // ---- answering
+  qScreens.addEventListener('click', function(e){
+    var b = e.target.closest('.ab');
+    if (!b) return;
+    var qid = b.getAttribute('data-q'), v = b.getAttribute('data-v');
+    answers[qid] = v;
+    var card = b.closest('.q');
+    card.classList.add('answered');
+    var sib = card.querySelectorAll('.ab');
+    for (var i = 0; i < sib.length; i++) sib[i].setAttribute('aria-pressed', String(sib[i] === b));
+
+    // screen complete?
+    var sec = card.closest('.screen');
+    var need = sec.querySelectorAll('.q').length;
+    var got = sec.querySelectorAll('.q.answered').length;
+    var nextBtn = sec.querySelector('.nav .btn-primary');
+    nextBtn.disabled = got < need;
+    if (got === need){
+      nextBtn.textContent = (cursor === SCREENS ? 'كمّل بياناتك · Next' : 'كمّل · Next');
+      setTimeout(function(){
+        if (cursor === currentScreenIndex() && !document.hidden) go(cursor + 1);
+      }, 260);
+    }
+  });
+
+  // ---- demographics chips
+  document.querySelectorAll('.field').forEach(function(f){
+    f.addEventListener('click', function(e){
+      var c = e.target.closest('.chip');
+      if (!c) return;
+      var key = f.getAttribute('data-f');
+      demo[key] = c.getAttribute('data-v');
+      f.querySelectorAll('.chip').forEach(function(x){ x.setAttribute('aria-pressed', String(x === c)); });
+    });
+  });
+
+  // ---- navigation
+  function currentScreenIndex(){ return cursor; }
+  function go(n){
+    if (n < 0) return;
+    if (n > TOTAL_STEPS) return;
+    cursor = n;
+    var all = document.querySelectorAll('.screen');
+    for (var i = 0; i < all.length; i++) all[i].classList.remove('on');
+    var target = n === 0 ? $('s0') : (n <= SCREENS ? $('s' + n) : (n === SCREENS + 1 ? $('sdemo') : $('sdone')));
+    target.classList.add('on');
+    var step = Math.min(n, TOTAL_STEPS - 1);
+    $('stepPill').textContent = (step + 1) + ' / ' + TOTAL_STEPS;
+    $('prog').style.width = ((step) / (TOTAL_STEPS - 1) * 100) + '%';
+    window.scrollTo({top:0, behavior: 'smooth'});
+    if (n === SCREENS + 1) updateSubmitState();
+  }
+  $('start').addEventListener('click', function(){ go(1); });
+  $('backDemo').addEventListener('click', function(){ go(SCREENS); });
+
+  function updateSubmitState(){
+    var ok = demo.age && demo.exp && demo.days && demo.coach;
+    $('submit').disabled = !ok;
+  }
+  document.querySelectorAll('.field').forEach(function(f){
+    f.addEventListener('click', function(){ setTimeout(updateSubmitState, 0); });
+  });
+
+  // ---- submit
+  var sent = false;
+  $('submit').addEventListener('click', function(){
+    if (sent) return;
+    var btn = this, err = $('err');
+    err.classList.remove('on');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin"></span> بنرسل…';
+
+    var payload = {id: rid, age: demo.age || '', exp: demo.exp || '', days: demo.days || '', coach: demo.coach || '', v: 1, ua: (navigator.userAgent||'').slice(0,120)};
+    for (var i = 1; i <= TOTAL_STATEMENTS; i++) payload['q' + i] = answers['q' + i] || '';
+
+    function done(){
+      sent = true;
+      try{ localStorage.removeItem('iasst_answers'); }catch(e){}
+      go(TOTAL_STEPS);
+    }
+    function fail(){
+      btn.disabled = false;
+      btn.innerHTML = 'إرسال الإجابات · Send';
+      err.classList.add('on');
+      try{ localStorage.setItem('iasst_answers', JSON.stringify(payload)); }catch(e){}
+    }
+    try{ localStorage.setItem('iasst_answers', JSON.stringify(payload)); }catch(e){}
+
+    if (!ENDPOINT || ENDPOINT.indexOf('http') !== 0){ fail(); return; }
+
+    fetch(ENDPOINT, {
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(payload)
+    }).then(function(r){ return r.json().catch(function(){ return {ok:true}; }); })
+      .then(function(j){ if (j && j.ok === false) fail(); else done(); })
+      .catch(function(){
+        // last resort: fire-and-forget so a network hiccup does not lose the response
+        try{
+          fetch(ENDPOINT, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload)});
+          setTimeout(done, 600);
+        }catch(e){ fail(); }
+      });
+  });
+
+  // ---- copy link
+  $('copyLink').addEventListener('click', function(){
+    var url = location.href.split('?')[0];
+    var note = $('copyNote');
+    function ok(){ note.textContent = 'COPIED · ابعت اللينك لأي حد بيتمرن'; }
+    if (navigator.share){ navigator.share({title:'استبيان تكرار التدريب', url:url}).then(ok).catch(function(){}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(ok).catch(function(){ note.textContent = url; });
+    } else { note.textContent = url; }
+  });
+
+  // ---- restore a lost response if the page was reopened
+  try{
+    var pending = localStorage.getItem('iasst_answers');
+    if (pending){
+      var p = JSON.parse(pending);
+      for (var k = 1; k <= TOTAL_STATEMENTS; k++){
+        if (p['q' + k] === 'a' || p['q' + k] === 'd'){
+          answers['q' + k] = p['q' + k];
+          var card = document.querySelector('.q[data-q="q' + k + '"]');
+          if (card){
+            card.classList.add('answered');
+            var b2 = card.querySelector('.ab[data-v="' + p['q' + k] + '"]');
+            if (b2) b2.setAttribute('aria-pressed','true');
+          }
+        }
+      }
+      if (p.age) demo.age = p.age; if (p.exp) demo.exp = p.exp; if (p.days) demo.days = p.days; if (p.coach) demo.coach = p.coach;
+    }
+  }catch(e){}
+
+  go(0);
+})();
+</script>
+</body>
+</html>
