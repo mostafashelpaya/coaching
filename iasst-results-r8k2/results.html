@@ -87,7 +87,7 @@
   <div class="tiles">
     <div class="tile"><b id="n">—</b><span>استجابة</span></div>
     <div class="tile"><b>16</b><span>عبارة · 4 محاور</span></div>
-    <div class="tile"><b id="last">—</b><span>آخر استجابة</span></div>
+    <div class="tile"><b id="avg">—</b><span>متوسط الموافقة</span></div>
   </div>
 
   <div id="empty" class="empty" hidden>
@@ -178,7 +178,6 @@
     $("n").textContent = d.n;
     if (d.updated){
       var t = new Date(d.updated);
-      $("last").textContent = d.n ? t.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false}) : "—";
       $("stamp").textContent = "آخر تحديث " + t.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false});
     }
     if (!d.n){ $("empty").hidden = false; $("body").hidden = true; return; }
@@ -186,6 +185,9 @@
 
     var byQ = {};
     (d.statements || []).forEach(function(s){ byQ[s.q] = s; });
+    var vals = (d.statements || []).map(function(s){ return s.pct; }).filter(function(v){ return v !== null && v !== undefined; });
+    var avg = vals.length ? Math.round(vals.reduce(function(a,b){ return a+b; }, 0) / vals.length) : null;
+    $("avg").textContent = (avg === null ? "—" : avg + "%");
 
     var html = "";
     AXES.forEach(function(ax, ai){
