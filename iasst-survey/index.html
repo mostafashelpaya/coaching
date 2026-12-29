@@ -228,8 +228,8 @@
     <p class="lede-en en">A short survey on training frequency — days per week, weekly volume, strength. Your answers go into real graduation research, anonymously.</p>
 
     <div class="facts">
-      <div class="fact"><b>32</b><span>عبارة</span><i>STATEMENTS</i></div>
-      <div class="fact"><b>3</b><span>دقائق</span><i>MINUTES</i></div>
+      <div class="fact"><b>16</b><span>عبارة</span><i>STATEMENTS</i></div>
+      <div class="fact"><b>90</b><span>ثانية</span><i>SECONDS</i></div>
       <div class="fact"><b>4</b><span>محاور</span><i>AXES</i></div>
     </div>
 
@@ -239,7 +239,7 @@
     </div>
 
     <button class="btn btn-primary" id="start">ابدأ الاستبيان</button>
-    <div class="under">3 MIN · 32 STATEMENTS · NO SIGN-UP</div>
+    <div class="under">90 SEC · 16 STATEMENTS · NO SIGN-UP</div>
   </section>
 
   <div id="qScreens"></div>
@@ -322,52 +322,36 @@
 <script>
 (function(){
   "use strict";
-  var ENDPOINT = "https://script.google.com/macros/s/AKfycbyzmScqOnF7eM7AGOme24SKMZ0vzWlikXcF-ujLyNunQsjgNsaGwWYWo3-yOk8DJm3U/exec";
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbyf8uXdWL5Rrwdmg6Ip4UXuoolGUlUv-1Ns2nNgC7H7HJGJU5r5dj2GlHg3Xevlz_fe/exec";
 
   var AXES = [
     {n:"01", name:"التكرار والحجم الأسبوعي", en:"Frequency and weekly volume", items:[
       ["زيادة أيام التمرين تزيد الضخامة العضلية حتى لو بقي إجمالي المجموعات كما هو.","More training days add size even when total sets stay the same."],
-      ["إجمالي المجموعات الأسبوعية للعضلة أهم عندي من عدد الأيام التي أوزعها عليها.","Weekly sets per muscle matter more than how many days I split them over."],
-      ["يمكن الوصول إلى النتيجة نفسها بثلاثة أيام في الأسبوع كما بستة، إذا تساوى الحجم.","Three days a week can produce the same result as six when volume is equal."],
-      ["تدريب العضلة مرة واحدة أسبوعياً بعدد كبير من المجموعات يعطي نتيجة تقسيمها على يومين.","One big session a week per muscle matches splitting it over two days."],
-      ["أضيف يوم تمرين عندما يتوقف تقدمي، قبل أن أعدّل التغذية أو النوم.","When progress stalls, I add a training day before I change food or sleep."],
-      ["التمرين كل يوم أفضل من ثلاثة أو أربعة أيام في الأسبوع لزيادة العضل.","Training every day beats three or four days a week for building muscle."],
-      ["كلما زاد عدد أيام التمرين زادت النتيجة، بغض النظر عن الحجم.","More days always means more results, whatever the volume."],
-      ["أعرف حجمي الأسبوعي (عدد المجموعات لكل عضلة) بدقة الآن.","I know my weekly volume (sets per muscle) precisely right now."]
+      ["إجمالي المجموعات الأسبوعية للعضلة أهم عندي من عدد الأيام التي أوزعها عليها.","Weekly sets per muscle matter more to me than how many days I split them over."],
+      ["تدريب العضلة مرة واحدة أسبوعياً بعدد كبير من المجموعات يعطي نتيجة تقسيمها على يومين.","One big session a week per muscle gives the same result as splitting it over two days."],
+      ["التمرين كل يوم أفضل من ثلاثة أو أربعة أيام في الأسبوع لزيادة العضل.","Training every day beats three or four days a week for building muscle."]
     ]},
     {n:"02", name:"التكرار والقوة", en:"Frequency and strength", items:[
-      ["تدريب العضلة مرتين أسبوعياً يزيد القوة أكثر من مرة واحدة، بنفس الحجم.","Twice a week per muscle builds more strength than once, at equal volume."],
+      ["تدريب العضلة مرتين أسبوعياً يزيد القوة أكثر من مرة واحدة، بنفس الحجم.","Twice a week per muscle builds more strength than once, at the same volume."],
       ["زيادة التكرار تفيد القوة أكثر مما تفيد الضخامة.","More frequency helps strength more than it helps size."],
-      ["توزيع الحجم نفسه على أربعة أيام بدل يومين يزيد قوتي.","Spreading the same volume over four days instead of two would raise my strength."],
       ["خمسة أو ستة أيام تمرين أسبوعياً مناسبة للمبتدئ في تدريب القوة.","Five or six training days a week suit a beginner in strength training."],
-      ["أفضل تقدم لي في القوة حدث عندما كنت أدرّب كل عضلة مرتين أسبوعياً.","My best strength progress came when I trained each muscle twice a week."],
-      ["زيادة التكرار لا تعوّض نقص الشدة (الوزن) في تدريب القوة.","More frequency cannot make up for low intensity (load) in strength work."],
-      ["المدرب الذي يزيد أيام التمرين قبل زيادة الحمل يعرّض تقدم العميل للخطر.","A coach who adds days before adding load puts the client's progress at risk."],
-      ["الفرق بين يومين وأربعة أيام في القوة يستحق إعادة تنظيم الأسبوع.","The strength gap between two and four days is worth reorganising the week for."]
+      ["الشدة (الوزن) أهم من عدد أيام التمرين في تدريب القوة.","Load matters more than training frequency in strength work."]
     ]},
-    {n:"03", name:"التكرار والتعافي", en:"Frequency, recovery and training a muscle", items:[
+    {n:"03", name:"التكرار والتعافي", en:"Frequency and recovery", items:[
       ["تحتاج العضلة إلى 48 ساعة على الأقل للتعافي قبل تدريبها مرة أخرى.","A muscle needs at least 48 hours before it is trained again."],
       ["أفضل تكرار لتدريب العضلة هو مرتين أسبوعياً.","Twice a week is the best frequency for training a muscle."],
       ["تدريب العضلة أكثر من مرتين أسبوعياً لا يضيف شيئاً.","Training a muscle more than twice a week adds nothing."],
-      ["التكرار العالي (5 – 6 أيام) يسبب إجهاداً عصبياً يقلل النتائج.","High frequency (5–6 days) causes neural fatigue that lowers results."],
-      ["أحكم على تعافي العضلة من إحساسي بها، لا من عدد الأيام.","I judge a muscle's recovery by how it feels, not by counting days."],
-      ["تقسيم Push / Pull / Legs أفضل من التمرين الكامل لأنه يسمح بتكرار أعلى لكل عضلة.","Push/pull/legs beats full-body because it allows higher frequency per muscle."],
-      ["إذا نمت أقل من ست ساعات، يجب أن أقلل أيام التمرين.","Under six hours of sleep means I must cut training days."],
       ["تدريب العضلة نفسها كل يوم آمن إذا كان الحجم منخفضاً.","Training the same muscle daily is safe when volume is low."]
     ]},
     {n:"04", name:"ما يحدث فعلاً", en:"What people actually do", items:[
-      ["أتمرن ثلاثة أيام أسبوعياً أو أقل حالياً.","I currently train three days a week or fewer."],
-      ["أتمرن خمسة أيام أسبوعياً أو أكثر حالياً.","I currently train five days a week or more."],
-      ["أخطط أيام التمرين قبل بداية الأسبوع، ولا أرتجلها.","I plan my training days before the week starts rather than improvising."],
       ["أعرف عدد المجموعات التي أؤديها لكل عضلة أسبوعياً.","I know how many sets I do per muscle each week."],
       ["أزيد أيام التمرين عندما أشعر أنني لا أتقدم.","I add training days when I feel I am not progressing."],
       ["أتدرب على برنامج مكتوب من مدرب أو من مصدر موثوق.","I train on a written program from a coach or a credible source."],
-      ["توقفت عن التمرين أسبوعاً أو أكثر في آخر ثلاثة أشهر بسبب ضيق الوقت.","I stopped training for a week or more in the last three months because of time."],
-      ["إذا تابعني مدرب، سألتزم بعدد الأيام الذي يحدده.","If a coach followed me, I would stick to the number of days they set."]
+      ["توقفت عن التمرين أسبوعاً أو أكثر في آخر ثلاثة أشهر بسبب ضيق الوقت.","I stopped training for a week or more in the last three months because of time."]
     ]}
   ];
 
-  var TOTAL = 32, PER = 4, QSCREENS = TOTAL / PER, STEPS = QSCREENS + 2;
+  var TOTAL = 16, PER = 4, QSCREENS = TOTAL / PER, STEPS = QSCREENS + 2;
   var answers = {}, demo = {}, cursor = 0, sent = false;
 
   var $ = function(id){ return document.getElementById(id); };
@@ -379,21 +363,21 @@
     }catch(e){ return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
   })();
 
-  // ---- build the eight statement screens
-  for (var s = 0; s < QSCREENS; s++){
-    var axis = AXES[Math.floor(s / 2)], half = s % 2;
+  // ---- one screen per axis
+  for (var a = 0; a < AXES.length; a++){
+    var axis = AXES[a];
     var sec = document.createElement('section');
-    sec.className = 'screen'; sec.id = 's' + (s + 1);
+    sec.className = 'screen'; sec.id = 's' + (a + 1);
     sec.innerHTML =
       '<div class="axis-head">' +
-        '<span class="axis-kicker">Axis ' + axis.n + ' / 04 · ' + (half ? '2' : '1') + ' of 2</span>' +
+        '<span class="axis-kicker">Axis ' + axis.n + ' / 04</span>' +
         '<h2 class="axis-name">' + axis.name + '</h2>' +
       '</div>' +
       '<div class="axis-sub en">' + axis.en + '</div>' +
-      '<p class="hint">' + (half ? 'بقي نصف هذا المحور.' : 'اختر «أوافق» أو «لا أوافق» لكل عبارة. لا توجد إجابة صحيحة أو خاطئة.') + '</p>';
+      '<p class="hint">اختر «أوافق» أو «لا أوافق» لكل عبارة. لا توجد إجابة صحيحة أو خاطئة.</p>';
 
-    for (var i = 0; i < PER; i++){
-      var gi = s * PER + i, qid = 'q' + (gi + 1), item = axis.items[half * 4 + i];
+    for (var i = 0; i < axis.items.length; i++){
+      var gi = a * PER + i, qid = 'q' + (gi + 1), item = axis.items[i];
       var card = document.createElement('div');
       card.className = 'q'; card.setAttribute('data-q', qid);
       card.innerHTML =
