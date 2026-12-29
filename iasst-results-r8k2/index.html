@@ -178,8 +178,8 @@
     $("n").textContent = d.n;
     if (d.updated){
       var t = new Date(d.updated);
-      $("last").textContent = d.n ? t.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}) : "—";
-      $("stamp").textContent = "آخر تحديث " + t.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"});
+      $("last").textContent = d.n ? t.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false}) : "—";
+      $("stamp").textContent = "آخر تحديث " + t.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false});
     }
     if (!d.n){ $("empty").hidden = false; $("body").hidden = true; return; }
     $("empty").hidden = true; $("body").hidden = false;
