@@ -46,6 +46,8 @@
     background:linear-gradient(180deg,var(--card),transparent)}
   .empty h2{font-size:19px;margin:0 0 8px;font-weight:600}
   .empty p{margin:0 auto;color:var(--ink2);font-size:14px;max-width:46ch}
+  .nb{font-size:15px;font-weight:600;color:var(--sand);margin:0 0 18px;
+    border-right:3px solid var(--teal);padding-right:12px}
   .axis{margin-bottom:30px}
   .ahead{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px;flex-wrap:wrap}
   .kick{font-family:Inter,sans-serif;font-size:10px;letter-spacing:.18em;color:var(--teal)}
@@ -96,6 +98,7 @@
   </div>
 
   <div id="body" hidden>
+    <p id="nb" class="nb"></p>
     <div id="axes"></div>
     <div class="two">
       <div class="top5">
@@ -176,10 +179,7 @@
   function render(d){
     if (!d || typeof d.n === "undefined") return;
     $("n").textContent = d.n;
-    if (d.updated){
-      var t = new Date(d.updated);
-      $("stamp").textContent = "آخر تحديث " + t.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false});
-    }
+    $("stamp").textContent = "مباشر";
     if (!d.n){ $("empty").hidden = false; $("body").hidden = true; return; }
     $("empty").hidden = true; $("body").hidden = false;
 
@@ -194,7 +194,7 @@
       var mean = d.axes && d.axes[ai] ? d.axes[ai].mean : null;
       html += '<section class="axis"><div class="ahead"><span class="kick">AXIS ' + ax.n + '</span>' +
               '<h2>' + esc(ax.ar) + '</h2><span class="avg en">' +
-              (mean===null?'—':mean + "% · " + band(mean)) + '</span></div>';
+              (mean===null?'—':mean + "% · " + band(mean) + " · n=" + d.n) + '</span></div>';
       ax.items.forEach(function(item, j){
         var q = ai*4 + j + 1, s = byQ[q] || {pct:null, agree:0, answered:0};
         var pct = (s.pct===null||s.pct===undefined) ? 0 : s.pct;
@@ -208,6 +208,7 @@
       html += '</section>';
     });
     $("axes").innerHTML = html;
+    $("nb").textContent = "كل النسب أدناه محسوبة على " + d.n + " استجابات";
 
     var all = [];
     AXES.forEach(function(ax, ai){ ax.items.forEach(function(it, j){
